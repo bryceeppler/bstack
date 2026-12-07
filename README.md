@@ -1,6 +1,6 @@
 # pstack for T3 Code
 
-pstack is an engineering skill library for coding agents. Lauren Tan ([poteto](https://x.com/poteto)) wrote it for Cursor: one mode skill that routes every task to a playbook, principles that ground each decision, and verification strict enough to parallelize with confidence. This repo ships it to [T3 Code](https://github.com/pingdotgg/t3code) as 60 skills that work in Claude Code and Codex threads alike, with every delegation running as a T3 child on the model you picked for that role.
+pstack is an engineering skill library for coding agents. Lauren Tan ([poteto](https://x.com/poteto)) wrote it for Cursor: one mode skill that routes every task to a playbook, principles that ground each decision, and verification strict enough to parallelize with confidence. This repo ships it to [T3 Code](https://github.com/pingdotgg/t3code) as 62 skills that work in Claude Code and Codex threads alike, with every delegation running as a T3 child on the model you picked for that role.
 
 ## Install
 
@@ -46,6 +46,7 @@ Codex threads run every skill as `$<name>` where this README and the skills writ
 | `/setup-pstack` | You want to pick which models pstack uses per role. |
 | `/in-your-own-words` | You want the agent to play back your goal and the problem before it starts. |
 | `/sharpen` | You want a prompt rewritten deeper, not bigger, before you send it. It returns the prompt, which asks the agent to prototype any choice an experiment can settle, and doesn't do the task. |
+| `/reframe` | You can't name what you're building, so you can't ask an agent for it clearly. It lists the problems your description could be, gives the expert terms ranked by how much they'd change what you build, each tied to a checked real project, and rewrites your description with them. |
 | `/how` | You want a walkthrough of how a subsystem works. |
 | `/why` | You want to know why something was built this way, answered from the commits and PR discussions that made it. |
 | `/recall` | You're starting or resuming work and want your recent context rebuilt from your own threads. |
@@ -60,6 +61,7 @@ Codex threads run every skill as `$<name>` where this README and the skills writ
 | `/make-bot-ui` | You want a page whose buttons wake a T3 thread over a webhook. |
 | `/reflect` | A long task landed and you want the recipe captured as a skill edit. |
 | `/correct` | You keep correcting agents for the same mistakes and want each fixed at the highest level that works. |
+| `/no-prose` | You want to cut agent-facing markdown bloat: enforceable claims become code, types, lints or tests, dead prose goes, and surviving text that fails blinded ablation is dropped. |
 | `/teach` | You want to actually understand a change or subsystem. |
 | `/tdd` | You're fixing a bug and there's a cheap local test path. |
 | `/benchmark-checklist` | You measured a speedup or regression and need to vet the number. |
@@ -72,7 +74,7 @@ Codex threads run every skill as `$<name>` where this README and the skills writ
 | `/maintain-verification-skill` | Your verify skill's feature map has drifted from the app. |
 | `/create-formal-verification-skill` | You want a race, invariant, or other property that tests rarely reach formally verified, with a project-local skill to recheck it. |
 | `/maintain-formal-verification-skill` | The code a formal verification covers changed, and you want it back in line and each failure called drift or a bug. |
-| `/statechart` | You want how a system moves between states drawn as a chart checked by a TLA+ model, with the shortest path to each state that breaks a rule. |
+| `/statechart` | You want a TLA+ model or a Lean 4 proof drawn as Mermaid charts, with each rule break or unproven gap marked and the shortest path to each one. |
 | `/unslop` | You're cleaning up writing. |
 | `/bro` | You want the last message restated in plain language. |
 | `/technical-writing` | Docs, RFCs, readmes, PR descriptions, commit messages. |
