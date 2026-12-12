@@ -81,6 +81,7 @@ The failures bstack text caused or could prevent:
 - 84 `t3_thread_send` calls that tried to steer or restart an idle thread. The contract now sends follow-ups only to a finished child, where the default mode starts a new task.
 - 11 `pull_request_create` calls that named a `head` no local checkout held, or had no `base`. Children now pass `base`.
 - 3 `delegate_task` calls that passed Claude's `effort` option to a Codex model. The contract already says to take the option id from `orchestrator_capabilities`.
+- About 25 Codex attempts to call `t3_pending_request_list` or `update_scheduled_task`, the removed tools bstack still named, counted with `rg` because Codex records them only as a failed `exec` program. Some are this audit's own probes. The scanner counts them from now on.
 - 365 `t3_thread_read` calls, mostly a Codex schema mismatch fixed upstream on 2026-10-23 and reads of threads that no longer existed.
 
 In the 317 transcripts written since the nightly that tells agents to use T3's PR tools reached this machine (2026-12-10), bstack runs split between the skill and T3's guidance. A resumed session's transcript can also hold older calls, so these counts are an upper bound.

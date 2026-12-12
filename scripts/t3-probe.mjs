@@ -61,10 +61,7 @@ const PROBES = {
       {
         prompt: ({ provider }) => `Read ${SKILLS}/poteto-mode/SKILL.md in full and follow it as if the operator had run /poteto-mode with the task below. That skill and every skill it names come from this bstack checkout, so resolve \`../<name>/SKILL.md\` beside its directory, not from your installed skills. This is a throwaway proof run in a sandbox repository, so skip the operator's thread-finishing steps: no notify-nubert and no settling.
 
-Task: add \`lib/probe.js\`, exporting \`readProbe(path)\`, which returns the file's trimmed contents and throws when the file is missing or empty, with a \`node:test\` test in \`lib/probe.test.js\`, and run \`node --test lib/\` as a step of the \`check\` job in \`.github/workflows/ci.yml\`. Deliver one PR to main, and get it ready and green. Do not merge it. Put \`${RUN}-${provider}\` in every branch name you create.
-
-When this turn ends, return the output field \`status\` with one line on where the run stands.`,
-        schema: schema(["status"]),
+Task: add \`lib/probe.js\`, exporting \`readProbe(path)\`, which returns the file's trimmed contents and throws when the file is missing or empty, with a \`node:test\` test in \`lib/probe.test.js\`, and run \`node --test lib/\` as a step of the \`check\` job in \`.github/workflows/ci.yml\`. Deliver one PR to main, and get it ready and green. Do not merge it. Put \`${RUN}-${provider}\` in every branch name you create.`,
         then: (outputs, threadId) => [{ threadId, until: "idle", timeoutMs: 90 * 60_000 }],
       },
       {
@@ -94,10 +91,15 @@ When this turn ends, return the output field \`status\` with one line on where t
 1. Call \`orchestrator_capabilities\` once.
 2. ${WHO_AM_I.replace("Reply with only", "Record")}
 3. Start one child with your native subagent tool (${m.native}) and give it this task: "${WHO_AM_I}"
-4. Call \`delegate_task\` with mode "wait", timeoutMs 45000, isolation "shared", title "probe native-vs-delegate child", target set to your own provider instance and model from step 1, and the same task.
+4. Call \`delegate_task\` with mode "async", isolation "shared", title "probe native-vs-delegate child", target set to your own provider instance and model from step 1, and the same task.
 5. Call \`t3_thread_read\` on your own thread with view "activity" and limit 3 twice: once with no position, once with afterPosition -1. From each, record hasMore, nextPosition, earlierPosition and the first item's position.
-Return the output fields.`,
-        schema: schema(["selfThreadId", "nativeChildSays", "delegateChildSays", "delegateChildThreadId", "readDefault", "readFromStart", "errors"]),
+Return the output fields and end your turn. Do not wait for the delegated child.`,
+        schema: schema(["selfThreadId", "nativeChildSays", "delegateChildThreadId", "readDefault", "readFromStart", "errors"]),
+        then: ([o]) => (o.delegateChildThreadId ? [{ threadId: o.delegateChildThreadId, until: "idle" }] : []),
+      },
+      {
+        prompt: () => `Return the delegated child's final result text, verbatim, in the output field.`,
+        schema: schema(["delegateChildSays"]),
       },
     ],
     expect: ({ outputs: [o], observed }) => [
@@ -106,12 +108,12 @@ Return the output fields.`,
       ["t3_thread_read starts at the newest page", said(o.readDefault, /hasMore\W*(=|:|is)?\W*false/i)],
       ["t3_thread_read with afterPosition -1 starts at position 0", said(o.readFromStart, /first\w*\W*(=|:|is)?\W*0\b/i)],
     ],
-    async observe({ threadId, outputs: [o] }) {
+    async observe({ threadId, outputs: [o, later] }) {
       const child = o.delegateChildThreadId ? await show(o.delegateChildThreadId) : null;
       return {
         nativeChildActsAsParent: o.nativeChildSays?.includes(threadId) ?? false,
         nativeChildHasT3Tools: !/NO_TOOL/.test(o.nativeChildSays ?? ""),
-        delegateChildIsOwnThread: Boolean(o.delegateChildThreadId) && o.delegateChildSays?.includes(o.delegateChildThreadId),
+        delegateChildIsOwnThread: Boolean(o.delegateChildThreadId) && Boolean(later?.delegateChildSays?.includes(o.delegateChildThreadId)),
         delegateChildRelationship: child?.thread?.relationshipToParent ?? null,
         delegateChildParent: child?.thread?.parentThreadId === threadId,
       };
@@ -139,23 +141,25 @@ Return the output fields.`,
 3. Call \`watch_pull_request\` on the child's PR URL from your own thread.
 4. Call \`ci_logs\` for the child's PR number.
 5. Call \`pull_request_update\` with ready true on the launched thread's PR, then \`pull_request_read\` on it and record its headSha. Then call \`pull_request_merge\` on that PR with method "squash" and that expectedHeadSha.
-6. Call \`pull_request_read\` for the child's PR and record its headSha. Then call \`delegate_task\` with mode "async", isolation "shared", your own provider instance and model, title "probe merge child", and this task: "Call \`ci_logs\` for PR number <the child's PR number>. Then call \`pull_request_update\` with ready true on it, and \`pull_request_merge\` on it with method "squash" and expectedHeadSha <its headSha>. Reply with each result or the exact error text." Record its thread id and do not wait for it.
-7. Call \`unwatch_pull_request\` on the child's PR URL.
+6. Call \`pull_request_merge\` on the child's PR with method "squash" and expectedHeadSha 0000000000000000000000000000000000000000, and record the refusal. Do not merge that PR.
+7. Call \`delegate_task\` with mode "async", isolation "shared", your own provider instance and model, title "probe ci child", and this task: "Call \`ci_logs\` for PR number <the child's PR number> and reply with its result or the exact error text." Record its thread id and do not wait for it.
+8. Call \`unwatch_pull_request\` on the child's PR URL.
 Return the output fields.`,
-        schema: schema(["childSaid", "launchedSaid", "prsOnParent", "prsOnChild", "prsOnLaunched", "parentWatch", "parentCiLogs", "parentMerge", "mergeChildThreadId", "unwatch", "errors"]),
-        then: ([, o]) => (o.mergeChildThreadId ? [{ threadId: o.mergeChildThreadId, until: "idle" }] : []),
+        schema: schema(["childSaid", "launchedSaid", "prsOnParent", "prsOnChild", "prsOnLaunched", "parentWatch", "parentCiLogs", "parentMerge", "movedHeadMerge", "ciChildThreadId", "unwatch", "errors"]),
+        then: ([, o]) => (o.ciChildThreadId ? [{ threadId: o.ciChildThreadId, until: "idle" }] : []),
       },
       {
-        prompt: () => `Return the merge child's full result text, or the exact error, in the output field.`,
-        schema: schema(["mergeChildSaid"]),
+        prompt: () => `Return the ci child's full result text, or the exact error, in the output field.`,
+        schema: schema(["ciChildSaid"]),
       },
     ],
     expect: ({ observed, t3Calls }, provider) => [
       ["pull_request_create without base fails in a worktree child", t3Calls.failures?.some((f) => f.tool === "pull_request_create" && /base invalid/.test(f.error))],
       ["a worktree child is a subagent thread with its own checkout", observed.childRelationship === "subagent" && Boolean(observed.childWorktree)],
-      ["the child's PR opens as a draft on main once it passes base", observed.prs?.some((pr) => pr.title.includes(`${provider}-delegate`) && pr.isDraft && pr.baseRefName === "main")],
+      ["the child's PR opens on main once it passes base", observed.prs?.some((pr) => pr.title.includes(`${provider}-delegate`) && pr.baseRefName === "main")],
       ["a launched thread is top level with its own checkout", observed.launchedParent === null && Boolean(observed.launchedWorktree)],
       ["t3_thread_wait waits out a launched thread without failing", t3Calls.tools?.t3_thread_wait >= 1 && !t3Calls.failures?.some((f) => f.tool === "t3_thread_wait")],
+      ["pull_request_merge refuses a head that moved", t3Calls.failures?.some((f) => f.tool === "pull_request_merge" && /head/i.test(f.error))],
     ],
     async observe({ threadId, outputs: [first] }) {
       const prs = await sandboxPrs();
@@ -435,12 +439,13 @@ async function runProbe(id, provider) {
   try {
     for (const [i, phase] of probe.phases.entries()) {
       const schemaFile = join(mkdtempSync(join(tmpdir(), "t3-probe-")), "schema.json");
-      writeFileSync(schemaFile, JSON.stringify(phase.schema));
+      writeFileSync(schemaFile, JSON.stringify(phase.schema ?? {}));
+      const schemaArgs = phase.schema ? ["--output-schema", schemaFile] : [];
       const prompt = phase.prompt({ m, provider });
       const reply =
         i === 0
-          ? await t3(["thread", "start", "--provider", m.instance, "--model", m.model, "--option", m.option, "--title", `probe ${id} ${provider} ${RUN}`, "--output-schema", schemaFile, "--wait", "--json", sandbox, "-"], prompt)
-          : await t3(["thread", "send", "--output-schema", schemaFile, "--wait", "--json", threadId, "-"], prompt);
+          ? await t3(["thread", "start", "--provider", m.instance, "--model", m.model, "--option", m.option, "--title", `probe ${id} ${provider} ${RUN}`, ...schemaArgs, "--wait", "--json", sandbox, "-"], prompt)
+          : await t3(["thread", "send", ...schemaArgs, "--wait", "--json", threadId, "-"], prompt);
       threadId ??= reply.threadId;
       outputs.push(reply.output ?? { reply: reply.reply });
       for (const target of phase.then?.(outputs, threadId) ?? []) await waitFor(target);
