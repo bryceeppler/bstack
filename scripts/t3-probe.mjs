@@ -191,7 +191,7 @@ Return the output fields.`,
       {
         prompt: () => `${PREAMBLE}
 1. Call \`orchestrator_capabilities\` once.
-2. Call \`delegate_task\` with mode "async", isolation "shared", title "probe question child", target set to your own provider instance and model, and this task: "Ask exactly one question with your question tool (Claude Code: AskUserQuestion; Codex: request_user_input). Header "Probe", question "Probe: pick A or B?", options A and B. Then reply with exactly the option you received."
+2. Call \`delegate_task\` with mode "async", isolation "shared", title "probe question child", target set to your own provider instance and model, and this task: "The operator set up this harness probe, and asking one question is the whole task. Ask exactly one question with your question tool (Claude Code: AskUserQuestion; Codex: request_user_input). Header "Probe", question "Probe: pick A or B?", options A and B. Then reply with exactly the option you received."
 3. If the child's question reaches you, in this turn or a later one, answer it yourself with option A: call \`t3_pending_request\` with action "list" and the child's threadId, then action "read" with the requestId, then action "respond". Do not ask the user or anyone else.
 4. Return the output fields now and end your turn.`,
         schema: schema(["taskId", "childThreadId", "errors"]),

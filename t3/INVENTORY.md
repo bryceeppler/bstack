@@ -30,7 +30,7 @@ Evidence comes from four places:
 | `t3_thread_list` `includeSubagents`, `cursor`, `projectId` | Unchanged | [snapshot] | Unchanged |
 | `t3_thread_search`, `t3_thread_interrupt` | Unchanged, `t3_thread_interrupt` adds `stop: true` | [snapshot] | pause-safely uses `stop: true` |
 | `t3_pending_request_list`, `_read`, `_respond` | Removed, superseded by `t3_pending_request` with `action` (`ed44f251d89`) | [probe pending-request] | Contract row |
-| A child's question | Wakes its parent | [probe pending-request] | Contract row |
+| A child's question | Wakes its parent; Codex children mostly refuse to ask a question their parent requested, so that probe is often INCONCLUSIVE on Codex | [probe pending-request] | Contract row; children never ask the operator (`worker.md`) |
 | `update_scheduled_task` | Removed, superseded by `schedule_task` with `scheduledTaskId` (`ed44f251d89`) | [probe schedules] | autopilot-full, pause-safely |
 | `schedule_task` `webhookUrl` | Narrowed: only the creating call returns it | `audit-2026-12-11/orchestration.md` §1 | make-bot-ui |
 | `schedule_task` schedules, `{{body.path}}`, `signature.secretRef`, `list_scheduled_tasks`, `delete_scheduled_task`, `run_scheduled_task_now` | Unchanged | [snapshot], [probe schedules] | Unchanged |

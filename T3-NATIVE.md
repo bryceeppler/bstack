@@ -70,7 +70,7 @@ Three differences are nightly only: the injected guidance says to use T3's PR to
 - A `t3_thread_launch` thread is top level, and its end wakes no one.
   `t3_thread_wait` returns after at most 45 seconds, so a launcher waits with repeated calls, as the launch tool's description says.
 - A child reads its brief as a message from another agent, not from the user.
-  A child refused to merge a PR with a failing check on its parent's word, and a launched Codex thread refused to send its report to the launcher [writer-isolation, launch-report-back].
+  A child refused to merge a PR with a failing check on its parent's word, a launched Codex thread refused to send its report to the launcher, and Codex children mostly refused to ask the operator a question their parent asked them to [writer-isolation, launch-report-back, pending-request].
 - `task_status` and `task_cancel` reach only the caller's own tasks (`apps/server/src/mcp/OrchestratorMcpService.ts:2006-2018`).
 - A child's question wakes its parent [pending-request].
   `t3_pending_request` with `action` `list`, `read` or `respond` answers a question pending in any thread, and cannot approve a permission request.
