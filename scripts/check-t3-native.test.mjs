@@ -50,3 +50,25 @@ test("reading a transcript by nextPosition without starting from afterPosition f
   assert.equal(run.status, 1);
   assert.match(run.stdout, /\[thread-read-order\]/);
 });
+
+const editTools = (edit) => (snapshot) => {
+  const file = join(snapshot, "tools.json");
+  const data = JSON.parse(readFileSync(file, "utf8"));
+  edit(data.tools);
+  writeFileSync(file, JSON.stringify(data));
+};
+
+test("a tool removed from the snapshot fails even while T3's guidance still names it", () => {
+  const run = check("Call `watch_pull_request` on the PR once.", editTools((tools) => delete tools.watch_pull_request));
+  assert.equal(run.status, 1);
+  assert.match(run.stdout, /\[t3-tool\] `watch_pull_request`/);
+});
+
+test("a parameter removed from a tool fails even while its description still names it", () => {
+  const run = check(
+    "Read it with `t3_thread_read` from `afterPosition: -1`.",
+    editTools((tools) => (tools.t3_thread_read.params = tools.t3_thread_read.params.filter((p) => p !== "afterPosition"))),
+  );
+  assert.equal(run.status, 1);
+  assert.match(run.stdout, /\[t3-param\] `afterPosition`/);
+});

@@ -2,7 +2,7 @@
 
 This file records the status of every T3 tool, parameter and behavior that bstack names, on T3 0.1.16-nightly.20261210.6030 (commit `55b977f806`).
 It is checked against bstack's last probe on 2026-10-10 (commit `50647de014`).
-Stable is v0.1.15 (commit `4a68c84103`), and everything below is in it unless a row says nightly.
+Stable is v0.1.15 (commit `4a68c84103`), and everything below is in it unless a row says nightly. T3-NATIVE.md lists the three nightly-only differences.
 
 Evidence comes from four places:
 - `[snapshot]` is the live tool list in `t3/snapshot/`.
@@ -83,7 +83,7 @@ The failures bstack text caused or could prevent:
 - 3 `delegate_task` calls that passed Claude's `effort` option to a Codex model. The contract already says to take the option id from `orchestrator_capabilities`.
 - 365 `t3_thread_read` calls, mostly a Codex schema mismatch fixed upstream on 2026-10-23 and reads of threads that no longer existed.
 
-Since the nightly that tells agents to prefer T3's PR tools reached this machine (2026-12-10), bstack runs split between the skill and T3's guidance.
+In the 317 transcripts written since the nightly that tells agents to use T3's PR tools reached this machine (2026-12-10), bstack runs split between the skill and T3's guidance. A resumed session's transcript can also hold older calls, so these counts are an upper bound.
 They ran `gh pr create` 54 times against 25 `pull_request_create` calls, `gh pr merge` 87 times against 24 `pull_request_merge` calls, and `gh run view` 47 times against 3 `ci_logs` calls.
 Over the same days they made 51 native subagent calls against 835 `delegate_task` calls.
 They also made 196 `t3_thread_launch` calls, each a worktree writer that T3's guidance would not launch, and 3,305 `t3_thread_wait` calls across the whole window.

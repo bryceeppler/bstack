@@ -7,6 +7,7 @@ description: Wait on a pull request through CI, review and merge without writing
 
 One thread owns a PR: the thread that opened it, or the one asked to land it.
 Only the owner waits on it.
+Read PRs and checks with `pull_request_read` and `ci_logs`; `gh` runs only inside `pr-wait` and the rate-limit check below.
 
 Never write your own watcher, polling loop or `sleep` loop, and never wait with `gh pr checks --watch` or `gh run watch` on a PR.
 Never run two watchers on one PR: every watcher on a GitHub account shares one rate limit.

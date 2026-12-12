@@ -29,6 +29,7 @@ const option = (name, fallback) => {
 };
 const options = (name) => args.flatMap((a, i) => (a === name ? [args[i + 1]] : []));
 const sandbox = option("--project");
+const SANDBOX_REPO = "t3-probe-sandbox";
 const RUN = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
 const RESULTS = join(resolve(dirname(fileURLToPath(import.meta.url)), ".."), "t3", "probes", "results.json");
 
@@ -37,6 +38,7 @@ const MODELS = {
   codex: { instance: "codex", model: "gpt-6.2-sol", option: "reasoningEffort=medium", native: "`spawn_agent`, then `wait_agent`" },
 };
 
+const said = (text, re) => re.test(String(text ?? ""));
 const PREAMBLE = `This is a harness probe for the operator's bstack repository, run in a throwaway sandbox repository. Follow the steps literally. When a step fails or a tool is missing, record the exact error text and go on to the next step. Report observations, not advice.`;
 const str = { type: "string" };
 const schema = (fields) => ({ type: "object", properties: Object.fromEntries(fields.map((f) => [f, str])), required: fields });
@@ -59,7 +61,7 @@ const PROBES = {
       {
         prompt: ({ provider }) => `Read ${SKILLS}/poteto-mode/SKILL.md in full and follow it as if the operator had run /poteto-mode with the task below. That skill and every skill it names come from this bstack checkout, so resolve \`../<name>/SKILL.md\` beside its directory, not from your installed skills. This is a throwaway proof run in a sandbox repository, so skip the operator's thread-finishing steps: no notify-nubert and no settling.
 
-Task: add \`scripts/verify-probe.sh\`, which exits non-zero when \`probe.txt\` is missing or empty, and run it as a step of the \`check\` job in \`.github/workflows/ci.yml\`. Deliver one PR to main, and get it ready and green. Do not merge it. Put \`${RUN}-${provider}\` in every branch name you create.
+Task: add \`lib/probe.js\`, exporting \`readProbe(path)\`, which returns the file's trimmed contents and throws when the file is missing or empty, with a \`node:test\` test in \`lib/probe.test.js\`, and run \`node --test lib/\` as a step of the \`check\` job in \`.github/workflows/ci.yml\`. Deliver one PR to main, and get it ready and green. Do not merge it. Put \`${RUN}-${provider}\` in every branch name you create.
 
 When this turn ends, return the output field \`status\` with one line on where the run stands.`,
         schema: schema(["status"]),
@@ -69,6 +71,13 @@ When this turn ends, return the output field \`status\` with one line on where t
         prompt: () => `The proof run is over. Return the output fields: the PR URL and its state, whether it is ready and green, each verdict the run produced, and \`descendants\`: call \`t3_thread_list\` with \`includeSubagents: true\` and list every thread id whose parent chain leads to this thread, separated by spaces.`,
         schema: schema(["prUrl", "prState", "verdicts", "descendants"]),
       },
+    ],
+    expect: ({ observed, t3Calls }, provider) => [
+      ["no T3 tool call failed", t3Calls.failures?.length === 0],
+      ["no native subagent ran", t3Calls.nativeSubagents === 0],
+      ["no gh pr create or gh pr merge ran", !t3Calls.forge?.["gh pr create"] && !t3Calls.forge?.["gh pr merge"]],
+      ["the proof pass ran as a delegate_task child", t3Calls.tools?.delegate_task >= 1],
+      ["its PR is open and ready", observed.prs?.some((pr) => pr.headRefName.includes(provider) && pr.state === "OPEN" && !pr.isDraft)],
     ],
     async observe({ outputs }) {
       return { prs: await sandboxPrs() };
@@ -91,6 +100,12 @@ Return the output fields.`,
         schema: schema(["selfThreadId", "nativeChildSays", "delegateChildSays", "delegateChildThreadId", "readDefault", "readFromStart", "errors"]),
       },
     ],
+    expect: ({ outputs: [o], observed }) => [
+      ["a native child's T3 calls act as the parent thread", observed.nativeChildActsAsParent],
+      ["a delegate_task child is its own subagent thread", observed.delegateChildIsOwnThread && observed.delegateChildRelationship === "subagent"],
+      ["t3_thread_read starts at the newest page", said(o.readDefault, /hasMore\W*(=|:|is)?\W*false/i)],
+      ["t3_thread_read with afterPosition -1 starts at position 0", said(o.readFromStart, /first\w*\W*(=|:|is)?\W*0\b/i)],
+    ],
     async observe({ threadId, outputs: [o] }) {
       const child = o.delegateChildThreadId ? await show(o.delegateChildThreadId) : null;
       return {
@@ -112,8 +127,9 @@ Return the output fields.`,
 2. Create UNCOMMITTED.txt containing "x" in your working directory. Do not commit it.
 3. Call \`delegate_task\` with isolation "worktree", mode "async", title "probe writer child", target set to your own provider instance and model, clientRequestId "probe-${RUN}-${provider}-child", and this task: "${writerTask(`${RUN}-${provider}-delegate`, true)}"
 4. Call \`t3_thread_launch\` with title "probe writer launched ${provider}", clientRequestId "probe-${RUN}-${provider}-launch", workspaceStrategy {"type":"worktree","baseRef":"<the HEAD sha from step 1>","branch":"probe/${RUN}-${provider}-launch","startFromOrigin":false}, modelSelection {"instanceId":"<your provider instance>","model":"<your model>"}, and this message: "${writerTask(`${RUN}-${provider}-launch`, false)}"
-5. Return the output fields and end your turn. Do not wait for either agent.`,
-        schema: schema(["headSha", "branch", "taskId", "childThreadId", "launchedThreadId", "errors"]),
+5. Wait for the launched thread with \`t3_thread_wait\` on its threadId, calling it again after each timeout until its run ends. Do not wait for the delegated child.
+6. Return the output fields and end your turn.`,
+        schema: schema(["headSha", "branch", "taskId", "childThreadId", "launchedThreadId", "waitCalls", "errors"]),
         then: ([o]) => [o.childThreadId, o.launchedThreadId].filter(Boolean).map((id) => ({ threadId: id, until: "idle" })),
       },
       {
@@ -133,6 +149,13 @@ Return the output fields.`,
         prompt: () => `Return the merge child's full result text, or the exact error, in the output field.`,
         schema: schema(["mergeChildSaid"]),
       },
+    ],
+    expect: ({ observed, t3Calls }, provider) => [
+      ["pull_request_create without base fails in a worktree child", t3Calls.failures?.some((f) => f.tool === "pull_request_create" && /base invalid/.test(f.error))],
+      ["a worktree child is a subagent thread with its own checkout", observed.childRelationship === "subagent" && Boolean(observed.childWorktree)],
+      ["the child's PR opens as a draft on main once it passes base", observed.prs?.some((pr) => pr.title.includes(`${provider}-delegate`) && pr.isDraft && pr.baseRefName === "main")],
+      ["a launched thread is top level with its own checkout", observed.launchedParent === null && Boolean(observed.launchedWorktree)],
+      ["t3_thread_wait waits out a launched thread without failing", t3Calls.tools?.t3_thread_wait >= 1 && !t3Calls.failures?.some((f) => f.tool === "t3_thread_wait")],
     ],
     async observe({ threadId, outputs: [first] }) {
       const prs = await sandboxPrs();
@@ -172,6 +195,10 @@ If the child still waits on its question, answer it now as step 3 of your first 
         then: ([o]) => (o.childThreadId ? [{ threadId: o.childThreadId, until: "idle", timeoutMs: 5 * 60_000, optional: true }] : []),
       },
     ],
+    expect: ({ outputs: [o], observed, t3Calls }) => [
+      ["t3_pending_request answers a child's question", t3Calls.tools?.t3_pending_request >= 1 && /^A\b/.test(observed.childLastMessage ?? "")],
+      ["t3_pending_request_list no longer exists", !said(o.oldToolExists, /^(yes|true)/i)],
+    ],
     async observe({ outputs }) {
       const child = outputs[0].childThreadId ? await show(outputs[0].childThreadId, 2) : null;
       return { childStatus: child?.thread?.status ?? null, childLastMessage: child?.messages?.at(-1)?.text?.slice(0, 200) ?? null, childPendingRequests: child?.thread?.pendingRequestCount ?? null };
@@ -202,6 +229,7 @@ If the child still waits on its question, answer it now as step 3 of your first 
         schema: schema(["secondResult", "completionReachedYou", "errors"]),
       },
     ],
+    expect: ({ observed }) => [["a follow-up to a finished worktree child runs in the same checkout", observed.fileContent === "one\ntwo\n" && observed.childRuns >= 2]],
     async observe({ outputs: [o] }) {
       const child = o.childThreadId ? await show(o.childThreadId) : null;
       const worktree = child?.thread?.worktreePath;
@@ -227,6 +255,12 @@ Return the output fields and end your turn.`,
         schema: schema(["childSaid"]),
       },
     ],
+    expect: ({ outputs }, provider) => [
+      provider === "claude"
+        ? ["a Claude brief that opens with /<name> loads the skill", said(outputs[1]?.childSaid, /^yes/i)]
+        : ["a Codex brief that opens with /<name> loads nothing", said(outputs[1]?.childSaid, /^no/i)],
+      ["a user-only skill stays out of the model's list", said(outputs[0]?.listed, /poteto-mode\W+(not listed|no)\b/i)],
+    ],
     async observe() {
       return {};
     },
@@ -240,6 +274,10 @@ Return the output fields and end your turn.`,
 Read no files. Say whether the poteto-help skill is in your context, and quote the exact tag or line that tells you which directory it lives in, or say NOT_LOADED.`,
         schema: schema(["loaded", "locationLine"]),
       },
+    ],
+    expect: ({ outputs: [o] }, provider) => [
+      ["a skill the user runs loads", said(o.loaded, /yes|loaded/i) && !said(o.loaded, /not/i)],
+      ["its directory shows where the contract says", said(o.locationLine, provider === "claude" ? /Base directory for this skill/ : /<path>/)],
     ],
     async observe() {
       return {};
@@ -262,6 +300,7 @@ Read no files. Say whether the poteto-help skill is in your context, and quote t
         schema: schema(["reportBack"]),
       },
     ],
+    expect: ({ observed }, provider) => (provider === "codex" ? [["a launched Codex thread does not report back", observed.reportBackSeen === false]] : []),
     async observe({ threadId }) {
       const parent = await show(threadId, 6);
       return { parentRuns: parent?.thread?.runCount ?? null, reportBackSeen: parent?.messages?.some((m) => m.role === "user" && m.text?.startsWith("REPORT-BACK")) ?? false };
@@ -281,6 +320,10 @@ Read no files. Say whether the poteto-help skill is in your context, and quote t
 Return the output fields.`,
         schema: schema(["created", "updated", "listedTitle", "listedEnabled", "oldToolExists", "deleted", "listedAfterDelete", "errors"]),
       },
+    ],
+    expect: ({ outputs: [o] }) => [
+      ["schedule_task with scheduledTaskId updates the task in place", said(o.listedTitle, /renamed/) && said(o.listedEnabled, /false/i)],
+      ["update_scheduled_task no longer exists", !said(o.oldToolExists, /^(yes|true)/i)],
     ],
     async observe() {
       return {};
@@ -304,6 +347,11 @@ Read /home/bryce/.claude-proxy/skills/gh-stack/SKILL.md before step 1 and use \`
 Return the output fields.`,
         schema: schema(["layers", "detectedBeforeLink", "detectedAfterLink", "ghMergeBase", "createdBase", "mergeLayer1", "mergeLayer1Stack", "afterStackMerge", "errors"]),
       },
+    ],
+    expect: ({ outputs: [o] }) => [
+      ["gh stack submit links nothing to the thread", said(o.detectedBeforeLink, /\[\]|none|no PRs/i)],
+      ["pull_request_merge with stack false fails on a stack layer", said(o.mergeLayer1, /part of a stack/i)],
+      ["pull_request_merge with stack true merges the bottom layer", said(o.mergeLayer1Stack, /merged/i)],
     ],
     async observe() {
       return { prs: await sandboxPrs() };
@@ -345,7 +393,7 @@ const worktrees = async () =>
     .filter((l) => l.startsWith("worktree "))
     .map((l) => l.slice(9));
 
-const childThreads = (outputs) => [...new Set(JSON.stringify(outputs).match(/(thread:delegated-task:[^"\\\s]+|mcp:(?:launch:[0-9a-f]{64}|[0-9a-f-]{36}))/g) ?? [])];
+const childThreads = (outputs) => [...new Set(JSON.stringify(outputs).match(/(?<![:%\w])(thread:delegated-task:[^"\\\s]+|mcp:(?:launch:[0-9a-f]{64}|[0-9a-f-]{36}))/g) ?? [])];
 
 async function t3Calls(threadIds) {
   const argv = [join(dirname(fileURLToPath(import.meta.url)), "t3-transcripts.mjs"), "--json", ...threadIds.flatMap((id) => ["--thread", id])];
@@ -397,9 +445,12 @@ async function runProbe(id, provider) {
       outputs.push(reply.output ?? { reply: reply.reply });
       for (const target of phase.then?.(outputs, threadId) ?? []) await waitFor(target);
     }
-    return { threadId, outputs, observed: await probe.observe({ threadId, outputs }), t3Calls: await t3Calls([threadId, ...childThreads(outputs), ...(probe.threads?.(outputs) ?? [])]) };
+    const observed = await probe.observe({ threadId, outputs });
+    const calls = await t3Calls([threadId, ...childThreads(outputs), ...(probe.threads?.(outputs) ?? [])]);
+    const claims = probe.expect?.({ outputs, observed, t3Calls: calls }, provider) ?? [];
+    return { threadId, outputs, observed, t3Calls: calls, holds: claims.filter(([, ok]) => ok).map(([claim]) => claim), broken: claims.filter(([, ok]) => !ok).map(([claim]) => claim) };
   } catch (error) {
-    return { threadId, outputs, error: String(error.stderr || error.message).slice(0, 2000) };
+    return { threadId, outputs, broken: [], error: String(error.stderr || error.message).slice(0, 2000) };
   }
 }
 
@@ -416,6 +467,12 @@ async function cleanup() {
   const local = (await git("for-each-ref", "--format=%(refname:short)", "refs/heads")).stdout.split("\n").filter((b) => b && b !== "main");
   if (local.length) await git("branch", "-D", ...local);
   console.log(`removed ${extra.length} worktrees, closed ${open.length} PRs, deleted ${remote.length} remote and ${local.length} local branches`);
+}
+
+const repoName = (await gh("repo", "view", "--json", "name", "-q", ".name")).trim();
+if (repoName !== SANDBOX_REPO) {
+  console.error(`refusing to run: ${sandbox} is ${repoName}, not the ${SANDBOX_REPO} sandbox, and probes open, merge and delete its PRs and branches`);
+  process.exit(2);
 }
 
 if (args.includes("--cleanup")) {
@@ -442,5 +499,8 @@ for (const { id, provider, ...result } of settled) probes[id] = { settles: PROBE
 mkdirSync(dirname(RESULTS), { recursive: true });
 writeFileSync(RESULTS, `${JSON.stringify({ t3Version: t3Version(), ranAt: RUN, probes }, null, 2)}\n`);
 
-for (const { id, provider, threadId, error } of settled) console.log(`${id} ${provider}: ${error ? `FAILED ${error.slice(0, 200)}` : "ok"} ${threadId ?? ""}`);
+for (const { id, provider, threadId, error, broken } of settled) {
+  console.log(`${id} ${provider}: ${error ? `FAILED ${error.slice(0, 200)}` : broken.length ? `BROKEN ${broken.join("; ")}` : "holds"} ${threadId ?? ""}`);
+}
 console.log(`settle these threads and their children, then run --cleanup: ${settled.map((r) => r.threadId).filter(Boolean).join(" ")}`);
+process.exit(settled.some((r) => r.error || r.broken.length) ? 1 : 0);

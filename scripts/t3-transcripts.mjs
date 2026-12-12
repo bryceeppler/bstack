@@ -59,7 +59,7 @@ async function scan(file) {
     const relevant =
       provider === "claude"
         ? line.includes('"tool_use"') || line.includes('"tool_result"')
-        : line.includes('"McpToolCall"') || line.includes("mcp_tool_call_end") || line.includes("spawn_agent") || line.includes('"CommandExecution"');
+        : line.includes('"McpToolCall"') || line.includes("mcp_tool_call_end") || line.includes("spawn_agent") || line.includes('"CommandExecution"') || line.includes("is not a function");
     if (!relevant) continue;
     let record;
     try {
@@ -93,6 +93,11 @@ async function scan(file) {
       } else if (payload.type === "mcp_tool_call_end" && payload.invocation?.server?.startsWith("t3-code")) {
         const err = payload.result?.Err ?? (payload.result?.Ok?.isError ? payload.result.Ok.content : null);
         calls.push({ id: payload.call_id, tool: payload.invocation.tool, at, args: payload.invocation.arguments, error: err ? errorText(err) : null });
+      } else if (payload.type === "custom_tool_call_output") {
+        const text = JSON.stringify(payload.output ?? "");
+        for (const [, tool] of text.matchAll(/mcp__t3_code(?:_direct)?__([a-z0-9_]+) is not a function/g)) {
+          calls.push({ id: `${payload.call_id}:${tool}`, tool, at, args: {}, error: "no such T3 tool" });
+        }
       } else if (payload.type === "item_completed" && payload.item?.type === "CommandExecution") {
         countForge([payload.item.command].flat().join(" "));
       } else if (payload.type === "item_completed" && JSON.stringify(payload.item ?? {}).includes('"spawn_agent"')) {
@@ -106,8 +111,19 @@ async function scan(file) {
   return { file, provider, bstack, nativeSubagents, forge, calls };
 }
 
-const targets = [...files, ...threads.flatMap(transcriptsForThread)];
-const discovered = targets.length
+const missing = [];
+const targets = [
+  ...files,
+  ...threads.flatMap((id) => {
+    try {
+      return transcriptsForThread(id);
+    } catch {
+      missing.push(id);
+      return [];
+    }
+  }),
+];
+const discovered = files.length || threads.length
   ? targets
   : [...new Set([...rgFiles(CLAUDE_ROOT, "mcp__t3-code__"), ...[CODEX_ROOT, CODEX_ARCHIVE].flatMap((root) => rgFiles(root, '"server":"t3-code'))])];
 
@@ -144,9 +160,9 @@ if (flag("--json")) {
     forge,
     t3: calls.reduce((counts, c) => ({ ...counts, [c.tool]: (counts[c.tool] ?? 0) + 1 }), {}),
   }));
-  console.log(JSON.stringify({ since, transcripts: results.length, tools: Object.fromEntries(byTool), failures, perTranscript }, null, 2));
+  console.log(JSON.stringify({ since, transcripts: results.length, missing, tools: Object.fromEntries(byTool), failures, perTranscript }, null, 2));
 } else {
-  console.log(`${results.length} transcripts, ${failures.length} failed T3 tool calls`);
+  console.log(`${results.length} transcripts, ${failures.length} failed T3 tool calls${missing.length ? `, no transcript for ${missing.join(" ")}` : ""}`);
   console.log("tool\tcalls\terrors\tretried");
   for (const [tool, row] of [...byTool].sort((a, b) => b[1].errors - a[1].errors || b[1].calls - a[1].calls)) {
     console.log(`${tool}\t${row.calls}\t${row.errors}\t${row.retried}`);

@@ -104,11 +104,11 @@ const SNAPSHOT_DIR = join(ROOT, "t3", "snapshot");
 const SNAPSHOT = JSON.parse(readFileSync(join(SNAPSHOT_DIR, "tools.json"), "utf8"));
 const T3_TOOLS = SNAPSHOT.tools;
 const GUIDANCE = Object.fromEntries(["claude", "codex"].map((p) => [p, readFileSync(join(SNAPSHOT_DIR, `guidance.${p}.md`), "utf8")]));
-const T3_IDENTIFIERS = new Set(
-  [...Object.values(T3_TOOLS).flatMap((t) => [...t.params, ...(t.result ?? []), ...t.values, ...(t.optionIds ?? []), t.description]), ...Object.values(GUIDANCE)].flatMap(
-    (text) => text.match(/[A-Za-z_][A-Za-z0-9_]*/g) ?? [],
-  ),
-);
+const T3_VALUES = new Set(Object.values(T3_TOOLS).flatMap((t) => [...t.values, ...(t.optionIds ?? [])]));
+const T3_FIELDS = new Set(Object.values(T3_TOOLS).flatMap((t) => [...t.params, ...(t.result ?? [])].flatMap((path) => path.split("."))));
+const T3_PROSE = [...Object.values(T3_TOOLS).map((t) => t.description), ...Object.values(GUIDANCE)].join("\n");
+const RESULT_FIELDS_NAMED_IN_PROSE = new Set(["childThreadId", "webhookUrl"]);
+const knownField = (token) => T3_FIELDS.has(token) || T3_VALUES.has(token) || (RESULT_FIELDS_NAMED_IN_PROSE.has(token) && T3_PROSE.includes(token));
 
 const RELIED_ON_GUIDANCE = [
   "Delegated children never watch, even if the brief says babysit.",
@@ -122,7 +122,7 @@ const guidanceFindings = () =>
       .filter(([, text]) => !text.includes(line))
       .map(([provider]) => `t3/snapshot/guidance.${provider}.md [t3-guidance] T3 no longer injects "${line}"; put the rule back into the skills that relied on it`),
   );
-const NOT_T3_IDENTIFIERS = new Set(["native_decide", "cyberPolicy"]);
+const NOT_T3_IDENTIFIERS = new Set(["native_decide", "cyberPolicy", "spawn_agent"]);
 const TOOL_NAME = /`([a-z][a-z0-9]*(?:_[a-z0-9]+)+)`/g;
 const PARAM_TOKENS = [/`([a-z]+[A-Z][A-Za-z0-9]*)`/g, /`([a-z][A-Za-z0-9]*):/g, /"([a-z][A-Za-z0-9]*)"\s*:/g, /`[a-z]+\.([a-z]+[A-Z][A-Za-z0-9]*)`/g];
 
@@ -131,7 +131,7 @@ function t3Findings(line) {
   const named = [];
   for (const [, name] of line.matchAll(TOOL_NAME)) {
     if (T3_TOOLS[name]) named.push(name);
-    else if (!T3_IDENTIFIERS.has(name) && !NOT_T3_IDENTIFIERS.has(name)) findings.push(`[t3-tool] \`${name}\` is not a tool in t3/snapshot/tools.json (T3 ${SNAPSHOT.t3Version})`);
+    else if (!T3_VALUES.has(name) && !NOT_T3_IDENTIFIERS.has(name)) findings.push(`[t3-tool] \`${name}\` is not a tool in t3/snapshot/tools.json (T3 ${SNAPSHOT.t3Version})`);
   }
   for (const name of named) {
     const [only, ...rest] = T3_TOOLS[name].providers;
@@ -139,7 +139,7 @@ function t3Findings(line) {
   }
   if (!named.length) return findings;
   for (const token of new Set(PARAM_TOKENS.flatMap((re) => [...line.matchAll(re)].map((m) => m[1])))) {
-    if (!T3_IDENTIFIERS.has(token) && !NOT_T3_IDENTIFIERS.has(token)) findings.push(`[t3-param] \`${token}\` is on a line that names ${named.join(", ")} but is nowhere in t3/snapshot`);
+    if (!knownField(token) && !NOT_T3_IDENTIFIERS.has(token)) findings.push(`[t3-param] \`${token}\` is on a line that names ${named.join(", ")} but is no parameter, result field or value in t3/snapshot`);
   }
   return findings;
 }

@@ -23,6 +23,7 @@ Anything a skill needs at runtime lives under its own `references/`, `playbooks/
 `tools.json` lists every T3 tool with the providers that see it, its parameters and enum values, and the result fields of a few read-only tools.
 `guidance.claude.md` and `guidance.codex.md` hold the text T3 injects into a fresh Claude thread and a fresh Codex thread.
 `scripts/t3-snapshot.mjs` captures all three from the transcripts of two fresh threads.
+Parameters come from the schemas the Claude thread is offered; both providers talk to the same T3 tool server, and the Codex capture records only which tools Codex sees.
 `t3/probes/results.json` records the runtime facts below, observed by `scripts/t3-probe.mjs` in throwaway threads on both providers.
 Each fact names its probe in brackets.
 `t3/INVENTORY.md` maps every T3 tool, parameter and behavior bstack names to its status, with the source line or probe behind it.
@@ -53,7 +54,8 @@ The rest date from the 2026-10-10 probe.
 ## T3 facts
 
 Observed on T3 0.1.16-nightly.20261210.6030 on both providers unless a source line at commit 55b977f806 is cited.
-All of it also holds on stable v0.1.15, except that only the nightly's injected guidance tells agents to prefer T3's PR tools to forge CLIs.
+Stable v0.1.15 has every tool and behavior bstack uses.
+Three differences are nightly only: the injected guidance says to use T3's PR tools and "not forge CLIs", where stable only prefers them; `t3_thread_send` refuses a thread that waits on a question; and `t3_thread_launch` advertises `modelSelection` with `instanceId`, which stable also accepts.
 
 ### Children and threads
 
