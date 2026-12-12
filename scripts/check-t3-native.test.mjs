@@ -1,0 +1,36 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+function check(skillLine) {
+  const dir = mkdtempSync(join(tmpdir(), "check-t3-native-"));
+  cpSync(join(ROOT, "scripts"), join(dir, "scripts"), { recursive: true });
+  cpSync(join(ROOT, "t3", "snapshot"), join(dir, "t3", "snapshot"), { recursive: true });
+  writeFileSync(join(dir, "T3-NATIVE.md"), "# T3-native contract\n");
+  mkdirSync(join(dir, "skills", "probe"), { recursive: true });
+  writeFileSync(join(dir, "skills", "probe", "SKILL.md"), `---\nname: probe\ndescription: A test skill.\n---\n\n${skillLine}\n`);
+  return spawnSync("node", [join(dir, "scripts", "check-t3-native.mjs")], { encoding: "utf8" });
+}
+
+test("a tool T3 offers, named with its real parameters, passes", () => {
+  const run = check('Call `t3_thread_read` with `view: "activity"` and `afterPosition: -1`, then follow `nextPosition` until `hasMore` is false.');
+  assert.equal(run.status, 0, run.stdout);
+});
+
+test("a tool missing from the snapshot fails", () => {
+  const run = check("Answer it with `t3_pending_request_respond`.");
+  assert.equal(run.status, 1);
+  assert.match(run.stdout, /\[t3-tool\] `t3_pending_request_respond`/);
+});
+
+test("a parameter missing from the snapshot fails on a line that names a tool", () => {
+  const run = check("Call `t3_thread_read` with `pageCursor` set to the last page.");
+  assert.equal(run.status, 1);
+  assert.match(run.stdout, /\[t3-param\] `pageCursor`/);
+});

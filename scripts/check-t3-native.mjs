@@ -99,6 +99,37 @@ function standardFindings(name, markdown, skillText) {
   return findings;
 }
 
+const SNAPSHOT_DIR = join(ROOT, "t3", "snapshot");
+const SNAPSHOT = JSON.parse(readFileSync(join(SNAPSHOT_DIR, "tools.json"), "utf8"));
+const T3_TOOLS = SNAPSHOT.tools;
+const T3_IDENTIFIERS = new Set(
+  [
+    ...Object.values(T3_TOOLS).flatMap((t) => [...t.params, ...(t.result ?? []), ...t.values, ...(t.optionIds ?? []), t.description]),
+    ...["guidance.claude.md", "guidance.codex.md"].map((f) => readFileSync(join(SNAPSHOT_DIR, f), "utf8")),
+  ].flatMap((text) => text.match(/[A-Za-z_][A-Za-z0-9_]*/g) ?? []),
+);
+const NOT_T3_IDENTIFIERS = new Set(["native_decide", "cyberPolicy"]);
+const TOOL_NAME = /`([a-z][a-z0-9]*(?:_[a-z0-9]+)+)`/g;
+const PARAM_TOKENS = [/`([a-z]+[A-Z][A-Za-z0-9]*)`/g, /`([a-z][A-Za-z0-9]*):/g, /"([a-z][A-Za-z0-9]*)"\s*:/g, /`[a-z]+\.([a-z]+[A-Z][A-Za-z0-9]*)`/g];
+
+function t3Findings(line) {
+  const findings = [];
+  const named = [];
+  for (const [, name] of line.matchAll(TOOL_NAME)) {
+    if (T3_TOOLS[name]) named.push(name);
+    else if (!T3_IDENTIFIERS.has(name) && !NOT_T3_IDENTIFIERS.has(name)) findings.push(`[t3-tool] \`${name}\` is not a tool in t3/snapshot/tools.json (T3 ${SNAPSHOT.t3Version})`);
+  }
+  for (const name of named) {
+    const [only, ...rest] = T3_TOOLS[name].providers;
+    if (!rest.length && !new RegExp(only, "i").test(line)) findings.push(`[t3-provider] \`${name}\` exists only on ${only}; say so on this line`);
+  }
+  if (!named.length) return findings;
+  for (const token of new Set(PARAM_TOKENS.flatMap((re) => [...line.matchAll(re)].map((m) => m[1])))) {
+    if (!T3_IDENTIFIERS.has(token) && !NOT_T3_IDENTIFIERS.has(token)) findings.push(`[t3-param] \`${token}\` is on a line that names ${named.join(", ")} but is nowhere in t3/snapshot`);
+  }
+  return findings;
+}
+
 function walk(dir) {
   return readdirSync(dir).flatMap((entry) => {
     if (entry === "node_modules" || entry === "bun.lock") return [];
@@ -165,7 +196,7 @@ function checkSkill(name) {
         if (rule.re.test(line) && !rule.unless?.test(line)) findings.push(`${rel}:${i + 1} [${rule.id}] ${rule.hint}: ${line.trim().slice(0, 140)}`);
       }
       if (!isMarkdown) return;
-      for (const finding of [...skillNameFindings(line), ...locationFindings(line)]) findings.push(`${rel}:${i + 1} ${finding}`);
+      for (const finding of [...skillNameFindings(line), ...locationFindings(line), ...t3Findings(line)]) findings.push(`${rel}:${i + 1} ${finding}`);
     });
     if (!isMarkdown) continue;
     markdown.push(lines.join("\n"));
@@ -182,7 +213,11 @@ function checkSkill(name) {
 const allDirs = readdirSync(SKILLS).filter((d) => !d.startsWith(".") && statSync(join(SKILLS, d)).isDirectory()).sort();
 const selected = process.argv.slice(2);
 const targets = selected.length ? selected : allDirs;
-const findings = targets.flatMap(checkSkill);
+const contractFindings = () =>
+  readFileSync(join(ROOT, "T3-NATIVE.md"), "utf8")
+    .split("\n")
+    .flatMap((line, i) => t3Findings(line.startsWith("|") ? line.split("|").slice(2).join("|") : line).map((f) => `T3-NATIVE.md:${i + 1} ${f}`));
+const findings = [...(selected.length ? [] : contractFindings()), ...targets.flatMap(checkSkill)];
 
 for (const f of findings) console.log(f);
 const dirty = new Set(findings.map((f) => f.split(/[/:\s]/)[0]));
