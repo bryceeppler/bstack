@@ -10,7 +10,7 @@ npx skills add bryceeppler/bstack -g -a claude-code -a codex
 
 This puts one copy of each skill in `~/.agents/skills/` (Codex reads it there) and a symlink in `~/.claude/skills/` (Claude Code reads it there). Update with `npx skills update -g`. Drop `-g` to install into a single project instead, but install one way or the other, not both: when a skill name exists in both `~/.agents/skills` and a project's `.agents/skills`, Codex resolves neither on `$<name>`.
 
-You also need `gh` (the only forge pstack uses) and Python 3 for `babysit-pr`'s `pr-wait`.
+You also need `gh` with the `github/gh-stack` extension, for stacks and for `babysit-pr`'s `pr-wait`, and Python 3 for `pr-wait`.
 
 ## Get started
 
@@ -27,12 +27,12 @@ Codex threads run every skill as `$<name>` where this README and the skills writ
   Your choices live in `~/.config/pstack/pstack-models.md`, which `/setup-pstack` writes and which you can keep in a private config repo linked to that path.
   A skill resolves each role in this order: the `## project <owner>/<repo>` section matching the checkout's `origin`, then the file's global line, then the skill's built-in default.
   Each layer wins only for the roles it sets, so a short file overrides a few roles and leaves the rest on their defaults.
-- **Worktrees.** A writer that needs its own tree is a `t3_thread_launch` thread with a worktree, one writer per worktree.
-- **PRs.** `gh` opens them, `link_pull_request` registers every layer, and the `babysit-pr` skill does every wait: `watch_pull_request` wakes the thread when checks finish, someone comments, or the branch conflicts, one 30-minute backstop catches what the watch cannot see, and `pr-wait --check` turns each wake into a merge verdict.
+- **Worktrees.** A writer that needs its own tree is a `delegate_task` child with `isolation: "worktree"`, one writer per worktree.
+- **PRs.** T3's PR tools open, read, update and merge them, `gh stack` builds and lands stacks, and the `babysit-pr` skill does every wait: `watch_pull_request` wakes the thread when checks finish, someone comments, the branch conflicts or the PR merges, one 30-minute backstop catches what the watch cannot see, and `pr-wait --check` turns each wake into a merge verdict.
 - **Cadence.** Hourly audits and other recurring work run through `schedule_task`.
 - **Both harnesses.** Almost every skill is user-only: `disable-model-invocation` hides it on Claude Code and `agents/openai.yaml` hides it on Codex. Skills reach each other by reading `../<name>/SKILL.md` from their own directory, and a brief hands a child the absolute path of any skill it must follow. Skills that create skills write to `.agents/skills/` and symlink `.claude/skills/`.
 
-[T3-NATIVE.md](./T3-NATIVE.md) is the contract that maps every Cursor mechanism upstream uses to its T3 equivalent, with the harness facts it rests on. `node scripts/check-t3-native.mjs` enforces it.
+[T3-NATIVE.md](./T3-NATIVE.md) is the contract that maps every Cursor mechanism upstream uses to its T3 equivalent, with the harness facts it rests on. `node scripts/check-t3-native.mjs` enforces it, and fails on any T3 tool or parameter that the committed snapshot of T3 in `t3/snapshot/` lacks.
 
 ## Skills
 

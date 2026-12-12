@@ -21,7 +21,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 ## Phase B: Fan out
 
-Spawn all N candidates in one turn, each with the task, the absolute path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected. A candidate that writes code is a `t3_thread_launch` thread titled `arena <slug>: candidate <n>`, with `workspaceStrategy: {"type":"worktree","baseRef":"<base commit>","branch":"arena-<slug>-<n>","startFromOrigin":false}`, `modelSelection: {"instanceId": ..., "model": ..., "options": ...}` from its seat, and the brief in `message`. Wait on it with `t3_thread_wait` and take its worktree path from `t3_thread_read`. Any other candidate is a `delegate_task` child with `mode: "async"`, the same title, `target` from its seat, and its `/tmp` output path. Its completion notification wakes you.
+Spawn all N candidates in one turn, each with the task, the absolute path to the shared grounding, its own output path, and instructions to produce the artifact and a short rationale naming the alternatives it considered and what it rejected. Each candidate is a `delegate_task` child titled `arena <slug>: candidate <n>`, with `mode: "async"` and `target` from its seat, and its completion notification wakes you. A candidate that writes code gets `isolation: "worktree"`, a new checkout off your `HEAD`, which is the base commit, and `t3_thread_read` gives its `thread.worktreePath`. Any other candidate gets its `/tmp` output path.
 
 If a candidate produces no output, proceed with N-1 and note the dropout.
 

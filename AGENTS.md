@@ -28,3 +28,14 @@ Nothing comes from another T3 port.
 4. Run the checker, then `git cherry-pick --continue`.
 
 Pass a commit to sync to that commit instead of upstream's head.
+
+## After a T3 update
+
+T3 changes its tools and the guidance it injects without notice, so bstack records both in `t3/` (T3-NATIVE.md, Drift).
+
+1. Run `scripts/t3-drift.sh` from a clean branch.
+   It re-captures `t3/snapshot/`, reruns every probe into `t3/probes/results.json`, cleans the probe sandbox, and runs the checker and its tests.
+2. Read `git diff t3/`.
+   A changed tool, parameter, guidance line or probe result is the change list.
+3. Fix every finding the checker names, and every T3-NATIVE.md fact a changed probe result contradicts, then update `t3/INVENTORY.md`.
+4. Settle the threads the scripts print.

@@ -30,6 +30,7 @@ const RULES = [
   { id: "persona-dir", re: /(^|[^a-z])agents\/(poteto-agent|comment-sicko)/, hint: "briefs live in the owning skill's references/" },
   { id: "trunk-read", re: /origin\/main:pstack\//, hint: "read the installed copy from the skills dir" },
   { id: "graphite", re: /(^|[\s`("])gt (log|submit|sync|restack|info|create|modify|get|checkout)\b|\bGraphite\b|execFileSync\(\s*"gt"/, hint: "no gt; stack order comes from list_thread_pull_requests" },
+  { id: "thread-read-order", re: /nextPosition/, unless: /afterPosition/, hint: "t3_thread_read returns the newest page first, so read from the start with afterPosition: -1" },
   { id: "models-path", re: /pstack-models/, unless: /~\/\.config\/pstack\/pstack-models\.md/, hint: "name the models file as ~/.config/pstack/pstack-models.md" },
   { id: "brief-invoke", re: /\bbriefs?\b[^.]{0,60}\b(start|open|begin)s?\b[^.]{0,30}(`\/[a-z]|`\$[a-z])/i, hint: "a brief gives the absolute SKILL.md path, never /<name> or $<name>" },
 ];
@@ -95,6 +96,55 @@ function standardFindings(name, markdown, skillText) {
   }
   if (!NO_DELEGATION.has(name) && markdown.some((t) => t.includes("delegate_task")) && !skillText.includes(STANDARD_DELEGATION)) {
     findings.push(`${name}/SKILL.md [delegation-defaults] add "Every \`delegate_task\` call follows the defaults in the Subagents section of \`../poteto-mode/SKILL.md\`."`);
+  }
+  return findings;
+}
+
+const SNAPSHOT_DIR = join(ROOT, "t3", "snapshot");
+const SNAPSHOT = JSON.parse(readFileSync(join(SNAPSHOT_DIR, "tools.json"), "utf8"));
+const T3_TOOLS = SNAPSHOT.tools;
+const GUIDANCE = Object.fromEntries(["claude", "codex"].map((p) => [p, readFileSync(join(SNAPSHOT_DIR, `guidance.${p}.md`), "utf8")]));
+const T3_VALUES = new Set(Object.values(T3_TOOLS).flatMap((t) => t.values));
+const MODEL_OPTION_IDS = new Set(Object.values(T3_TOOLS).flatMap((t) => t.optionIds ?? []));
+const T3_FIELDS = new Set(Object.values(T3_TOOLS).flatMap((t) => [...t.params, ...(t.result ?? [])].flatMap((path) => path.split("."))));
+const T3_PROSE = [...Object.values(T3_TOOLS).map((t) => t.description), ...Object.values(GUIDANCE)].join("\n");
+const RESULT_FIELDS_NAMED_IN_PROSE = new Set(["childThreadId", "webhookUrl"]);
+const knownField = (token) => T3_FIELDS.has(token) || MODEL_OPTION_IDS.has(token) || (RESULT_FIELDS_NAMED_IN_PROSE.has(token) && T3_PROSE.includes(token));
+
+const RELIED_ON_GUIDANCE = [
+  "Delegated children never watch, even if the brief says babysit.",
+  "Follow a running delegate's `next`. Don't poll it",
+  "Stop a delegate run you replace or no longer need with `task_cancel`",
+  "Link each PR you create, take over, or push to",
+];
+const guidanceFindings = () =>
+  RELIED_ON_GUIDANCE.flatMap((line) =>
+    Object.entries(GUIDANCE)
+      .filter(([, text]) => !text.includes(line))
+      .map(([provider]) => `t3/snapshot/guidance.${provider}.md [t3-guidance] T3 no longer injects "${line}"; put the rule back into the skills that relied on it`),
+  );
+const NOT_T3_IDENTIFIERS = new Set(["native_decide", "cyberPolicy", "spawn_agent"]);
+const TOOL_NAME = /`([a-z][a-z0-9]*(?:_[a-z0-9]+)+)`/g;
+const KEY_TOKENS = [/`([a-z][A-Za-z0-9]*):/g, /"([a-z][A-Za-z0-9]*)"\s*:/g, /`[a-z]+\.([a-z]+[A-Z][A-Za-z0-9]*)`/g];
+const NAME_TOKENS = [/`([a-z]+[A-Z][A-Za-z0-9]*)`/g];
+const tokens = (line, patterns) => new Set(patterns.flatMap((re) => [...line.matchAll(re)].map((m) => m[1])));
+
+function t3Findings(line) {
+  const findings = [];
+  const named = [];
+  for (const [, name] of line.matchAll(TOOL_NAME)) {
+    if (T3_TOOLS[name]) named.push(name);
+    else if (!T3_VALUES.has(name) && !NOT_T3_IDENTIFIERS.has(name)) findings.push(`[t3-tool] \`${name}\` is not a tool in t3/snapshot/tools.json (T3 ${SNAPSHOT.t3Version})`);
+  }
+  for (const name of named) {
+    const [only, ...rest] = T3_TOOLS[name].providers;
+    if (!rest.length && !new RegExp(only, "i").test(line)) findings.push(`[t3-provider] \`${name}\` exists only on ${only}; say so on this line`);
+  }
+  if (!named.length) return findings;
+  const keys = tokens(line, KEY_TOKENS);
+  const names = [...tokens(line, NAME_TOKENS)].filter((token) => !keys.has(token) && !T3_VALUES.has(token));
+  for (const token of [...keys, ...names]) {
+    if (!knownField(token) && !NOT_T3_IDENTIFIERS.has(token)) findings.push(`[t3-param] \`${token}\` is on a line that names ${named.join(", ")} but is no parameter, result field or value in t3/snapshot`);
   }
   return findings;
 }
@@ -165,7 +215,7 @@ function checkSkill(name) {
         if (rule.re.test(line) && !rule.unless?.test(line)) findings.push(`${rel}:${i + 1} [${rule.id}] ${rule.hint}: ${line.trim().slice(0, 140)}`);
       }
       if (!isMarkdown) return;
-      for (const finding of [...skillNameFindings(line), ...locationFindings(line)]) findings.push(`${rel}:${i + 1} ${finding}`);
+      for (const finding of [...skillNameFindings(line), ...locationFindings(line), ...t3Findings(line)]) findings.push(`${rel}:${i + 1} ${finding}`);
     });
     if (!isMarkdown) continue;
     markdown.push(lines.join("\n"));
@@ -182,7 +232,11 @@ function checkSkill(name) {
 const allDirs = readdirSync(SKILLS).filter((d) => !d.startsWith(".") && statSync(join(SKILLS, d)).isDirectory()).sort();
 const selected = process.argv.slice(2);
 const targets = selected.length ? selected : allDirs;
-const findings = targets.flatMap(checkSkill);
+const contractFindings = () =>
+  readFileSync(join(ROOT, "T3-NATIVE.md"), "utf8")
+    .split("\n")
+    .flatMap((line, i) => t3Findings(line.startsWith("|") ? line.split("|").slice(2).join("|") : line).map((f) => `T3-NATIVE.md:${i + 1} ${f}`));
+const findings = [...(selected.length ? [] : [...contractFindings(), ...guidanceFindings()]), ...targets.flatMap(checkSkill)];
 
 for (const f of findings) console.log(f);
 const dirty = new Set(findings.map((f) => f.split(/[/:\s]/)[0]));

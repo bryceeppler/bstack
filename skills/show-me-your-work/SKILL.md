@@ -56,7 +56,7 @@ Commit it only when the work is ambitious enough that a reviewer needs the trail
 
 ## Audit the log against the transcript
 
-At the end of the run, before handing back, check the log told the truth. Read this run's thread with `t3_thread_read` (`view: "activity"`, following `nextPosition` until `hasMore` is false and recovering truncated items with `itemId` plus `textOffset`). Find its id with `t3_thread_search` on the run's opening user prompt. Don't pass another project's `projectId`. That reads unrelated private chats. Walk this run's rows against what actually happened. Each stretch of them begins at one of this run's `start` rows, or at the first row if this run created the log, and ends at the next `start` row of another run:
+At the end of the run, before handing back, check the log told the truth. Read this run's thread with `t3_thread_read` (`view: "activity"` from `afterPosition: -1`, following `nextPosition` until `hasMore` is false and recovering truncated items with `itemId` plus `textOffset`). Find its id with `t3_thread_search` on the run's opening user prompt. Don't pass another project's `projectId`. That reads unrelated private chats. Walk this run's rows against what actually happened. Each stretch of them begins at one of this run's `start` rows, or at the first row if this run created the log, and ends at the next `start` row of another run:
 
 - Check that every row maps to a real decision or action.
 - Check that each row's evidence resolves and shows what the row claims.
@@ -66,7 +66,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an 
 
 ## Cross-model review of the trail
 
-Before handing back, spawn a `delegate_task` child titled `Trail reviewer` on another provider's model than the one that did the work, picked from `orchestrator_capabilities`. Self-review is not a substitute. Its brief gives the log's absolute path and this run's thread id, and says "read-only: inspect only, no writes, no git commands" and "Do not delegate". The subagent reads the audit trail and the run's transcript (`t3_thread_read` with `view: "activity"`, following `nextPosition` until `hasMore` is false and recovering truncated items with `itemId` plus `textOffset`), then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
+Before handing back, spawn a `delegate_task` child titled `Trail reviewer` on another provider's model than the one that did the work, picked from `orchestrator_capabilities`. Self-review is not a substitute. Its brief gives the log's absolute path and this run's thread id, and says "read-only: inspect only, no writes, no git commands" and "Do not delegate". The subagent reads the audit trail and the run's transcript (`t3_thread_read` with `view: "activity"` from `afterPosition: -1`, following `nextPosition` until `hasMore` is false and recovering truncated items with `itemId` plus `textOffset`), then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
 
 - Decisions logged with weak or absent evidence.
 - Verification steps skipped or claimed without proof in the transcript.

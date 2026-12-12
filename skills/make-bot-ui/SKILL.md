@@ -27,7 +27,7 @@ The run sees the request only through the prompt's placeholders.
 
 ## Report the URL
 
-The `schedule_task` result carries `webhookUrl`. Report it to the user. If it is missing, this environment has no T3 Connect tunnel. Tell the user to enable T3 Connect remote access. Do not guess the URL.
+The `schedule_task` call that creates the task returns `webhookUrl`, and no later call does. Report it to the user. If it is missing, this environment has no T3 Connect tunnel. Tell the user to enable T3 Connect remote access. Do not guess the URL.
 
 ## Host the page on this computer
 

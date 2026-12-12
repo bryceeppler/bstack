@@ -26,13 +26,13 @@ Open a task list (your harness's task tool, or a checklist file at `~/.local/sta
 
 ## Phase B: Fan out
 
-Spawn all N workers in one turn as `delegate_task` children with `mode: "async"`, a `title` naming the slice or race arm, and the step 3 `target`, left unset for `auto` or `inherit-parent`. Children share your checkout, so parallel writers there own disjoint files and run no git commands. A worker that needs its own tree or branch is a `t3_thread_launch` thread with `workspaceStrategy: {"type":"worktree","baseRef":"<commit or branch>","branch":"<new branch>","startFromOrigin":false}`, `modelSelection: {"instanceId": ..., "model": ..., "options": ...}` from step 4, and the brief in `message`. Commit first, because uncommitted edits do not reach a new worktree. One writer per worktree or branch.
+Spawn all N workers in one turn as `delegate_task` children with `mode: "async"`, a `title` naming the slice or race arm, and the step 3 `target`, left unset for `auto` or `inherit-parent`. Children share your checkout by default, so parallel writers there own disjoint files and run no git commands. A worker that needs its own tree or branch gets `isolation: "worktree"`, a new checkout off your `HEAD`. Commit first, because uncommitted edits do not reach a new worktree. One writer per worktree or branch.
 
-When a worker must start from a non-default branch, launch it as a `t3_thread_launch` thread with that branch as `baseRef`.
+A worker that must start from another branch or commit is a `t3_thread_launch` thread with a `clientRequestId`, `workspaceStrategy: {"type":"worktree","baseRef":"<branch or commit>","branch":"<new branch>"}`, `modelSelection: {"instanceId": ..., "model": ..., "options": ...}` from step 3, and the brief in `message`.
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
 
-End the turn after spawning. Each child's completion notification wakes you. Use `task_status` only when you need a result mid-turn, and `t3_thread_wait` for a launched thread. If a worker drops out, proceed with N-1 and note it.
+End the turn after spawning. Each child's completion notification wakes you. Wait on a launched thread with `t3_thread_wait`. If a worker drops out, proceed with N-1 and note it.
 
 ## Phase C: Aggregate
 
