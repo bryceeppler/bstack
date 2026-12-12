@@ -280,6 +280,7 @@ The checker fails on:
 - a Cursor mechanism in skill text
 - a backticked T3 tool name that is not in `t3/snapshot/tools.json`, a parameter on the same line that is nowhere in the snapshot, or a one-provider tool on a line that does not name its provider
 - a `RELIED_ON_GUIDANCE` line missing from either guidance snapshot
+- a line that pages `t3_thread_read` by `nextPosition` without starting from `afterPosition`
 - a bold skill name that resolves to no directory, and a broken or escaping relative link
 - a frontmatter `name` that differs from its directory
 - a `disable-model-invocation` skill without the matching `agents/openai.yaml`, or the reverse, and a `paths` skill that is also user-only
