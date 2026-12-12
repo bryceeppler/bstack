@@ -86,11 +86,11 @@ async function scan(file) {
       }
     } else {
       const payload = record.payload ?? {};
-      if (payload.type === "item_completed" && payload.item?.type === "McpToolCall" && payload.item.server === "t3-code") {
+      if (payload.type === "item_completed" && payload.item?.type === "McpToolCall" && payload.item.server?.startsWith("t3-code")) {
         const result = payload.item.result ?? {};
         const failed = payload.item.status === "failed" || result.isError || payload.item.error;
         calls.push({ id: payload.item.id, tool: payload.item.tool, at, args: payload.item.arguments, error: failed ? errorText(payload.item.error?.message ?? result.content) : null });
-      } else if (payload.type === "mcp_tool_call_end" && payload.invocation?.server === "t3-code") {
+      } else if (payload.type === "mcp_tool_call_end" && payload.invocation?.server?.startsWith("t3-code")) {
         const err = payload.result?.Err ?? (payload.result?.Ok?.isError ? payload.result.Ok.content : null);
         calls.push({ id: payload.call_id, tool: payload.invocation.tool, at, args: payload.invocation.arguments, error: err ? errorText(err) : null });
       } else if (payload.type === "item_completed" && payload.item?.type === "CommandExecution") {
@@ -109,7 +109,7 @@ async function scan(file) {
 const targets = [...files, ...threads.flatMap(transcriptsForThread)];
 const discovered = targets.length
   ? targets
-  : [...new Set([...rgFiles(CLAUDE_ROOT, "mcp__t3-code__"), ...[CODEX_ROOT, CODEX_ARCHIVE].flatMap((root) => rgFiles(root, '"server":"t3-code"'))])];
+  : [...new Set([...rgFiles(CLAUDE_ROOT, "mcp__t3-code__"), ...[CODEX_ROOT, CODEX_ARCHIVE].flatMap((root) => rgFiles(root, '"server":"t3-code'))])];
 
 const results = [];
 for (const file of discovered.filter((f) => existsSync(f))) {

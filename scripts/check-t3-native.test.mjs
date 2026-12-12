@@ -44,3 +44,9 @@ test("a snapshot that loses a guidance line skills rely on fails", () => {
   assert.equal(run.status, 1);
   assert.match(run.stdout, /guidance\.codex\.md \[t3-guidance\]/);
 });
+
+test("reading a transcript by nextPosition without starting from afterPosition fails", () => {
+  const run = check('Read it with `t3_thread_read` (`view: "activity"`), following `nextPosition` until `hasMore` is false.');
+  assert.equal(run.status, 1);
+  assert.match(run.stdout, /\[thread-read-order\]/);
+});

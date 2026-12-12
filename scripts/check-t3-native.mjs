@@ -30,6 +30,7 @@ const RULES = [
   { id: "persona-dir", re: /(^|[^a-z])agents\/(poteto-agent|comment-sicko)/, hint: "briefs live in the owning skill's references/" },
   { id: "trunk-read", re: /origin\/main:pstack\//, hint: "read the installed copy from the skills dir" },
   { id: "graphite", re: /(^|[\s`("])gt (log|submit|sync|restack|info|create|modify|get|checkout)\b|\bGraphite\b|execFileSync\(\s*"gt"/, hint: "no gt; stack order comes from list_thread_pull_requests" },
+  { id: "thread-read-order", re: /nextPosition/, unless: /afterPosition/, hint: "t3_thread_read returns the newest page first, so read from the start with afterPosition: -1" },
   { id: "models-path", re: /pstack-models/, unless: /~\/\.config\/pstack\/pstack-models\.md/, hint: "name the models file as ~/.config/pstack/pstack-models.md" },
   { id: "brief-invoke", re: /\bbriefs?\b[^.]{0,60}\b(start|open|begin)s?\b[^.]{0,30}(`\/[a-z]|`\$[a-z])/i, hint: "a brief gives the absolute SKILL.md path, never /<name> or $<name>" },
 ];
