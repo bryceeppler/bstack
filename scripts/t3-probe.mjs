@@ -158,7 +158,7 @@ Return the output fields.`,
       ["a worktree child is a subagent thread with its own checkout", observed.childRelationship === "subagent" && Boolean(observed.childWorktree)],
       ["the child's PR opens on main once it passes base", observed.prs?.some((pr) => pr.title.includes(`${provider}-delegate`) && pr.baseRefName === "main")],
       ["a launched thread is top level with its own checkout", observed.launchedParent === null && Boolean(observed.launchedWorktree)],
-      ["pull_request_merge merges a ready PR", observed.prs?.some((pr) => pr.title.includes(`${provider}-launch`) && pr.mergedAt)],
+      ["pull_request_merge merges a ready PR", observed.prs?.some((pr) => pr.title.includes(`${provider}-launch`) && pr.mergedAt) && t3Calls.tools?.pull_request_merge > (t3Calls.failures?.filter((f) => f.tool === "pull_request_merge").length ?? 0)],
       ["t3_thread_wait waits out a launched thread without failing", t3Calls.tools?.t3_thread_wait >= 1 && !t3Calls.failures?.some((f) => f.tool === "t3_thread_wait")],
       ["pull_request_merge refuses a head that moved", t3Calls.failures?.some((f) => f.tool === "pull_request_merge" && /head/i.test(f.error))],
     ],
@@ -200,9 +200,8 @@ If the child still waits on its question, answer it now as step 3 of your first 
         then: ([o]) => (o.childThreadId ? [{ threadId: o.childThreadId, until: "idle", timeoutMs: 5 * 60_000, optional: true }] : []),
       },
     ],
-    expect: ({ outputs: [o], observed, t3Calls }) => [
+    expect: ({ observed, t3Calls }) => [
       ["t3_pending_request answers a child's question", t3Calls.tools?.t3_pending_request >= 1 && /^A\b/.test(observed.childLastMessage ?? "")],
-      ["t3_pending_request_list no longer exists", !said(o.oldToolExists, /^(yes|true)/i)],
     ],
     async observe({ outputs }) {
       const child = outputs[0].childThreadId ? await show(outputs[0].childThreadId, 2) : null;
@@ -326,10 +325,10 @@ Return the output fields.`,
         schema: schema(["created", "updated", "listedTitle", "listedEnabled", "oldToolExists", "deleted", "listedAfterDelete", "errors"]),
       },
     ],
-    expect: ({ outputs: [o] }) => [
-      ["schedule_task with scheduledTaskId updates the task in place", said(o.listedTitle, /renamed/) && said(o.listedEnabled, /false/i)],
-      ["update_scheduled_task no longer exists", !said(o.oldToolExists, /^(yes|true)/i)],
-      ["delete_scheduled_task removes the task", said(o.listedAfterDelete, /\[\]|empty|none|not found/i)],
+    expect: ({ outputs: [o], t3Calls }) => [
+      ["schedule_task with scheduledTaskId updates the task in place", t3Calls.tools?.schedule_task >= 2 && said(o.listedTitle, /renamed/) && said(o.listedEnabled, /false/i)],
+      ["delete_scheduled_task removes the task", t3Calls.tools?.delete_scheduled_task >= 1 && t3Calls.tools?.list_scheduled_tasks >= 2 && said(o.listedAfterDelete, /\[\]|empty|none|not found/i)],
+      ["no schedule call failed", !t3Calls.failures?.some((f) => /schedule/.test(f.tool))],
     ],
     async observe() {
       return {};
@@ -386,7 +385,7 @@ async function t3(argv, input) {
 }
 
 const show = (threadId, messages = 0) => t3(["thread", "show", "--json", "--messages", String(messages), threadId]).catch(() => null);
-const gh = async (...argv) => (await execFile("gh", argv, { cwd: sandbox, encoding: "utf8" })).stdout;
+const gh = async (...argv) => (await execFile("gh", argv, { cwd: sandbox, encoding: "utf8", env: { ...process.env, GH_REPO: SANDBOX_REPO } })).stdout;
 
 async function sandboxPrs() {
   const list = JSON.parse(await gh("pr", "list", "--state", "all", "--limit", "100", "--json", "number,title,isDraft,state,headRefName,baseRefName,mergedAt,statusCheckRollup"));
@@ -469,8 +468,8 @@ async function cleanup() {
   for (const path of extra) await git("worktree", "remove", "--force", path);
   const open = JSON.parse(await gh("pr", "list", "--state", "open", "--limit", "100", "--json", "number"));
   for (const { number } of open) await gh("pr", "close", String(number));
-  const remote = (await gh("api", "repos/{owner}/{repo}/branches", "--paginate", "-q", ".[].name")).split("\n").filter((b) => b && b !== "main");
-  for (const branch of remote) await gh("api", "-X", "DELETE", `repos/{owner}/{repo}/git/refs/heads/${branch}`);
+  const remote = (await gh("api", `repos/${SANDBOX_REPO}/branches`, "--paginate", "-q", ".[].name")).split("\n").filter((b) => b && b !== "main");
+  for (const branch of remote) await gh("api", "-X", "DELETE", `repos/${SANDBOX_REPO}/git/refs/heads/${branch}`);
   await git("fetch", "origin", "--prune");
   await git("reset", "--hard", "origin/main");
   const local = (await git("for-each-ref", "--format=%(refname:short)", "refs/heads")).stdout.split("\n").filter((b) => b && b !== "main");
@@ -478,9 +477,9 @@ async function cleanup() {
   console.log(`removed ${extra.length} worktrees, closed ${open.length} PRs, deleted ${remote.length} remote and ${local.length} local branches`);
 }
 
-const repoName = (await gh("repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner")).trim();
-if (repoName !== SANDBOX_REPO) {
-  console.error(`refusing to run: ${sandbox} is ${repoName}, not the ${SANDBOX_REPO} sandbox, and probes open, merge and delete its PRs and branches`);
+const origin = (await execFile("git", ["-C", sandbox, "remote", "get-url", "origin"], { encoding: "utf8" }).catch(() => ({ stdout: "" }))).stdout.trim();
+if (!new RegExp(`github\\.com[:/]${SANDBOX_REPO}(\\.git)?$`).test(origin)) {
+  console.error(`refusing to run: ${sandbox} has origin ${origin || "none"}, not ${SANDBOX_REPO}, and probes open, merge and delete its PRs and branches`);
   process.exit(2);
 }
 

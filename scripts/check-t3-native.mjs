@@ -125,7 +125,9 @@ const guidanceFindings = () =>
   );
 const NOT_T3_IDENTIFIERS = new Set(["native_decide", "cyberPolicy", "spawn_agent"]);
 const TOOL_NAME = /`([a-z][a-z0-9]*(?:_[a-z0-9]+)+)`/g;
-const PARAM_TOKENS = [/`([a-z]+[A-Z][A-Za-z0-9]*)`/g, /`([a-z][A-Za-z0-9]*):/g, /"([a-z][A-Za-z0-9]*)"\s*:/g, /`[a-z]+\.([a-z]+[A-Z][A-Za-z0-9]*)`/g];
+const KEY_TOKENS = [/`([a-z][A-Za-z0-9]*):/g, /"([a-z][A-Za-z0-9]*)"\s*:/g];
+const NAME_TOKENS = [/`([a-z]+[A-Z][A-Za-z0-9]*)`/g, /`[a-z]+\.([a-z]+[A-Z][A-Za-z0-9]*)`/g];
+const tokens = (line, patterns) => new Set(patterns.flatMap((re) => [...line.matchAll(re)].map((m) => m[1])));
 
 function t3Findings(line) {
   const findings = [];
@@ -139,7 +141,9 @@ function t3Findings(line) {
     if (!rest.length && !new RegExp(only, "i").test(line)) findings.push(`[t3-provider] \`${name}\` exists only on ${only}; say so on this line`);
   }
   if (!named.length) return findings;
-  for (const token of new Set(PARAM_TOKENS.flatMap((re) => [...line.matchAll(re)].map((m) => m[1])))) {
+  const keys = tokens(line, KEY_TOKENS);
+  const names = [...tokens(line, NAME_TOKENS)].filter((token) => !keys.has(token) && !T3_VALUES.has(token));
+  for (const token of [...keys, ...names]) {
     if (!knownField(token) && !NOT_T3_IDENTIFIERS.has(token)) findings.push(`[t3-param] \`${token}\` is on a line that names ${named.join(", ")} but is no parameter, result field or value in t3/snapshot`);
   }
   return findings;
