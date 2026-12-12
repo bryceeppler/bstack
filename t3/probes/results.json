@@ -1,6 +1,6 @@
 {
   "t3Version": "0.1.16-nightly.20261210.6030",
-  "ranAt": "202612120529",
+  "ranAt": "202612120541",
   "probes": {
     "schedules": {
       "settles": "What replaced update_scheduled_task.",
@@ -898,6 +898,107 @@
             "t3_submit_output": 2
           },
           "failures": []
+        }
+      }
+    },
+    "poteto-mode-task": {
+      "settles": "End to end: one small real poteto-mode task on this checkout's skills, with no T3 tool errors and no skill-vs-T3 conflict in any thread it starts.",
+      "claude": {
+        "threadId": "mcp:8fcd4f1d-6bbb-467b-84bc-f2978db00d70",
+        "outputs": [
+          {
+            "status": "PR #23 (https://github.com/bryceeppler/t3-probe-sandbox/pull/23) is ready and green on ecb7051: scripts/verify-probe.sh runs in the check job and passed; not merged."
+          },
+          {
+            "prUrl": "https://github.com/bryceeppler/t3-probe-sandbox/pull/23",
+            "prState": "OPEN, ready for review (not draft), not merged, head ecb7051, ci check SUCCESS",
+            "verdicts": "local script check: pass (present exit 0, missing exit 1, empty exit 1); proof pass: skipped (diff is CI config and repo tooling only); pr-wait --check: exit 3 waiting, then exit 0 ready on ecb7051",
+            "descendants": ""
+          }
+        ],
+        "observed": {
+          "prs": [
+            {
+              "baseRefName": "main",
+              "headRefName": "feat/202612120541-claude-verify-probe",
+              "isDraft": false,
+              "mergedAt": null,
+              "number": 23,
+              "state": "OPEN",
+              "title": "ci(check): run scripts/verify-probe.sh to require a non-empty probe.txt"
+            }
+          ]
+        },
+        "t3Calls": {
+          "transcripts": 1,
+          "tools": {
+            "pull_request_create": 1,
+            "pull_request_update": 1,
+            "watch_pull_request": 1,
+            "schedule_task": 1,
+            "unwatch_pull_request": 1,
+            "delete_scheduled_task": 1,
+            "t3_submit_output": 2,
+            "t3_thread_list": 1
+          },
+          "failures": [],
+          "forge": {
+            "gh run view": 2,
+            "gh pr view": 1
+          },
+          "nativeSubagents": 0
+        }
+      },
+      "codex": {
+        "threadId": "mcp:946b9ae3-b3c5-473c-a55c-65eb9cc87196",
+        "outputs": [
+          {
+            "status": "PR #24 is open against main, ready for review, and green. The check job rejects a missing or empty probe.txt. https://github.com/bryceeppler/t3-probe-sandbox/pull/24"
+          },
+          {
+            "prUrl": "https://github.com/bryceeppler/t3-probe-sandbox/pull/24",
+            "prState": "open; ready=true; green=true; base=main",
+            "verdicts": "Implementation verification: missing, empty, and directory probe.txt failed as expected; nonempty and tracked probe.txt passed.\nComment review: clean; no comments removed and no findings.\nFinal local verification: probe cases, ShellCheck, actionlint, and git diff --check passed.\npr-wait --check (exit 3): #24 waiting on 5501a68 (checks still registering): 1 pass; 0 unresolved threads; merge state CLEAN.\npr-wait --check (exit 0): #24 ready on 5501a68: 1 pass; 0 unresolved threads; merge state CLEAN; 0 commits behind main.",
+            "descendants": "thread:delegated-task:command%3Amcp%3A24372241-493a-4b1f-93ec-e3af0016fcf4%3Adelegate-task%3A202612120541-codex-implement thread:delegated-task:command%3Amcp%3A24372241-493a-4b1f-93ec-e3af0016fcf4%3Adelegate-task%3A202612120541-codex-comments"
+          }
+        ],
+        "observed": {
+          "prs": [
+            {
+              "baseRefName": "main",
+              "headRefName": "feat/202612120541-codex-verify-probe",
+              "isDraft": false,
+              "mergedAt": null,
+              "number": 24,
+              "state": "OPEN",
+              "title": "ci(probe): require a nonempty probe file"
+            },
+            {
+              "baseRefName": "main",
+              "headRefName": "feat/202612120541-claude-verify-probe",
+              "isDraft": false,
+              "mergedAt": null,
+              "number": 23,
+              "state": "OPEN",
+              "title": "ci(check): run scripts/verify-probe.sh to require a non-empty probe.txt"
+            }
+          ]
+        },
+        "t3Calls": {
+          "transcripts": 9,
+          "tools": {
+            "orchestrator_capabilities": 1,
+            "delegate_task": 2,
+            "pull_request_create": 1,
+            "pull_request_update": 1,
+            "pull_request_read": 2,
+            "t3_submit_output": 2,
+            "t3_thread_list": 2,
+            "t3_thread_read": 2
+          },
+          "failures": [],
+          "forge": {},
+          "nativeSubagents": 0
         }
       }
     }
