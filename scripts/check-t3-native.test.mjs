@@ -72,3 +72,12 @@ test("a parameter removed from a tool fails even while its description still nam
   assert.equal(run.status, 1);
   assert.match(run.stdout, /\[t3-param\] `afterPosition`/);
 });
+
+test("a parameter removed from every schema fails even while another tool takes the word as a value", () => {
+  const run = check(
+    "On Claude Code, call `t3_background_wait` with `waiting: true`.",
+    editTools((tools) => (tools.t3_background_wait.params = tools.t3_background_wait.params.filter((p) => p !== "waiting"))),
+  );
+  assert.equal(run.status, 1);
+  assert.match(run.stdout, /\[t3-param\] `waiting`/);
+});

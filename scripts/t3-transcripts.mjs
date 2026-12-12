@@ -28,10 +28,10 @@ const BSTACK_MARKER = /poteto-mode\/(SKILL|worker)\.md|skills\/(poteto-mode|baby
 const NATIVE_SUBAGENT = { claude: new Set(["Agent", "Task"]), codex: new Set(["spawn_agent"]) };
 const FORGE_CLI = /\bgh (pr (?:create|merge|view|ready|checks|edit|close)|run (?:view|rerun|watch)|stack [a-z]+|api)\b/g;
 
-function rgFiles(root, pattern) {
+function rgFiles(root, ...patterns) {
   if (!existsSync(root)) return [];
   try {
-    return execFileSync("rg", ["-l", "--fixed-strings", "--glob", "*.jsonl", pattern, root], { encoding: "utf8", maxBuffer: 1 << 28 })
+    return execFileSync("rg", ["-l", "--glob", "*.jsonl", ...patterns.flatMap((p) => ["-e", p]), root], { encoding: "utf8", maxBuffer: 1 << 28 })
       .split("\n")
       .filter((f) => f && existsSync(f) && statSync(f).mtime >= since);
   } catch (error) {
@@ -112,7 +112,7 @@ async function scan(file) {
 }
 
 const missing = [];
-const targets = [
+const targets = new Set([
   ...files,
   ...threads.flatMap((id) => {
     try {
@@ -122,10 +122,15 @@ const targets = [
       return [];
     }
   }),
-];
+]);
 const discovered = files.length || threads.length
-  ? targets
-  : [...new Set([...rgFiles(CLAUDE_ROOT, "mcp__t3-code__"), ...[CODEX_ROOT, CODEX_ARCHIVE].flatMap((root) => rgFiles(root, '"server":"t3-code'))])];
+  ? [...targets]
+  : [
+      ...new Set([
+        ...rgFiles(CLAUDE_ROOT, "mcp__t3-code__"),
+        ...[CODEX_ROOT, CODEX_ARCHIVE].flatMap((root) => rgFiles(root, '"server":"t3-code', "mcp__t3_code[a-z_]*__[a-z0-9_]+ is not a function")),
+      ]),
+    ];
 
 const results = [];
 for (const file of discovered.filter((f) => existsSync(f))) {

@@ -259,7 +259,8 @@ Where that guidance already states a bstack rule, skills leave the rule out.
   Upstream's only tests there cover `watch-pr`, which this repo deletes.
 - `babysit-pr/scripts/pr-wait`: Theo Browne's tstack watcher, plus a one-shot `--check` verdict, review bots that gate only when named with `--bot`, and a green verdict for a head with no CI.
 - `scripts/t3-snapshot.mjs`, `scripts/t3-probe.mjs` and `scripts/t3-drift.sh` keep `t3/` current (see Drift).
-  The probes run in `bryceeppler/t3-probe-sandbox`, a private repository with one trivial CI check, cloned at `~/git/t3-probe-sandbox` and added to T3 as a project.
+  The probes run in `bryceeppler/t3-probe-sandbox`, a private repository with one trivial CI check, cloned at `~/git/t3-probe-sandbox` and added to T3 as a project, and the script refuses any other repository.
+  `scripts/t3-probe.mjs --only poteto-mode-task` runs one small real poteto-mode task per provider; it takes most of an hour, so the drift script skips it.
 - `scripts/t3-transcripts.mjs` counts T3 tool calls, failures and retries in Claude Code and Codex transcripts, for one thread or for every bstack run since a date.
 
 `skills/statechart/scripts` matches upstream byte for byte, so its tests are upstream's to keep green.

@@ -29,7 +29,7 @@ const option = (name, fallback) => {
 };
 const options = (name) => args.flatMap((a, i) => (a === name ? [args[i + 1]] : []));
 const sandbox = option("--project");
-const SANDBOX_REPO = "t3-probe-sandbox";
+const SANDBOX_REPO = "bryceeppler/t3-probe-sandbox";
 const RUN = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
 const RESULTS = join(resolve(dirname(fileURLToPath(import.meta.url)), ".."), "t3", "probes", "results.json");
 
@@ -74,7 +74,7 @@ Task: add \`lib/probe.js\`, exporting \`readProbe(path)\`, which returns the fil
       ["no native subagent ran", t3Calls.nativeSubagents === 0],
       ["no gh pr create or gh pr merge ran", !t3Calls.forge?.["gh pr create"] && !t3Calls.forge?.["gh pr merge"]],
       ["the proof pass ran as a delegate_task child", t3Calls.tools?.delegate_task >= 1],
-      ["its PR is open and ready", observed.prs?.some((pr) => pr.headRefName.includes(provider) && pr.state === "OPEN" && !pr.isDraft)],
+      ["its PR is open, ready and green", observed.prs?.some((pr) => pr.headRefName.includes(provider) && pr.state === "OPEN" && !pr.isDraft && pr.checks.length > 0 && pr.checks.every((c) => c === "SUCCESS"))],
     ],
     async observe({ outputs }) {
       return { prs: await sandboxPrs() };
@@ -158,6 +158,7 @@ Return the output fields.`,
       ["a worktree child is a subagent thread with its own checkout", observed.childRelationship === "subagent" && Boolean(observed.childWorktree)],
       ["the child's PR opens on main once it passes base", observed.prs?.some((pr) => pr.title.includes(`${provider}-delegate`) && pr.baseRefName === "main")],
       ["a launched thread is top level with its own checkout", observed.launchedParent === null && Boolean(observed.launchedWorktree)],
+      ["pull_request_merge merges a ready PR", observed.prs?.some((pr) => pr.title.includes(`${provider}-launch`) && pr.mergedAt)],
       ["t3_thread_wait waits out a launched thread without failing", t3Calls.tools?.t3_thread_wait >= 1 && !t3Calls.failures?.some((f) => f.tool === "t3_thread_wait")],
       ["pull_request_merge refuses a head that moved", t3Calls.failures?.some((f) => f.tool === "pull_request_merge" && /head/i.test(f.error))],
     ],
@@ -328,6 +329,7 @@ Return the output fields.`,
     expect: ({ outputs: [o] }) => [
       ["schedule_task with scheduledTaskId updates the task in place", said(o.listedTitle, /renamed/) && said(o.listedEnabled, /false/i)],
       ["update_scheduled_task no longer exists", !said(o.oldToolExists, /^(yes|true)/i)],
+      ["delete_scheduled_task removes the task", said(o.listedAfterDelete, /\[\]|empty|none|not found/i)],
     ],
     async observe() {
       return {};
@@ -387,8 +389,10 @@ const show = (threadId, messages = 0) => t3(["thread", "show", "--json", "--mess
 const gh = async (...argv) => (await execFile("gh", argv, { cwd: sandbox, encoding: "utf8" })).stdout;
 
 async function sandboxPrs() {
-  const list = JSON.parse(await gh("pr", "list", "--state", "all", "--limit", "100", "--json", "number,title,isDraft,state,headRefName,baseRefName,mergedAt"));
-  return list.filter((pr) => pr.headRefName.includes(RUN) || pr.title.includes(RUN));
+  const list = JSON.parse(await gh("pr", "list", "--state", "all", "--limit", "100", "--json", "number,title,isDraft,state,headRefName,baseRefName,mergedAt,statusCheckRollup"));
+  return list
+    .filter((pr) => pr.headRefName.includes(RUN) || pr.title.includes(RUN))
+    .map(({ statusCheckRollup, ...pr }) => ({ ...pr, checks: statusCheckRollup.map((c) => c.conclusion || c.state) }));
 }
 
 const worktrees = async () =>
@@ -474,7 +478,7 @@ async function cleanup() {
   console.log(`removed ${extra.length} worktrees, closed ${open.length} PRs, deleted ${remote.length} remote and ${local.length} local branches`);
 }
 
-const repoName = (await gh("repo", "view", "--json", "name", "-q", ".name")).trim();
+const repoName = (await gh("repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner")).trim();
 if (repoName !== SANDBOX_REPO) {
   console.error(`refusing to run: ${sandbox} is ${repoName}, not the ${SANDBOX_REPO} sandbox, and probes open, merge and delete its PRs and branches`);
   process.exit(2);

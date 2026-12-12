@@ -104,11 +104,12 @@ const SNAPSHOT_DIR = join(ROOT, "t3", "snapshot");
 const SNAPSHOT = JSON.parse(readFileSync(join(SNAPSHOT_DIR, "tools.json"), "utf8"));
 const T3_TOOLS = SNAPSHOT.tools;
 const GUIDANCE = Object.fromEntries(["claude", "codex"].map((p) => [p, readFileSync(join(SNAPSHOT_DIR, `guidance.${p}.md`), "utf8")]));
-const T3_VALUES = new Set(Object.values(T3_TOOLS).flatMap((t) => [...t.values, ...(t.optionIds ?? [])]));
+const T3_VALUES = new Set(Object.values(T3_TOOLS).flatMap((t) => t.values));
+const MODEL_OPTION_IDS = new Set(Object.values(T3_TOOLS).flatMap((t) => t.optionIds ?? []));
 const T3_FIELDS = new Set(Object.values(T3_TOOLS).flatMap((t) => [...t.params, ...(t.result ?? [])].flatMap((path) => path.split("."))));
 const T3_PROSE = [...Object.values(T3_TOOLS).map((t) => t.description), ...Object.values(GUIDANCE)].join("\n");
 const RESULT_FIELDS_NAMED_IN_PROSE = new Set(["childThreadId", "webhookUrl"]);
-const knownField = (token) => T3_FIELDS.has(token) || T3_VALUES.has(token) || (RESULT_FIELDS_NAMED_IN_PROSE.has(token) && T3_PROSE.includes(token));
+const knownField = (token) => T3_FIELDS.has(token) || MODEL_OPTION_IDS.has(token) || (RESULT_FIELDS_NAMED_IN_PROSE.has(token) && T3_PROSE.includes(token));
 
 const RELIED_ON_GUIDANCE = [
   "Delegated children never watch, even if the brief says babysit.",
