@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
@@ -8,10 +8,11 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
-function check(skillLine) {
+function check(skillLine, editSnapshot = () => {}) {
   const dir = mkdtempSync(join(tmpdir(), "check-t3-native-"));
   cpSync(join(ROOT, "scripts"), join(dir, "scripts"), { recursive: true });
   cpSync(join(ROOT, "t3", "snapshot"), join(dir, "t3", "snapshot"), { recursive: true });
+  editSnapshot(join(dir, "t3", "snapshot"));
   writeFileSync(join(dir, "T3-NATIVE.md"), "# T3-native contract\n");
   mkdirSync(join(dir, "skills", "probe"), { recursive: true });
   writeFileSync(join(dir, "skills", "probe", "SKILL.md"), `---\nname: probe\ndescription: A test skill.\n---\n\n${skillLine}\n`);
@@ -33,4 +34,13 @@ test("a parameter missing from the snapshot fails on a line that names a tool", 
   const run = check("Call `t3_thread_read` with `pageCursor` set to the last page.");
   assert.equal(run.status, 1);
   assert.match(run.stdout, /\[t3-param\] `pageCursor`/);
+});
+
+test("a snapshot that loses a guidance line skills rely on fails", () => {
+  const run = check("A plain line.", (snapshot) => {
+    const file = join(snapshot, "guidance.codex.md");
+    writeFileSync(file, readFileSync(file, "utf8").replace("Delegated children never watch", "Delegated children may watch"));
+  });
+  assert.equal(run.status, 1);
+  assert.match(run.stdout, /guidance\.codex\.md \[t3-guidance\]/);
 });

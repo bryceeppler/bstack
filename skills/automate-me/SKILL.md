@@ -82,7 +82,7 @@ Show the draft to the user and take feedback. Expect multiple iterations. Cut ru
 
 ### 6. Land it
 
-Work in a worktree off main. Commit, open a PR with `gh pr create`, and `link_pull_request` its URL at once. Don't push to main directly.
+Work in a worktree off main. Commit and open a PR with `pull_request_create` and `draft: true`, which links it to your thread. Don't push to main directly.
 
 ## Guardrails
 

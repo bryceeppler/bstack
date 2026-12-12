@@ -11,18 +11,19 @@ The patch-id rule in `playbooks/shipping.md` can carry a lane's result.
    The grant covers only the run's issues, so an issue the operator names as theirs stops at landing-ready.
    A request to state the plan is not a go.
 2. **Create the run branch.**
-   Create `run/<cluster-slug>` from current trunk and push it before any owner starts.
+   Create `run/<cluster-slug>` from current trunk, check it out in this thread's checkout, and push it before any owner starts.
    You are its only writer.
    A run holds only the cluster it was given.
 3. **Spawn one owner per issue, and keep its work where a replacement can find it.**
    First check each issue against trunk yourself: read the code it names and search trunk's log for a merged change that already meets its acceptance criteria.
    An issue trunk already satisfies gets no owner: comment the commit that satisfies it on the issue, leave closing it to the operator, and name it in the report.
    An issue trunk satisfies in part goes to its owner narrowed to what is still missing.
-   GitHub CLI (`gh`) is the forge.
+   T3's PR and issue tools are the forge, and `gh` runs only `gh stack`.
    Never require `gt`.
-   Each owner is a `t3_thread_launch` thread on its own branch with a worktree `workspaceStrategy` off the run branch, its brief opening with the `worker.md` line and then the text of `../references/poteto-agent.md`, its placeholder replaced by the absolute path of poteto-mode's `SKILL.md`.
-   Its `modelSelection` comes, as configured, from the `owner small`, `owner standard` or `owner deep` role matching the issue's `complexity:*` label, and with no such line or label the owner runs on this thread's model.
+   Each owner is a `delegate_task` child with `isolation: "worktree"`, so its branch comes off the run branch tip this thread has checked out, and its brief opens with the `worker.md` line and then the text of `../references/poteto-agent.md`, its placeholder replaced by the absolute path of poteto-mode's `SKILL.md`.
+   Its `target` comes, as configured, from the `owner small`, `owner standard` or `owner deep` role matching the issue's `complexity:*` label, and with no such line or label the owner runs on this thread's model.
    Commit first, because uncommitted edits do not reach a new worktree.
+   Send an owner its fix rounds and every later directive with `t3_thread_send` to its thread, which keeps its checkout.
    Owners run in parallel, never stacked.
    At most five owners are live at once, one issue each, whatever the cluster size; a larger cluster starts its next owner as one lands or is dropped.
    Each builds, pushes only its own branch, opens no PR, and proves the change on the real artifact.
@@ -69,7 +70,7 @@ The patch-id rule in `playbooks/shipping.md` can carry a lane's result.
    Right before merging, fetch trunk and ask whether its changes can affect the run, because merging trunk in for every move never ends.
    Merge trunk in when it conflicts, when the forge requires an up-to-date branch, or when trunk changed something the run calls or depends on.
    Otherwise merge.
-   Merge with `gh pr merge <pr> --merge`, not a squash, so each issue stays one revertable commit on trunk.
+   Merge with `pull_request_merge`, `method: "merge"` and the head's `expectedHeadSha`, not a squash, so each issue stays one revertable commit on trunk.
    Where trunk allows only squash merges, the run lands as one commit, so say in the PR body that a revert takes the whole run.
    Stop per the babysit-pr skill's Stopping, which unwatches the PR and deletes its backstop, before you report.
 8. **Run the root layer.**
@@ -80,14 +81,14 @@ The patch-id rule in `playbooks/shipping.md` can carry a lane's result.
 
    On the operator's go, arm `schedule_task` with `{"type":"interval","everyMs":3600000}`, bound to this root thread, with a prompt that runs this audit, until no delegated work is left, because long runs drift and agents stall silently.
    Each tick re-reads this playbook from the installed copy at `<poteto-mode dir>/playbooks/autopilot-full.md` (`npx skills update -g` refreshes it) and fixes drift, such as an unreported head or an unrecorded agent, by having its owner record it.
-   It probes every agent, down to the leaf lanes (`t3_thread_list` with `includeSubagents: true`, `t3_thread_read`, and each owner's `task_status` on its own children), and judges each by its side effects, because status text and summaries can hide a stuck child.
+   It probes every agent, down to the leaf lanes (`t3_thread_list` with `includeSubagents: true` and `t3_thread_read`), and judges each by its side effects, because status text and summaries can hide a stuck child.
    An agent is stuck when it errors, cannot start turns, or shows nothing new past its stuck-after runtime, and so is an owner that has neither pushed nor written a trail row by the first tick.
    One waiting on you or the operator is not stuck, so answer it.
    Replace a stuck agent at once, without waiting for its stop to land.
    A tick that changed something for the operator ends by catching them up per the **ketchup** skill, and one that changed nothing stays quiet.
    End the cadence with `delete_scheduled_task` once no delegated work is left.
 9. **Stand down at once on the operator's stop.**
-   A hold reaches every owner as a zero-writes order, and the root pauses the audit schedule with `update_scheduled_task` (`enabled: false`).
+   A hold reaches every owner as a zero-writes order, and the root pauses the audit schedule with `schedule_task`, its `scheduledTaskId` and `enabled: false`.
    Each owner reports where it stands and keeps its brief until the operator releases it, and the release re-enables the schedule.
 
 **Reply:** catch the operator up per the **ketchup** skill, covering each issue's state and verdict, what landed on the run branch, the run PR's state, countersigns and why, open operator gates, and parked follow-ups, with links to the run PR and the trails.

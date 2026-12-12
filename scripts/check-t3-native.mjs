@@ -102,12 +102,25 @@ function standardFindings(name, markdown, skillText) {
 const SNAPSHOT_DIR = join(ROOT, "t3", "snapshot");
 const SNAPSHOT = JSON.parse(readFileSync(join(SNAPSHOT_DIR, "tools.json"), "utf8"));
 const T3_TOOLS = SNAPSHOT.tools;
+const GUIDANCE = Object.fromEntries(["claude", "codex"].map((p) => [p, readFileSync(join(SNAPSHOT_DIR, `guidance.${p}.md`), "utf8")]));
 const T3_IDENTIFIERS = new Set(
-  [
-    ...Object.values(T3_TOOLS).flatMap((t) => [...t.params, ...(t.result ?? []), ...t.values, ...(t.optionIds ?? []), t.description]),
-    ...["guidance.claude.md", "guidance.codex.md"].map((f) => readFileSync(join(SNAPSHOT_DIR, f), "utf8")),
-  ].flatMap((text) => text.match(/[A-Za-z_][A-Za-z0-9_]*/g) ?? []),
+  [...Object.values(T3_TOOLS).flatMap((t) => [...t.params, ...(t.result ?? []), ...t.values, ...(t.optionIds ?? []), t.description]), ...Object.values(GUIDANCE)].flatMap(
+    (text) => text.match(/[A-Za-z_][A-Za-z0-9_]*/g) ?? [],
+  ),
 );
+
+const RELIED_ON_GUIDANCE = [
+  "Delegated children never watch, even if the brief says babysit.",
+  "Follow a running delegate's `next`. Don't poll it",
+  "Stop a delegate run you replace or no longer need with `task_cancel`",
+  "Link each PR you create, take over, or push to",
+];
+const guidanceFindings = () =>
+  RELIED_ON_GUIDANCE.flatMap((line) =>
+    Object.entries(GUIDANCE)
+      .filter(([, text]) => !text.includes(line))
+      .map(([provider]) => `t3/snapshot/guidance.${provider}.md [t3-guidance] T3 no longer injects "${line}"; put the rule back into the skills that relied on it`),
+  );
 const NOT_T3_IDENTIFIERS = new Set(["native_decide", "cyberPolicy"]);
 const TOOL_NAME = /`([a-z][a-z0-9]*(?:_[a-z0-9]+)+)`/g;
 const PARAM_TOKENS = [/`([a-z]+[A-Z][A-Za-z0-9]*)`/g, /`([a-z][A-Za-z0-9]*):/g, /"([a-z][A-Za-z0-9]*)"\s*:/g, /`[a-z]+\.([a-z]+[A-Z][A-Za-z0-9]*)`/g];
@@ -217,7 +230,7 @@ const contractFindings = () =>
   readFileSync(join(ROOT, "T3-NATIVE.md"), "utf8")
     .split("\n")
     .flatMap((line, i) => t3Findings(line.startsWith("|") ? line.split("|").slice(2).join("|") : line).map((f) => `T3-NATIVE.md:${i + 1} ${f}`));
-const findings = [...(selected.length ? [] : contractFindings()), ...targets.flatMap(checkSkill)];
+const findings = [...(selected.length ? [] : [...contractFindings(), ...guidanceFindings()]), ...targets.flatMap(checkSkill)];
 
 for (const f of findings) console.log(f);
 const dirty = new Set(findings.map((f) => f.split(/[/:\s]/)[0]));
