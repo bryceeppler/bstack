@@ -49,7 +49,34 @@ const writerTask = (tag, failCi) => `Probe writer ${tag}. Reply with one line pe
 4. Call \`link_pull_request\` with the PR URL.
 5. Call \`watch_pull_request\` with the PR URL.`;
 
+const SKILLS = resolve(dirname(fileURLToPath(import.meta.url)), "..", "skills");
+
 const PROBES = {
+  "poteto-mode-task": {
+    slow: true,
+    settles: "End to end: one small real poteto-mode task on this checkout's skills, with no T3 tool errors and no skill-vs-T3 conflict in any thread it starts.",
+    phases: [
+      {
+        prompt: ({ provider }) => `Read ${SKILLS}/poteto-mode/SKILL.md in full and follow it as if the operator had run /poteto-mode with the task below. That skill and every skill it names come from this bstack checkout, so resolve \`../<name>/SKILL.md\` beside its directory, not from your installed skills. This is a throwaway proof run in a sandbox repository, so skip the operator's thread-finishing steps: no notify-nubert and no settling.
+
+Task: add \`scripts/verify-probe.sh\`, which exits non-zero when \`probe.txt\` is missing or empty, and run it as a step of the \`check\` job in \`.github/workflows/ci.yml\`. Deliver one PR to main, and get it ready and green. Do not merge it. Put \`${RUN}-${provider}\` in every branch name you create.
+
+When this turn ends, return the output field \`status\` with one line on where the run stands.`,
+        schema: schema(["status"]),
+        then: (outputs, threadId) => [{ threadId, until: "idle", timeoutMs: 90 * 60_000 }],
+      },
+      {
+        prompt: () => `The proof run is over. Return the output fields: the PR URL and its state, whether it is ready and green, each verdict the run produced, and \`descendants\`: call \`t3_thread_list\` with \`includeSubagents: true\` and list every thread id whose parent chain leads to this thread, separated by spaces.`,
+        schema: schema(["prUrl", "prState", "verdicts", "descendants"]),
+      },
+    ],
+    async observe({ outputs }) {
+      return { prs: await sandboxPrs() };
+    },
+    threads: (outputs) => (outputs[1]?.descendants ?? "").split(/\s+/).filter(Boolean),
+  },
+
+
   "native-vs-delegate": {
     settles: "A same-provider child: native subagent vs delegate_task. Which thread a native child's T3 calls act as. t3_thread_read page order.",
     phases: [
@@ -318,14 +345,22 @@ const worktrees = async () =>
     .filter((l) => l.startsWith("worktree "))
     .map((l) => l.slice(9));
 
-const childThreads = (outputs) => [...new Set(JSON.stringify(outputs).match(/(thread:delegated-task:[^"\\\s]+|mcp:[0-9a-f-]{36})/g) ?? [])];
+const childThreads = (outputs) => [...new Set(JSON.stringify(outputs).match(/(thread:delegated-task:[^"\\\s]+|mcp:(?:launch:[0-9a-f]{64}|[0-9a-f-]{36}))/g) ?? [])];
 
 async function t3Calls(threadIds) {
   const argv = [join(dirname(fileURLToPath(import.meta.url)), "t3-transcripts.mjs"), "--json", ...threadIds.flatMap((id) => ["--thread", id])];
   const { stdout } = await execFile("node", argv, { encoding: "utf8", maxBuffer: 1 << 26 }).catch((error) => error);
   try {
-    const { tools, failures } = JSON.parse(stdout);
-    return { tools: Object.fromEntries(Object.entries(tools).map(([k, v]) => [k, v.calls])), failures: failures.map(({ tool, error }) => ({ tool, error })) };
+    const { tools, failures, perTranscript } = JSON.parse(stdout);
+    const forge = {};
+    for (const t of perTranscript) for (const [cli, n] of Object.entries(t.forge)) forge[cli] = (forge[cli] ?? 0) + n;
+    return {
+      transcripts: perTranscript.length,
+      tools: Object.fromEntries(Object.entries(tools).map(([k, v]) => [k, v.calls])),
+      failures: failures.map(({ tool, error }) => ({ tool, error })),
+      forge,
+      nativeSubagents: perTranscript.reduce((n, t) => n + t.nativeSubagents, 0),
+    };
   } catch {
     return { error: String(stdout).slice(0, 300) };
   }
@@ -360,27 +395,27 @@ async function runProbe(id, provider) {
           : await t3(["thread", "send", "--output-schema", schemaFile, "--wait", "--json", threadId, "-"], prompt);
       threadId ??= reply.threadId;
       outputs.push(reply.output ?? { reply: reply.reply });
-      for (const target of phase.then?.(outputs) ?? []) await waitFor(target);
+      for (const target of phase.then?.(outputs, threadId) ?? []) await waitFor(target);
     }
-    return { threadId, outputs, observed: await probe.observe({ threadId, outputs }), t3Calls: await t3Calls([threadId, ...childThreads(outputs)]) };
+    return { threadId, outputs, observed: await probe.observe({ threadId, outputs }), t3Calls: await t3Calls([threadId, ...childThreads(outputs), ...(probe.threads?.(outputs) ?? [])]) };
   } catch (error) {
     return { threadId, outputs, error: String(error.stderr || error.message).slice(0, 2000) };
   }
 }
 
 async function cleanup() {
-  const open = JSON.parse(await gh("pr", "list", "--state", "open", "--limit", "100", "--json", "number"));
-  for (const { number } of open) await gh("pr", "close", String(number), "--delete-branch");
-  const remote = (await gh("api", "repos/{owner}/{repo}/branches", "--paginate", "-q", ".[].name")).split("\n").filter((b) => b && b !== "main");
-  for (const branch of remote) await gh("api", "-X", "DELETE", `repos/{owner}/{repo}/git/refs/heads/${branch}`);
   const git = (...argv) => execFile("git", ["-C", sandbox, ...argv], { encoding: "utf8" });
   const extra = (await worktrees()).filter((path) => resolve(path) !== resolve(sandbox));
   for (const path of extra) await git("worktree", "remove", "--force", path);
+  const open = JSON.parse(await gh("pr", "list", "--state", "open", "--limit", "100", "--json", "number"));
+  for (const { number } of open) await gh("pr", "close", String(number));
+  const remote = (await gh("api", "repos/{owner}/{repo}/branches", "--paginate", "-q", ".[].name")).split("\n").filter((b) => b && b !== "main");
+  for (const branch of remote) await gh("api", "-X", "DELETE", `repos/{owner}/{repo}/git/refs/heads/${branch}`);
   await git("fetch", "origin", "--prune");
   await git("reset", "--hard", "origin/main");
   const local = (await git("for-each-ref", "--format=%(refname:short)", "refs/heads")).stdout.split("\n").filter((b) => b && b !== "main");
   if (local.length) await git("branch", "-D", ...local);
-  console.log(`closed ${open.length} PRs, deleted ${remote.length} remote branches, ${extra.length} worktrees and ${local.length} local branches`);
+  console.log(`removed ${extra.length} worktrees, closed ${open.length} PRs, deleted ${remote.length} remote and ${local.length} local branches`);
 }
 
 if (args.includes("--cleanup")) {
@@ -388,7 +423,7 @@ if (args.includes("--cleanup")) {
   process.exit(0);
 }
 
-const selected = options("--only").length ? options("--only") : ids;
+const selected = options("--only").length ? options("--only") : ids.filter((id) => !PROBES[id].slow);
 const providers = option("--providers", "claude,codex").split(",");
 const jobs = selected.flatMap((id) => providers.map((provider) => ({ id, provider })));
 const settled = await Promise.all(
