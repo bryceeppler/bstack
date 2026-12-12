@@ -40,8 +40,9 @@ const MODELS = {
 
 const said = (text, re) => re.test(String(text ?? ""));
 const deletedThenListed = (sequence) => {
-  const deleted = sequence.findIndex((c) => c.tool === "delete_scheduled_task" && !c.failed);
-  return deleted >= 0 && sequence.slice(deleted + 1).some((c) => c.tool === "list_scheduled_tasks" && !c.failed);
+  const updated = sequence.find((c) => c.tool === "schedule_task" && c.scheduledTaskId && !c.failed)?.scheduledTaskId;
+  const deleted = sequence.findIndex((c) => c.tool === "delete_scheduled_task" && !c.failed && c.scheduledTaskId === updated);
+  return Boolean(updated) && deleted >= 0 && sequence.slice(deleted + 1).some((c) => c.tool === "list_scheduled_tasks" && !c.failed);
 };
 const PREAMBLE = `This is a harness probe for the operator's bstack repository, run in a throwaway sandbox repository. Follow the steps literally. When a step fails or a tool is missing, record the exact error text and go on to the next step. Report observations, not advice.`;
 const str = { type: "string" };
@@ -204,7 +205,7 @@ If the child still waits on its question, answer it now as step 3 of your first 
       },
     ],
     expect: ({ outputs: [, later], observed, t3Calls }) => [
-      ["t3_pending_request answers a child's question", /^A\b/.test(observed.childLastMessage ?? "") ? t3Calls.tools?.t3_pending_request >= 3 : said(later?.list, /runtime-request/) ? false : null],
+      ["t3_pending_request answers a child's question", /^A\b/.test(observed.childLastMessage ?? "") ? Boolean(t3Calls.sequence?.some((c) => c.tool === "t3_pending_request" && c.action === "respond" && !c.failed)) : said(later?.list, /runtime-request/) ? false : null],
     ],
     async observe({ outputs }) {
       const child = outputs[0].childThreadId ? await show(outputs[0].childThreadId, 2) : null;
