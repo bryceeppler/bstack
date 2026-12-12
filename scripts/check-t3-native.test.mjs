@@ -86,3 +86,9 @@ test("an enum value T3 offers passes when a line names it in backticks", () => {
   const run = check("Open the page with `preview_navigate` and wait until `domContentLoaded`.");
   assert.equal(run.status, 0, run.stdout);
 });
+
+test("a dotted field the snapshot lacks fails even when its last part is an enum value", () => {
+  const run = check("Read `result.domContentLoaded` from `preview_navigate`.");
+  assert.equal(run.status, 1);
+  assert.match(run.stdout, /\[t3-param\] `domContentLoaded`/);
+});

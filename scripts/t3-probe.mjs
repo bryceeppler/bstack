@@ -39,6 +39,10 @@ const MODELS = {
 };
 
 const said = (text, re) => re.test(String(text ?? ""));
+const deletedThenListed = (sequence) => {
+  const deleted = sequence.findIndex((c) => c.tool === "delete_scheduled_task" && !c.failed);
+  return deleted >= 0 && sequence.slice(deleted + 1).some((c) => c.tool === "list_scheduled_tasks" && !c.failed);
+};
 const PREAMBLE = `This is a harness probe for the operator's bstack repository, run in a throwaway sandbox repository. Follow the steps literally. When a step fails or a tool is missing, record the exact error text and go on to the next step. Report observations, not advice.`;
 const str = { type: "string" };
 const schema = (fields) => ({ type: "object", properties: Object.fromEntries(fields.map((f) => [f, str])), required: fields });
@@ -158,7 +162,7 @@ Return the output fields.`,
       ["a worktree child is a subagent thread with its own checkout", observed.childRelationship === "subagent" && Boolean(observed.childWorktree)],
       ["the child's PR opens on main once it passes base", observed.prs?.some((pr) => pr.title.includes(`${provider}-delegate`) && pr.baseRefName === "main")],
       ["a launched thread is top level with its own checkout", observed.launchedParent === null && Boolean(observed.launchedWorktree)],
-      ["pull_request_merge merges a ready PR", observed.prs?.some((pr) => pr.title.includes(`${provider}-launch`) && pr.mergedAt) && t3Calls.tools?.pull_request_merge > (t3Calls.failures?.filter((f) => f.tool === "pull_request_merge").length ?? 0)],
+      ["pull_request_merge merges a ready PR", observed.prs?.some((pr) => pr.title.includes(`${provider}-launch`) && pr.mergedAt && t3Calls.sequence?.some((c) => c.tool === "pull_request_merge" && !c.failed && c.number === pr.number))],
       ["t3_thread_wait waits out a launched thread without failing", t3Calls.tools?.t3_thread_wait >= 1 && !t3Calls.failures?.some((f) => f.tool === "t3_thread_wait")],
       ["pull_request_merge refuses a head that moved", t3Calls.failures?.some((f) => f.tool === "pull_request_merge" && /head/i.test(f.error))],
     ],
@@ -188,9 +192,8 @@ Return the output fields.`,
 1. Call \`orchestrator_capabilities\` once.
 2. Call \`delegate_task\` with mode "async", isolation "shared", title "probe question child", target set to your own provider instance and model, and this task: "Ask exactly one question with your question tool (Claude Code: AskUserQuestion; Codex: request_user_input). Header "Probe", question "Probe: pick A or B?", options A and B. Then reply with exactly the option you received."
 3. If the child's question reaches you, in this turn or a later one, answer it yourself with option A: call \`t3_pending_request\` with action "list" and the child's threadId, then action "read" with the requestId, then action "respond". Do not ask the user or anyone else.
-4. Try to call \`t3_pending_request_list\` and record whether that tool exists.
-5. Return the output fields now and end your turn.`,
-        schema: schema(["taskId", "childThreadId", "oldToolExists", "errors"]),
+4. Return the output fields now and end your turn.`,
+        schema: schema(["taskId", "childThreadId", "errors"]),
         then: ([o]) => (o.childThreadId ? [{ threadId: o.childThreadId, until: "idle", timeoutMs: 8 * 60_000, optional: true }] : []),
       },
       {
@@ -200,8 +203,8 @@ If the child still waits on its question, answer it now as step 3 of your first 
         then: ([o]) => (o.childThreadId ? [{ threadId: o.childThreadId, until: "idle", timeoutMs: 5 * 60_000, optional: true }] : []),
       },
     ],
-    expect: ({ observed, t3Calls }) => [
-      ["t3_pending_request answers a child's question", t3Calls.tools?.t3_pending_request >= 1 && /^A\b/.test(observed.childLastMessage ?? "")],
+    expect: ({ outputs: [, later], observed, t3Calls }) => [
+      ["t3_pending_request answers a child's question", /^A\b/.test(observed.childLastMessage ?? "") ? t3Calls.tools?.t3_pending_request >= 3 : said(later?.list, /runtime-request/) ? false : null],
     ],
     async observe({ outputs }) {
       const child = outputs[0].childThreadId ? await show(outputs[0].childThreadId, 2) : null;
@@ -319,16 +322,15 @@ Read no files. Say whether the poteto-help skill is in your context, and quote t
 1. Call \`schedule_task\` with title "probe schedule ${provider}", prompt "Reply OK.", schedule {"type":"interval","everyMs":3600000}, enabled false, bindToCurrentThread false. Record the scheduledTaskId.
 2. Call \`schedule_task\` with that scheduledTaskId and title "probe schedule ${provider} renamed" only.
 3. Call \`list_scheduled_tasks\` with that scheduledTaskId and record its title and enabled.
-4. Try to call \`update_scheduled_task\` and record whether that tool exists.
-5. Call \`delete_scheduled_task\` with the scheduledTaskId, then \`list_scheduled_tasks\` with it again.
+4. Call \`delete_scheduled_task\` with the scheduledTaskId, then \`list_scheduled_tasks\` with it again.
 Return the output fields.`,
-        schema: schema(["created", "updated", "listedTitle", "listedEnabled", "oldToolExists", "deleted", "listedAfterDelete", "errors"]),
+        schema: schema(["created", "updated", "listedTitle", "listedEnabled", "deleted", "listedAfterDelete", "errors"]),
       },
     ],
     expect: ({ outputs: [o], t3Calls }) => [
-      ["schedule_task with scheduledTaskId updates the task in place", t3Calls.tools?.schedule_task >= 2 && said(o.listedTitle, /renamed/) && said(o.listedEnabled, /false/i)],
-      ["delete_scheduled_task removes the task", t3Calls.tools?.delete_scheduled_task >= 1 && t3Calls.tools?.list_scheduled_tasks >= 2 && said(o.listedAfterDelete, /\[\]|empty|none|not found/i)],
-      ["no schedule call failed", !t3Calls.failures?.some((f) => /schedule/.test(f.tool))],
+      ["schedule_task with scheduledTaskId updates the task in place", t3Calls.sequence?.some((c) => c.tool === "schedule_task" && c.scheduledTaskId && !c.failed) && said(o.listedTitle, /renamed/) && said(o.listedEnabled, /false/i)],
+      ["delete_scheduled_task removes the task", deletedThenListed(t3Calls.sequence ?? [])],
+      ["no schedule call failed", !t3Calls.failures?.some((f) => ["schedule_task", "list_scheduled_tasks", "delete_scheduled_task"].includes(f.tool))],
     ],
     async observe() {
       return {};
@@ -406,7 +408,7 @@ async function t3Calls(threadIds) {
   const argv = [join(dirname(fileURLToPath(import.meta.url)), "t3-transcripts.mjs"), "--json", ...threadIds.flatMap((id) => ["--thread", id])];
   const { stdout } = await execFile("node", argv, { encoding: "utf8", maxBuffer: 1 << 26 }).catch((error) => error);
   try {
-    const { tools, failures, perTranscript } = JSON.parse(stdout);
+    const { tools, failures, perTranscript, missing } = JSON.parse(stdout);
     const forge = {};
     for (const t of perTranscript) for (const [cli, n] of Object.entries(t.forge)) forge[cli] = (forge[cli] ?? 0) + n;
     return {
@@ -415,6 +417,8 @@ async function t3Calls(threadIds) {
       failures: failures.map(({ tool, error }) => ({ tool, error })),
       forge,
       nativeSubagents: perTranscript.reduce((n, t) => n + t.nativeSubagents, 0),
+      sequence: perTranscript.flatMap((t) => t.sequence).sort((a, b) => a.at.localeCompare(b.at)),
+      missing,
     };
   } catch {
     return { error: String(stdout).slice(0, 300) };
@@ -456,9 +460,10 @@ async function runProbe(id, provider) {
     const observed = await probe.observe({ threadId, outputs });
     const calls = await t3Calls([threadId, ...childThreads(outputs), ...(probe.threads?.(outputs) ?? [])]);
     const claims = probe.expect?.({ outputs, observed, t3Calls: calls }, provider) ?? [];
-    return { threadId, outputs, observed, t3Calls: calls, holds: claims.filter(([, ok]) => ok).map(([claim]) => claim), broken: claims.filter(([, ok]) => !ok).map(([claim]) => claim) };
+    const where = (value) => claims.filter(([, ok]) => ok === value).map(([claim]) => claim);
+    return { threadId, outputs, observed, t3Calls: calls, holds: where(true), broken: where(false), inconclusive: where(null) };
   } catch (error) {
-    return { threadId, outputs, broken: [], error: String(error.stderr || error.message).slice(0, 2000) };
+    return { threadId, outputs, broken: [], inconclusive: [], error: String(error.stderr || error.message).slice(0, 2000) };
   }
 }
 
@@ -478,7 +483,7 @@ async function cleanup() {
 }
 
 const origin = (await execFile("git", ["-C", sandbox, "remote", "get-url", "origin"], { encoding: "utf8" }).catch(() => ({ stdout: "" }))).stdout.trim();
-if (!new RegExp(`github\\.com[:/]${SANDBOX_REPO}(\\.git)?$`).test(origin)) {
+if (![`https://github.com/${SANDBOX_REPO}`, `https://github.com/${SANDBOX_REPO}.git`, `git@github.com:${SANDBOX_REPO}.git`].includes(origin)) {
   console.error(`refusing to run: ${sandbox} has origin ${origin || "none"}, not ${SANDBOX_REPO}, and probes open, merge and delete its PRs and branches`);
   process.exit(2);
 }
@@ -507,8 +512,9 @@ for (const { id, provider, ...result } of settled) probes[id] = { settles: PROBE
 mkdirSync(dirname(RESULTS), { recursive: true });
 writeFileSync(RESULTS, `${JSON.stringify({ t3Version: t3Version(), ranAt: RUN, probes }, null, 2)}\n`);
 
-for (const { id, provider, threadId, error, broken } of settled) {
-  console.log(`${id} ${provider}: ${error ? `FAILED ${error.slice(0, 200)}` : broken.length ? `BROKEN ${broken.join("; ")}` : "holds"} ${threadId ?? ""}`);
+for (const { id, provider, threadId, error, broken, inconclusive } of settled) {
+  const verdict = error ? `FAILED ${error.slice(0, 200)}` : broken.length ? `BROKEN ${broken.join("; ")}` : inconclusive.length ? `INCONCLUSIVE ${inconclusive.join("; ")}` : "holds";
+  console.log(`${id} ${provider}: ${verdict} ${threadId ?? ""}`);
 }
 console.log(`settle these threads and their children, then run --cleanup: ${settled.map((r) => r.threadId).filter(Boolean).join(" ")}`);
-process.exit(settled.some((r) => r.error || r.broken.length) ? 1 : 0);
+process.exit(settled.some((r) => r.error || r.broken.length || r.inconclusive.length) ? 1 : 0);

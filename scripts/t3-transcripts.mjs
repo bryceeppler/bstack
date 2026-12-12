@@ -163,6 +163,7 @@ if (flag("--json")) {
     provider,
     nativeSubagents,
     forge,
+    sequence: calls.map(({ at, tool, args, error }) => ({ at, tool, number: args?.number, scheduledTaskId: args?.scheduledTaskId, failed: Boolean(error) })),
     t3: calls.reduce((counts, c) => ({ ...counts, [c.tool]: (counts[c.tool] ?? 0) + 1 }), {}),
   }));
   console.log(JSON.stringify({ since, transcripts: results.length, missing, tools: Object.fromEntries(byTool), failures, perTranscript }, null, 2));

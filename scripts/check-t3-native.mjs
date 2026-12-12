@@ -125,8 +125,8 @@ const guidanceFindings = () =>
   );
 const NOT_T3_IDENTIFIERS = new Set(["native_decide", "cyberPolicy", "spawn_agent"]);
 const TOOL_NAME = /`([a-z][a-z0-9]*(?:_[a-z0-9]+)+)`/g;
-const KEY_TOKENS = [/`([a-z][A-Za-z0-9]*):/g, /"([a-z][A-Za-z0-9]*)"\s*:/g];
-const NAME_TOKENS = [/`([a-z]+[A-Z][A-Za-z0-9]*)`/g, /`[a-z]+\.([a-z]+[A-Z][A-Za-z0-9]*)`/g];
+const KEY_TOKENS = [/`([a-z][A-Za-z0-9]*):/g, /"([a-z][A-Za-z0-9]*)"\s*:/g, /`[a-z]+\.([a-z]+[A-Z][A-Za-z0-9]*)`/g];
+const NAME_TOKENS = [/`([a-z]+[A-Z][A-Za-z0-9]*)`/g];
 const tokens = (line, patterns) => new Set(patterns.flatMap((re) => [...line.matchAll(re)].map((m) => m[1])));
 
 function t3Findings(line) {
