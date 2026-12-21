@@ -257,7 +257,7 @@ Where that guidance already states a bstack rule, skills leave the rule out.
   T3 worktrees live in `~/.t3/worktrees/<project>/`.
 - `package.json`, `bun.lock`: gone.
   Upstream's only tests there cover `watch-pr`, which this repo deletes.
-- `babysit-pr/scripts/pr-wait`: Theo Browne's tstack watcher, plus a one-shot `--check` verdict, review bots that gate only when named with `--bot`, and a green verdict for a head with no CI.
+- `babysit-pr/scripts/pr-wait`: Theo Browne's tstack watcher, plus a one-shot `--check` verdict, review bots that gate only when named with `--bot`, a green verdict for a head with no CI, and no green verdict for a check that passed only on a rerun of its head (`scripts/pr-wait.test.mjs`).
 - `scripts/t3-snapshot.mjs`, `scripts/t3-probe.mjs` and `scripts/t3-drift.sh` keep `t3/` current (see Drift).
   The probes run in `bryceeppler/t3-probe-sandbox`, a private repository with one trivial CI check, cloned at `~/git/t3-probe-sandbox` and added to T3 as a project, and the script refuses any other repository.
   `scripts/t3-probe.mjs --only poteto-mode-task` runs one small real poteto-mode task per provider; it takes most of an hour, so the drift script skips it.

@@ -12,7 +12,8 @@ Progress and errors that do not end the run go to stderr.
 --until
   green       required checks passed on the current head (every CI check when
               the base branch requires none; a head with no checks at all
-              counts as green 15 minutes after its commit)
+              counts as green 15 minutes after its commit), each in its
+              GitHub Actions run's first attempt
   ready       green, every --bot reviewed the current head, no review thread is
               unresolved, and GitHub neither holds the merge as BEHIND nor
               BLOCKED (default)
@@ -24,8 +25,8 @@ Progress and errors that do not end the run go to stderr.
 
 Exit codes
   0  the --until condition is met (ready for --check), or the PR merged
-  1  the condition cannot be met without action: a required check failed, the
-     branch conflicts with its base, the PR closed, `ready` is blocked by
+  1  the condition cannot be met without action: a required check failed or
+     passed only on a rerun of the head, the branch conflicts with its base, the PR closed, `ready` is blocked by
      unresolved threads, a BEHIND branch or a merge GitHub still BLOCKS (for
      example on a required review), or GitHub stayed unreachable
   2  bad arguments, unknown PR, or another pr-wait already watches this PR
@@ -355,6 +356,25 @@ class Watcher:
             return []
         return sorted(self.pr_files[head].intersection(moved))
 
+    def reruns(self, gate: set[str], checks: dict[str, Json], label: str, short: str) -> list[str]:
+        """One line per GitHub Actions run that gives a gating check and was rerun
+        on this head. A rerun hides a flake, so its pass never counts as green."""
+        runs: dict[str, list[str]] = {}
+        for name in sorted(gate & checks.keys()):
+            run = re.search(r"(https://github\.com/[^\s]+/actions/runs/(\d+))", checks[name].get("link") or "")
+            if run:
+                runs.setdefault(run.group(1), []).append(name)
+        lines = []
+        for link, names in runs.items():
+            run_id = link.rsplit("/", 1)[-1]
+            attempt = gh(["api", f"repos/{self.repo}/actions/runs/{run_id}", "--jq", ".run_attempt"]).stdout.strip()
+            if attempt.isdigit() and int(attempt) > 1:
+                lines.append(
+                    f"{label} passed only on a rerun of {short} (attempt {attempt}): {', '.join(names)} {link}; "
+                    "fix the cause and push a new head"
+                )
+        return lines
+
     def behind(self, base: str, base_oid: str | None, head: str) -> str:
         """How far the head is behind its base, for the green and ready lines."""
         if not base_oid:
@@ -416,6 +436,8 @@ class Watcher:
         stable = snapshot == self.prev_snapshot
         self.prev_snapshot = snapshot
         green = gate_done and stable and not fail_lines
+        rerun_lines = self.reruns(gate, checks, label, short) if green else []
+        green = green and not rerun_lines
 
         # People and bots talking. Edits are never events.
         for comment in comments:
@@ -534,6 +556,8 @@ class Watcher:
                 self.finish(1, [dirty_line])
             if fail_lines:
                 self.finish(1, fail_lines)
+            if rerun_lines:
+                self.finish(1, rerun_lines)
             if unresolved:
                 self.finish(1, [f"blocked by {len(unresolved)} unresolved threads on {short}: {' '.join(unresolved)}"])
             if green and missing:
@@ -554,6 +578,8 @@ class Watcher:
                 self.finish(1, [dirty_line])
             if fail_lines:
                 self.finish(1, fail_lines)
+            if rerun_lines:
+                self.finish(1, rerun_lines)
             if green and self.until == "green":
                 self.reported.add(checks_key)
                 self.finish(0, [f"green on {short}: {summary}{self.behind(base, base_oid, head)}"])
