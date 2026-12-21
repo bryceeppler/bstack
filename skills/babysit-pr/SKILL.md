@@ -23,7 +23,7 @@ pr-wait <pr> [--repo owner/name] [--bot greptile|macroscope] --check
 It reads the PR twice, 10 seconds apart, prints one line and exits.
 
 - **0, ready:** the required checks passed on the current head, no review thread is unresolved, and GitHub does not hold the merge (not BEHIND, DIRTY or BLOCKED). Also 0 when the PR merged.
-- **1, needs you:** a required check failed, the branch conflicts or is BEHIND, a review thread is unresolved, GitHub still BLOCKS a green PR (usually a required review, which is the user's step), or the PR closed. The line says which.
+- **1, needs you:** a required check failed or passed only on a rerun of the head, the branch conflicts or is BEHIND, a review thread is unresolved, GitHub still BLOCKS a green PR (usually a required review, which is the user's step), or the PR closed. The line says which.
 - **3, waiting:** a required check is pending or has not started, or a `--bot` has not reviewed the head. The line names each pending check and how long it has run.
 
 Required checks come from the base branch's rulesets and branch protection, so a required check that has not started yet is pending, never green by omission.
@@ -44,7 +44,8 @@ A T3 wake, a green check list or a bot summary is news, never a verdict.
 4. End the turn.
 5. On every wake and every backstop run, run `pr-wait --check` once and act on its verdict.
    When it says waiting and nothing needs action, end the turn without a message. Never post or say "still waiting".
-6. A check that is still waiting at two backstop runs in a row is stuck. Read it with `ci_logs` and its `check` name, re-run it once with `ci_rerun` if it never started or hung, and tell the user if it is still stuck at the next backstop run.
+6. A check that is still waiting at two backstop runs in a row is stuck. Read it with `ci_logs` and its `check` name. Fix a hang or flake it shows and push a new head, and tell the user when the cause is outside the PR, such as a check that never started.
+   Never re-run a check: a rerun hides a flake, so `pr-wait` never counts a pass from one as green.
 
 If T3 says it stopped watching because it could not read the PR, GitHub's rate limit is usually spent.
 Run `gh api rate_limit --jq .resources.graphql`; if `remaining` is near 0, wait for `reset` with one background command, then watch again.
