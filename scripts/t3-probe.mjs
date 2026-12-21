@@ -34,7 +34,7 @@ const RUN = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "");
 const RESULTS = join(resolve(dirname(fileURLToPath(import.meta.url)), ".."), "t3", "probes", "results.json");
 
 const MODELS = {
-  claude: { instance: "claudeAgent_claude_proxy", model: "claude-opus-5-5", option: "effort=medium", native: "the `Agent` tool with run_in_background false" },
+  claude: { instance: "claudeAgent_claude_proxy", model: "claude-opus-5-6", option: "effort=medium", native: "the `Agent` tool with run_in_background false" },
   codex: { instance: "codex", model: "gpt-6.2-sol", option: "reasoningEffort=medium", native: "`spawn_agent`, then `wait_agent`" },
 };
 

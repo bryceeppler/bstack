@@ -50,7 +50,7 @@ const CODEX_PROMPT = `List the names of the T3 Code tools available to you. Run 
 text(ALL_TOOLS.map((t) => t.name).filter((n) => n.startsWith("mcp__t3_code")).join("\\n"));`;
 
 const PROVIDERS = {
-  claude: { target: option("--claude", "claudeAgent_claude_proxy/claude-opus-5-5"), effort: "effort=low", prompt: CLAUDE_PROMPT, schema: { type: "object", properties: { loaded: { type: "number" } }, required: ["loaded"] } },
+  claude: { target: option("--claude", "claudeAgent_claude_proxy/claude-opus-5-6"), effort: "effort=low", prompt: CLAUDE_PROMPT, schema: { type: "object", properties: { loaded: { type: "number" } }, required: ["loaded"] } },
   codex: { target: option("--codex", "codex/gpt-6.2-sol"), effort: "reasoningEffort=low", prompt: CODEX_PROMPT, schema: { type: "object", properties: { toolCount: { type: "number" } }, required: ["toolCount"] } },
 };
 
