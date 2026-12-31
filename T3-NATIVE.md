@@ -34,7 +34,7 @@ It re-captures the snapshot, reruns the probes and runs the checker.
 
 ## Harness facts
 
-Rows marked † were re-probed on 2026-12-11 [skill-loading, skill-invocation].
+Rows marked † were re-probed on 2026-12-31 [skill-loading, skill-invocation].
 The rest date from the 2026-10-10 probe.
 
 | Fact | Claude Code | Codex |
@@ -53,9 +53,9 @@ The rest date from the 2026-10-10 probe.
 
 ## T3 facts
 
-Observed on T3 0.1.16-nightly.20261210.6030 on both providers unless a source line at commit 55b977f806 is cited.
-Stable v0.1.15 has every tool and behavior bstack uses.
-Three differences are nightly only: the injected guidance says to use T3's PR tools and "not forge CLIs", where stable only prefers them; `t3_thread_send` refuses a thread that waits on a question; and `t3_thread_launch` advertises `modelSelection` with `instanceId`, which stable also accepts.
+Observed on T3 0.1.19-nightly.20261231.7085 on both providers unless a source line at that tag (commit 5a1954c53d) is cited.
+Stable v0.1.18 has every tool and parameter bstack uses.
+Two differences are nightly only: a `notifyOnCompletion` wake survives a T3 server restart (`ce75d7a6a5`), where stable drops it, and `pull_request_merge` takes `settleThread` (`3dd4e409113`).
 
 ### Children and threads
 
@@ -67,11 +67,12 @@ Three differences are nightly only: the injected guidance says to use T3's PR to
   `isolation: "worktree"` gives it a new checkout off the parent's `HEAD`, on a branch T3 names from the task [writer-isolation, worktree-followup].
   Uncommitted edits stay out, and the checkout stays after the child finishes.
 - `t3_thread_send` to a finished child starts a new task in the same thread and checkout, returns its `taskId`, and wakes the parent when it ends [worktree-followup].
-- A `t3_thread_launch` thread is top level, and its end wakes no one.
-  `t3_thread_wait` returns after at most 45 seconds, so a launcher waits with repeated calls, as the launch tool's description says.
+- A `t3_thread_launch` thread is top level.
+  With `notifyOnCompletion: true` it wakes its launcher once, when its first run and the work that run delegated end [launch-notify].
+  A later run in it wakes no one [launch-notify], and `t3_thread_wait` returns after at most 45 seconds, so a launcher waits on a later run with repeated calls.
 - A child reads its brief as a message from another agent, not from the user.
-  A child refused to merge a PR with a failing check on its parent's word, a launched Codex thread refused to send its report to the launcher, and Codex children mostly refused to ask the operator a question their parent asked them to [writer-isolation, launch-report-back, pending-request].
-- `task_status` and `task_cancel` reach only the caller's own tasks (`apps/server/src/mcp/OrchestratorMcpService.ts:2006-2018`).
+  A child refused to merge a PR with a failing check on its parent's word, one Codex writer refused to commit for a brief without the `worker.md` line and did the same work under a brief with it, and Codex children mostly refused to ask the operator a question their parent asked them to [writer-isolation, pending-request].
+- `task_status` and `task_cancel` reach only the caller's own tasks (`apps/server/src/mcp/OrchestratorMcpService.ts:2507-2520`).
 - A child's question wakes its parent [pending-request].
   `t3_pending_request` with `action` `list`, `read` or `respond` answers a question pending in any thread, and cannot approve a permission request.
 - `t3_thread_read` returns the newest page first.
@@ -82,24 +83,30 @@ Three differences are nightly only: the injected guidance says to use T3's PR to
 - `pull_request_create` pushes the branch, opens the PR and links it to the calling thread [writer-isolation].
   It opens a ready PR unless it gets `draft: true`.
   Without `base` it targets the branch the checkout came from, which fails with "base invalid" in an `isolation: "worktree"` child whose parent branch is not on the remote [writer-isolation].
-- A shell `gh pr create` also links its PR to the thread that ran it (`apps/server/src/orchestration-v2/PullRequestSyncReactor.ts:285-310`).
-  `gh stack submit` links nothing, and after `link_pull_requests` T3 lists each stack layer as its own chain, not as a stack [gh-stack].
+- A shell `gh pr create` also links its PR to the thread that ran it (`apps/server/src/orchestration-v2/PullRequestSyncReactor.ts:288-325`).
+  `gh stack submit` links nothing, and after `link_pull_requests` T3 lists the layers as one native stack, bottom to top, once it has read them from GitHub [gh-stack].
+- `pull_request_create` with a `base` that is the branch of an open PR puts the new PR on that PR's native stack, and `stack: false` keeps it out [gh-stack].
 - PR tools in a child act on the child's thread, and nothing links the child's PR to the parent [writer-isolation].
 - A child cannot watch a PR, because `watch_pull_request` is not in its tool list [writer-isolation].
   A parent can watch its child's PR, which also links the PR to the parent.
 - `pull_request_merge` needs `expectedHeadSha`, refuses a moved head or a draft, and makes a merge commit unless `method` says otherwise [writer-isolation].
-  On a layer of a GitHub stack it fails with `stack: false`, and `stack: true` on the bottom layer merges only that layer and retargets the next one to trunk [gh-stack].
+  On a layer of a GitHub stack it fails with `stack: false`.
+  `stack: true` lands that layer and every open layer below it, and retargets the next one up to trunk.
+  It refuses while a layer below is a draft [gh-stack].
+  A merge can settle the thread when its turn ends, where the operator's settle-on-merge setting is on, unless it passes `settleThread: false`.
 - `ci_logs` returns the tail of a PR's failing GitHub Actions job [writer-isolation].
-- A watch wakes the thread when a check fails, when the required checks pass, once every check finishes after a failure, when a workflow waits for approval, on another login's comment or review, when the branch starts to conflict, when the merge queue drops the PR, when no check reports within 15 minutes of a push, and once when the PR merges or closes (`apps/server/src/orchestration-v2/pullRequestWatch.ts:17-316`, `:511-536`).
+- A watch wakes the thread when a check fails, when the required checks pass, once every check finishes after a failure, when a workflow waits for approval, on another login's comment or review, when the branch conflicts (a conflict from before the watch included), when the merge queue drops the PR, when no check reports within 15 minutes of a push or, with `until: "merged"`, of the watch, and once when the PR merges or closes (`apps/server/src/orchestration-v2/pullRequestWatch.ts:235-547`, `:792-817`).
   A merge or close by this thread's own `gh pr merge`, `gh pr close` or `gh stack merge` ends the watch without a wake.
   A watch never wakes on a comment from the thread's own GitHub login, a check sitting in the queue, or a branch falling behind on GitHub.
-  It ends when the PR merges or closes, on `unwatch_pull_request`, or when its thread settles.
+  It ends when the PR merges or closes, on `unwatch_pull_request`, when its thread settles, or after 10 comment-only wakes in a row.
   `until: "merged"` keeps the thread Working until the merge.
 
 ### Schedules
 
 - `schedule_task` with a `scheduledTaskId` updates only the fields it gets, and `enabled: false` pauses the task [schedules].
-- Only the call that creates a webhook task returns its `webhookUrl` (`packages/contracts/src/orchestratorMcp.ts:924-929`).
+- Its description now says to schedule only when asked and to wait in the session otherwise.
+  A skill that names a schedule is that ask: 41 of the 43 bstack threads that watched a PR after the change reached this machine still armed the babysit-pr backstop.
+- Only the call that creates a webhook task returns its `webhookUrl` (`packages/contracts/src/orchestratorMcp.ts:1134-1137`).
 
 ## Skills, paths and briefs
 
@@ -159,8 +166,9 @@ bstack's children are both, so they stay `delegate_task` children.
   Commit first, because uncommitted edits do not reach its checkout.
   One writer per checkout or branch.
   A child that opens a PR passes `base` to `pull_request_create` and reports the URL, and the parent links it.
-- **Another base.** A writer that must start from a branch or commit other than your `HEAD` is a `t3_thread_launch` thread with `workspaceStrategy: {"type":"worktree","baseRef":"<branch or commit>","branch":"<new branch>"}`, a `clientRequestId`, the brief in `message`, and the role's model as `modelSelection: {"instanceId": "<providerInstanceId>", "model": "<model>", "options": {...}}` (note `instanceId`, not `providerInstanceId`).
-  Wait on it with `t3_thread_wait` and read it with `t3_thread_read`.
+- **Another base.** A writer that must start from a branch or commit other than your `HEAD` is a `t3_thread_launch` thread with `workspaceStrategy: {"type":"worktree","baseRef":"<branch or commit>","branch":"<new branch>"}`, a `clientRequestId`, `notifyOnCompletion: true`, the brief in `message`, and the role's model as `modelSelection: {"instanceId": "<providerInstanceId>", "model": "<model>", "options": {...}}` (note `instanceId`, not `providerInstanceId`).
+  Its end wakes you, so end the turn, then read it with `t3_thread_read`.
+  Wait with `t3_thread_wait` only on a later run in it.
 - **Irreversible steps.** Merges, force-pushes and deploys stay in the thread the operator started, because a child reads its brief as another agent's request and may refuse.
 
 ## Model roles
@@ -239,7 +247,7 @@ An upstream sync keeps these rules and drops incoming text that contradicts them
 
 | Upstream | bstack |
 |---|---|
-| Prefer five narrow PRs to one large PR | One PR per shippable change. Stack only when each layer needs its own review before the next can proceed. |
+| Prefer five narrow PRs to one large PR | One PR per shippable change. Stack only when each layer needs its own review before the next can proceed. A PR into an integration branch with its own open PR passes `stack: false`. |
 | Open every PR ready, never as a draft (Opening a PR, `worker.md`) | Open a PR with `pull_request_create` and `draft: true`, and mark it ready once with `pull_request_update` and `ready: true`, when its final head has passed its checks, its gate and its proof pass. A stack layer above the bottom and an unfinished integration branch stay drafts. |
 | A hand-built base-branch stack (`gh pr create --base`, `gh pr edit --base`, retarget after a merge) | `gh stack` per the `gh-stack` skill, with its layers linked by `link_pull_requests`, and a layer lands with `gh stack merge <pr> --yes`. That skill is not in this repo. It installs beside these skills with the `github/gh-stack` extension. |
 | A lone PR gets an independent verdict only when Shipping lands it | Every PR that changes product code gets one independent proof pass on its final head before it is marked ready, and its verdict goes in the PR body (Opening a PR, `references/proof-pass.md`). No second full pass by default. |
