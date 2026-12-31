@@ -96,7 +96,7 @@ The 24 `principle-*` skills are indexed inside `poteto-mode` and read by the oth
 `UPSTREAM` pins the [cursor/plugins](https://github.com/cursor/plugins) commit this port matches.
 `scripts/sync-upstream.sh` three-way merges upstream's `pstack/` from that commit to its head, so git carries every change that touches no translated text and stops on the rest.
 Resolve those conflicts through T3-NATIVE.md, run `node scripts/check-t3-native.mjs`, and continue the cherry-pick, which bumps the pin.
-`skills/babysit-pr` follows [tstack](https://github.com/t3dotgg/tstack)'s `skills/babysit-pr` from commit `11e37a7` instead. [AGENTS.md](./AGENTS.md) holds the rules for agents doing this.
+`skills/babysit-pr` follows [tstack](https://github.com/t3dotgg/tstack)'s `skills/babysit-pr` instead, reviewed through commit `b4260d8`. [AGENTS.md](./AGENTS.md) holds the rules for agents doing this.
 
 ## Credit
 

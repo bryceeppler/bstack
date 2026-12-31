@@ -112,10 +112,11 @@ const RESULT_FIELDS_NAMED_IN_PROSE = new Set(["childThreadId", "webhookUrl"]);
 const knownField = (token) => T3_FIELDS.has(token) || MODEL_OPTION_IDS.has(token) || (RESULT_FIELDS_NAMED_IN_PROSE.has(token) && T3_PROSE.includes(token));
 
 const RELIED_ON_GUIDANCE = [
-  "Delegated children never watch, even if the brief says babysit.",
+  "Delegated children never watch, even if told to.",
   "Follow a running delegate's `next`. Don't poll it",
-  "Stop a delegate run you replace or no longer need with `task_cancel`",
-  "Link each PR you create, take over, or push to",
+  "Stop a delegate you replace or no longer need with `task_cancel`",
+  "link each PR you create, take over or push to",
+  "To keep this thread open, pass settleThread:false on pull_request_merge",
 ];
 const guidanceFindings = () =>
   RELIED_ON_GUIDANCE.flatMap((line) =>

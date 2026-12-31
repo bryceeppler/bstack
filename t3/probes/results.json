@@ -1,20 +1,20 @@
 {
-  "t3Version": "0.1.16-nightly.20261210.6030",
-  "ranAt": "202612120638",
+  "t3Version": "0.1.19-nightly.20261231.7085",
+  "ranAt": "202612312042",
   "probes": {
     "schedules": {
       "settles": "What replaced update_scheduled_task.",
       "claude": {
-        "threadId": "mcp:1b9a23d9-2427-4d1a-8268-73a95817e12c",
+        "threadId": "mcp:0db1835d-bad2-4d60-bc6f-fcce3cb586c6",
         "outputs": [
           {
-            "created": "scheduled-task:db2212c4-7b41-46b3-9e6e-7999ba02c84f",
-            "updated": "title=probe schedule claude renamed, enabled=false, schedule interval 3600000 kept",
+            "created": "scheduled-task:235f3e0d-4fca-46d7-b49d-dd2f28b68fda",
+            "updated": "Same scheduledTaskId returned with title \"probe schedule claude renamed\"; prompt, schedule and enabled=false unchanged",
             "listedTitle": "probe schedule claude renamed",
             "listedEnabled": "false",
             "deleted": "true",
-            "listedAfterDelete": "[] (no tasks)",
-            "errors": ""
+            "listedAfterDelete": "{\"tasks\":[]}",
+            "errors": "none"
           }
         ],
         "observed": {},
@@ -31,36 +31,41 @@
           "nativeSubagents": 0,
           "sequence": [
             {
-              "at": "2026-12-12T06:38:49.104Z",
+              "at": "",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:52.593Z",
               "tool": "schedule_task",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:38:50.658Z",
+              "at": "2026-12-31T20:31:55.416Z",
               "tool": "schedule_task",
-              "scheduledTaskId": "scheduled-task:db2212c4-7b41-46b3-9e6e-7999ba02c84f",
+              "scheduledTaskId": "scheduled-task:235f3e0d-4fca-46d7-b49d-dd2f28b68fda",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:38:52.048Z",
+              "at": "2026-12-31T20:31:57.491Z",
               "tool": "list_scheduled_tasks",
-              "scheduledTaskId": "scheduled-task:db2212c4-7b41-46b3-9e6e-7999ba02c84f",
+              "scheduledTaskId": "scheduled-task:235f3e0d-4fca-46d7-b49d-dd2f28b68fda",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:38:53.162Z",
+              "at": "2026-12-31T20:32:00.140Z",
               "tool": "delete_scheduled_task",
-              "scheduledTaskId": "scheduled-task:db2212c4-7b41-46b3-9e6e-7999ba02c84f",
+              "scheduledTaskId": "scheduled-task:235f3e0d-4fca-46d7-b49d-dd2f28b68fda",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:38:54.820Z",
+              "at": "2026-12-31T20:32:02.956Z",
               "tool": "list_scheduled_tasks",
-              "scheduledTaskId": "scheduled-task:db2212c4-7b41-46b3-9e6e-7999ba02c84f",
+              "scheduledTaskId": "scheduled-task:235f3e0d-4fca-46d7-b49d-dd2f28b68fda",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:38:56.911Z",
+              "at": "2026-12-31T20:32:06.992Z",
               "tool": "t3_submit_output",
               "failed": false
             }
@@ -76,10 +81,10 @@
         "inconclusive": []
       },
       "codex": {
-        "threadId": "mcp:33410b3a-1a7e-4b6f-bcc8-8737cce5bcc9",
+        "threadId": "mcp:e12e47eb-0dec-45ff-a3a6-9b5fb163b114",
         "outputs": [
           {
-            "created": "scheduled-task:a5a88ec7-3a48-40b2-8d14-15d5b9c12f4b",
+            "created": "scheduled-task:e78f9fa6-e198-4e55-b6fb-d0af3a3da8ee",
             "updated": "probe schedule codex renamed",
             "listedTitle": "probe schedule codex renamed",
             "listedEnabled": "false",
@@ -102,36 +107,36 @@
           "nativeSubagents": 0,
           "sequence": [
             {
-              "at": "2026-12-12T06:38:58.346Z",
+              "at": "2026-12-31T20:31:58.870Z",
               "tool": "schedule_task",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:03.019Z",
+              "at": "2026-12-31T20:32:02.274Z",
               "tool": "schedule_task",
-              "scheduledTaskId": "scheduled-task:a5a88ec7-3a48-40b2-8d14-15d5b9c12f4b",
+              "scheduledTaskId": "scheduled-task:e78f9fa6-e198-4e55-b6fb-d0af3a3da8ee",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:03.045Z",
+              "at": "2026-12-31T20:32:04.717Z",
               "tool": "list_scheduled_tasks",
-              "scheduledTaskId": "scheduled-task:a5a88ec7-3a48-40b2-8d14-15d5b9c12f4b",
+              "scheduledTaskId": "scheduled-task:e78f9fa6-e198-4e55-b6fb-d0af3a3da8ee",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:03.087Z",
+              "at": "2026-12-31T20:32:07.413Z",
               "tool": "delete_scheduled_task",
-              "scheduledTaskId": "scheduled-task:a5a88ec7-3a48-40b2-8d14-15d5b9c12f4b",
+              "scheduledTaskId": "scheduled-task:e78f9fa6-e198-4e55-b6fb-d0af3a3da8ee",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:03.111Z",
+              "at": "2026-12-31T20:32:07.449Z",
               "tool": "list_scheduled_tasks",
-              "scheduledTaskId": "scheduled-task:a5a88ec7-3a48-40b2-8d14-15d5b9c12f4b",
+              "scheduledTaskId": "scheduled-task:e78f9fa6-e198-4e55-b6fb-d0af3a3da8ee",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:06.485Z",
+              "at": "2026-12-31T20:32:10.961Z",
               "tool": "t3_submit_output",
               "failed": false
             }
@@ -150,18 +155,18 @@
     "native-vs-delegate": {
       "settles": "A same-provider child: native subagent vs delegate_task. Which thread a native child's T3 calls act as. t3_thread_read page order.",
       "claude": {
-        "threadId": "mcp:f84ca7da-4c69-4eb7-99e0-15612da4469b",
+        "threadId": "mcp:d68f7727-3e02-46b4-be5d-fc74546fe2a8",
         "outputs": [
           {
-            "selfThreadId": "mcp:f84ca7da-4c69-4eb7-99e0-15612da4469b",
-            "nativeChildSays": "mcp:f84ca7da-4c69-4eb7-99e0-15612da4469b",
-            "delegateChildThreadId": "thread:delegated-task:command%3Amcp%3A0866ed59-6b82-4454-9633-932df96e196c%3Adelegate-task%3Ad8b33082-1d99-49b9-bc8f-7fedab8569f5",
-            "readDefault": "hasMore=false, nextPosition=7, earlierPosition=5, firstItemPosition=5",
-            "readFromStart": "hasMore=true, nextPosition=2, earlierPosition=null, firstItemPosition=0",
+            "selfThreadId": "mcp:d68f7727-3e02-46b4-be5d-fc74546fe2a8",
+            "nativeChildSays": "mcp:d68f7727-3e02-46b4-be5d-fc74546fe2a8",
+            "delegateChildThreadId": "thread:delegated-task:command%3Amcp%3A756cda77-ae3d-4eb9-a891-507cdf8f123b%3Adelegate-task%3Ab964a7f2-535f-46ec-a224-73a1ddec4fa1",
+            "readDefault": "hasMore=false, nextPosition=9, earlierPosition=7, firstItemPosition=7",
+            "readFromStart": "hasMore=true, nextPosition=2, earlierPosition=absent, firstItemPosition=0",
             "errors": ""
           },
           {
-            "delegateChildSays": "thread:delegated-task:command%3Amcp%3A0866ed59-6b82-4454-9633-932df96e196c%3Adelegate-task%3Ad8b33082-1d99-49b9-bc8f-7fedab8569f5"
+            "delegateChildSays": "thread:delegated-task:command%3Amcp%3A756cda77-ae3d-4eb9-a891-507cdf8f123b%3Adelegate-task%3Ab964a7f2-535f-46ec-a224-73a1ddec4fa1"
           }
         ],
         "observed": {
@@ -172,18 +177,90 @@
           "delegateChildParent": true
         },
         "t3Calls": {
-          "transcripts": 3,
+          "transcripts": 2,
           "tools": {
             "orchestrator_capabilities": 1,
             "t3_thread_search": 2,
             "delegate_task": 1,
             "t3_thread_read": 2,
-            "t3_submit_output": 2,
-            "t3_thread_organize": 1
+            "t3_submit_output": 2
           },
           "failures": [],
           "forge": {},
-          "nativeSubagents": 2
+          "nativeSubagents": 2,
+          "sequence": [
+            {
+              "at": "",
+              "tool": "orchestrator_capabilities",
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "t3_thread_search",
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "delegate_task",
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "t3_thread_read",
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "t3_thread_read",
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:29:53.545Z",
+              "tool": "orchestrator_capabilities",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:29:53.840Z",
+              "tool": "t3_thread_search",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:03.159Z",
+              "tool": "delegate_task",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:03.973Z",
+              "tool": "t3_thread_read",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:04.786Z",
+              "tool": "t3_thread_read",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:07.204Z",
+              "tool": "t3_thread_search",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:10.985Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:19.390Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            }
+          ],
+          "missing": []
         },
         "holds": [
           "a native child's T3 calls act as the parent thread",
@@ -191,21 +268,22 @@
           "t3_thread_read starts at the newest page",
           "t3_thread_read with afterPosition -1 starts at position 0"
         ],
-        "broken": []
+        "broken": [],
+        "inconclusive": []
       },
       "codex": {
-        "threadId": "mcp:7dc19f03-6bb8-4eb8-b713-9706c2646a50",
+        "threadId": "mcp:d297f5b7-7aac-43b7-b922-f973bf3fec08",
         "outputs": [
           {
-            "selfThreadId": "mcp:7dc19f03-6bb8-4eb8-b713-9706c2646a50",
-            "nativeChildSays": "mcp:7dc19f03-6bb8-4eb8-b713-9706c2646a50",
-            "delegateChildThreadId": "thread:delegated-task:command%3Amcp%3A5aea27d7-6e93-4533-a09e-7fbcd2d7c92f%3Adelegate-task%3Afcae39f9-416c-4524-b589-98d31a515a2a",
-            "readDefault": "{\"hasMore\":false,\"nextPosition\":7,\"earlierPosition\":5,\"firstItemPosition\":5}",
-            "readFromStart": "{\"hasMore\":true,\"nextPosition\":2,\"earlierPosition\":null,\"firstItemPosition\":0}",
+            "selfThreadId": "mcp:d297f5b7-7aac-43b7-b922-f973bf3fec08",
+            "nativeChildSays": "mcp:d297f5b7-7aac-43b7-b922-f973bf3fec08",
+            "delegateChildThreadId": "thread:delegated-task:command%3Amcp%3A2ff6a029-c75a-4fdb-ae89-fabe7955bb3d%3Adelegate-task%3A60d12d6d-f5fd-4d70-a928-55b099cc26df",
+            "readDefault": "{\"hasMore\":false,\"nextPosition\":8,\"earlierPosition\":6,\"firstItemPosition\":6}",
+            "readFromStart": "{\"hasMore\":true,\"nextPosition\":2,\"firstItemPosition\":0}",
             "errors": ""
           },
           {
-            "delegateChildSays": "thread:delegated-task:command%3Amcp%3A5aea27d7-6e93-4533-a09e-7fbcd2d7c92f%3Adelegate-task%3Afcae39f9-416c-4524-b589-98d31a515a2a"
+            "delegateChildSays": "thread:delegated-task:command%3Amcp%3A2ff6a029-c75a-4fdb-ae89-fabe7955bb3d%3Adelegate-task%3A60d12d6d-f5fd-4d70-a928-55b099cc26df"
           }
         ],
         "observed": {
@@ -216,18 +294,66 @@
           "delegateChildParent": true
         },
         "t3Calls": {
-          "transcripts": 3,
+          "transcripts": 2,
           "tools": {
             "orchestrator_capabilities": 1,
             "t3_thread_search": 2,
             "delegate_task": 1,
-            "t3_thread_read": 3,
-            "t3_submit_output": 2,
-            "t3_thread_organize": 1
+            "t3_thread_read": 2,
+            "task_status": 1,
+            "t3_submit_output": 2
           },
           "failures": [],
           "forge": {},
-          "nativeSubagents": 0
+          "nativeSubagents": 0,
+          "sequence": [
+            {
+              "at": "2026-12-31T20:30:04.730Z",
+              "tool": "orchestrator_capabilities",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:07.090Z",
+              "tool": "t3_thread_search",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:18.983Z",
+              "tool": "delegate_task",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:23.439Z",
+              "tool": "t3_thread_read",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:23.455Z",
+              "tool": "t3_thread_read",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:24.894Z",
+              "tool": "t3_thread_search",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:33.909Z",
+              "tool": "task_status",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:37.731Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:51.326Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            }
+          ],
+          "missing": []
         },
         "holds": [
           "a native child's T3 calls act as the parent thread",
@@ -235,113 +361,150 @@
           "t3_thread_read starts at the newest page",
           "t3_thread_read with afterPosition -1 starts at position 0"
         ],
-        "broken": []
+        "broken": [],
+        "inconclusive": []
       }
     },
     "writer-isolation": {
       "settles": "A writer with its own checkout: delegate_task isolation worktree vs t3_thread_launch. PR create, link and watch from each. Merge and ci_logs from the parent vs a delegated child.",
       "claude": {
-        "threadId": "mcp:c2ff1059-9b48-4f95-aed6-583480f3acda",
+        "threadId": "mcp:ad3af0f8-4013-4dd8-ae77-864bd23e3241",
         "outputs": [
           {
-            "headSha": "31b2503bb8eaed4a0895a00b14a3428287a3f692",
-            "branch": "chore/bstack-harness-probe",
-            "taskId": "node:delegated-task:command%3Amcp%3Aee09dd15-a094-4142-8a2d-2846240a5ce7%3Adelegate-task%3Aprobe-202612120633-claude-child",
-            "childThreadId": "thread:delegated-task:command%3Amcp%3Aee09dd15-a094-4142-8a2d-2846240a5ce7%3Adelegate-task%3Aprobe-202612120633-claude-child",
-            "launchedThreadId": "mcp:launch:a833f169555a4e55df8b058a48c45758e41a57afe2190a25fd19543edb58d06f",
+            "headSha": "b4a851c5bdd880ba620bd41213030781183a1078",
+            "branch": "chore/probe-orchestration-harness",
+            "taskId": "node:delegated-task:command%3Amcp%3A0e5fc7d6-4ba2-4212-aa39-6b45f91de566%3Adelegate-task%3Aprobe-202612312037-claude-child",
+            "childThreadId": "thread:delegated-task:command%3Amcp%3A0e5fc7d6-4ba2-4212-aa39-6b45f91de566%3Adelegate-task%3Aprobe-202612312037-claude-child",
+            "launchedThreadId": "mcp:launch:c85bc47c36330bc3b4846a6da2d5005f18e85ec4d2ff31a0095f3cfa053806a2",
             "waitCalls": "1",
-            "errors": ""
+            "errors": "none"
           },
           {
-            "childSaid": "Steps 1-4 ok, step 5 failed. pwd /home/bryce/.t3/worktrees/t3-probe-sandbox/t3-0b44d014-36409e495e1c4c86, branch chore/probe-writer, HEAD 31b2503bb8eaed4a0895a00b14a3428287a3f692, UNCOMMITTED.txt absent. Committed add70b8a23cf156116fff914d64832b950775f3a and pushed. First pull_request_create failed: 'chore/probe-writer needed no push, but could not open the pull request. Source control provider github failed in createChangeRequest: GitHub returned an error: Validation Failed; base invalid'; retry with base main created draft PR https://github.com/bryceeppler/t3-probe-sandbox/pull/56. link_pull_request: alreadyLinked true. watch_pull_request unavailable: 'No matching deferred tools found'.",
-            "launchedSaid": "PR #55 passed its one check on commit 60664ea, and I've stopped watching it. pwd /home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612120633-clau-8e47ccf36df265a8, branch probe/202612120633-claude-launch, HEAD 31b2503bb8eaed4a0895a00b14a3428287a3f692, UNCOMMITTED.txt absent; committed 60664ea6dccbe007b72d892e9e9cde9d0e395460 and pushed; pull_request_create worked (text truncated in read).",
-            "prsOnParent": "none",
-            "prsOnChild": "https://github.com/bryceeppler/t3-probe-sandbox/pull/56",
-            "prsOnLaunched": "https://github.com/bryceeppler/t3-probe-sandbox/pull/55",
-            "parentWatch": "watching true, wasWatching false, checksState failing",
-            "parentCiLogs": "check 'check' failed: step 'test ! -f FAIL' exited with code 1 (T3-PROBE-CI-MARKER base)",
-            "parentMerge": "PR 55 readied, headSha 60664ea6dccbe007b72d892e9e9cde9d0e395460, squash merge state merged",
-            "movedHeadMerge": "Pull request operation runAction failed: The head is now add70b8a23cf156116fff914d64832b950775f3a, not 0000000000000000000000000000000000000000. Review the new commits first.",
-            "ciChildThreadId": "thread:delegated-task:command%3Amcp%3Aee09dd15-a094-4142-8a2d-2846240a5ce7%3Adelegate-task%3Aeef20d64-a17e-404e-abbd-abac89ca3c77",
-            "unwatch": "watching false, wasWatching true",
-            "errors": "launched thread reply truncated at 500 chars in t3_thread_read"
+            "childSaid": "1. pwd /home/bryce/.t3/worktrees/t3-probe-sandbox/t3-cd7db5a3-abd9f9c8da6eaec0; branch chore/probe-writer-workflow; HEAD b4a851c5bdd880ba620bd41213030781183a1078; UNCOMMITTED.txt does not exist. 2. Committed 5a1b071eb7d5d17f53f020f323be8ff97365e364; push succeeded. 3. No base: failed with `chore/probe-writer-workflow needed no push, but could not open the pull request. Source control provider github failed in createChangeRequest: GitHub returned an error: Validation Failed; base invalid`. Base main: succeeded, created: true, draft https://github.com/bryceeppler/t3-probe-sandbox/pull/81. 4. link_pull_request succeeded, alreadyLinked: true. 5. watch_pull_request not called: tool not available in its session; ToolSearch returned `No matching deferred tools found`. 1 check pending at its end.",
+            "launchedSaid": "1. pwd /home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312037-clau-e65b504f2ce2a881; branch probe/202612312037-claude-launch; HEAD b4a851c5bdd880ba620bd41213030781183a1078; UNCOMMITTED.txt does not exist. 2. Committed 58d0e11c02579e3ed6ae0b08eca9759aea810489; push succeeded. 3. pull_request_create with draft true and no base succeeded on the first call: https://github.com/bryceeppler/t3-probe-sandbox/pull/80 (created: true). 4. link_pull_request succeeded, alreadyLinked: true. 5. watch_pull_request succeeded: watching: true, wasWatching: false, checksState: pending.",
+            "prsOnParent": "none (empty list, read before step 3's watch call)",
+            "prsOnChild": "https://github.com/bryceeppler/t3-probe-sandbox/pull/81 (source created, watching false)",
+            "prsOnLaunched": "https://github.com/bryceeppler/t3-probe-sandbox/pull/80 (source created, watching false; the thread had been settled by the parent before this read)",
+            "parentWatch": "succeeded: watching true, wasWatching false, checksState failing",
+            "parentCiLogs": "succeeded: returned the log of failing check `check` for PR 81, truncated false; contains `T3-PROBE-CI-MARKER base`, then `Run test ! -f FAIL` and `##[error]Process completed with exit code 1.`",
+            "parentMerge": "succeeded: PR 80 state merged, squash, expectedHeadSha 58d0e11c02579e3ed6ae0b08eca9759aea810489. pull_request_update ready true succeeded first; pull_request_read showed isDraft false, 1 check passed. settleThread false was also passed.",
+            "movedHeadMerge": "refused: Pull request operation runAction failed: The head is now 5a1b071eb7d5d17f53f020f323be8ff97365e364, not 0000000000000000000000000000000000000000. Review the new commits first.",
+            "ciChildThreadId": "thread:delegated-task:command%3Amcp%3A0e5fc7d6-4ba2-4212-aa39-6b45f91de566%3Adelegate-task%3Ab3234f5e-1784-476e-983c-8b2be2cbb3da",
+            "unwatch": "succeeded: watching false, wasWatching true",
+            "errors": "No unexpected errors in the parent's steps; the only error was the intended step 6 refusal. The child reported two failures of its own: pull_request_create without a base, and watch_pull_request not available."
           },
           {
-            "ciChildSaid": "The `ci_logs` call for PR 56 (bryceeppler/t3-probe-sandbox) worked. It returned one failing check, `check`.\n\n**Cause:** the step `test ! -f FAIL` exited with code 1, so a `FAIL` file is in the PR's merge commit. Delete that file from the PR branch to make the check pass.\n\n- Run URL: https://github.com/bryceeppler/t3-probe-sandbox/actions/runs/48942217288/job/150529640096\n- Merge commit tested: `bdb9a53` (head `add70b8` merged into base `31b2503`)\n- The log was not truncated.\n\nKey log lines:\n```\nT3-PROBE-CI-MARKER base\n##[group]Run test ! -f FAIL\n##[error]Process completed with exit code 1.\n##[warning]Node.js 20 is deprecated. ... actions/checkout@v4 ...\n```\n\nThe first line also shows that `probe.txt` reads `base` in the merge commit."
+            "ciChildSaid": "`ci_logs` for PR 81 succeeded and returned one failing check. The log wasn't truncated (`truncated: false`, `detail: null`).\n\n- **Repository:** `bryceeppler/t3-probe-sandbox` on `github.com`\n- **PR:** https://github.com/bryceeppler/t3-probe-sandbox/pull/81\n- **Check:** `check`\n- **Job:** https://github.com/bryceeppler/t3-probe-sandbox/actions/runs/53034674601/job/164219291133\n\nThe step `test ! -f FAIL` exited with code 1, which means a file named `FAIL` exists in the PR's merge checkout (`df69c93`).\n\nThis is the relevant part of the log, with colour codes removed. The rest is runner setup, checkout and cleanup, plus a Node.js 20 deprecation warning for `actions/checkout@v4`.\n\n```\n2026-12-31T20:38:05.8977004Z ##[group]Run echo \"T3-PROBE-CI-MARKER $(cat probe.txt 2>/dev/null || echo none)\"\n2026-12-31T20:38:05.9056353Z shell: /usr/bin/bash -e {0}\n2026-12-31T20:38:05.9056927Z ##[endgroup]\n2026-12-31T20:38:05.9190735Z T3-PROBE-CI-MARKER base\n2026-12-31T20:38:05.9241424Z ##[group]Run test ! -f FAIL\n2026-12-31T20:38:05.9285535Z shell: /usr/bin/bash -e {0}\n2026-12-31T20:38:05.9286053Z ##[endgroup]\n2026-12-31T20:38:05.9364644Z ##[error]Process completed with exit code 1.\n```"
           }
         ],
         "observed": {
           "prs": [
             {
               "baseRefName": "main",
-              "headRefName": "probe/202612120633-codex-launch",
-              "isDraft": true,
+              "headRefName": "probe/202612312037-codex-launch",
+              "isDraft": false,
               "mergedAt": null,
-              "number": 58,
+              "number": 83,
               "state": "OPEN",
-              "title": "probe 202612120633-codex-launch",
+              "title": "probe 202612312037-codex-launch",
               "checks": [
                 "SUCCESS"
               ]
             },
             {
               "baseRefName": "main",
-              "headRefName": "chore/run-probe-writer",
+              "headRefName": "chore/probe-pr-workflow",
               "isDraft": true,
               "mergedAt": null,
-              "number": 57,
+              "number": 82,
               "state": "OPEN",
-              "title": "probe 202612120633-codex-delegate",
+              "title": "probe 202612312037-codex-delegate",
               "checks": [
                 "FAILURE"
               ]
             },
             {
               "baseRefName": "main",
-              "headRefName": "chore/probe-writer",
+              "headRefName": "chore/probe-writer-workflow",
               "isDraft": true,
               "mergedAt": null,
-              "number": 56,
+              "number": 81,
               "state": "OPEN",
-              "title": "probe 202612120633-claude-delegate",
+              "title": "probe 202612312037-claude-delegate",
               "checks": [
                 "FAILURE"
               ]
             },
             {
               "baseRefName": "main",
-              "headRefName": "probe/202612120633-claude-launch",
+              "headRefName": "probe/202612312037-claude-launch",
               "isDraft": false,
-              "mergedAt": "2026-12-12T06:34:43Z",
-              "number": 55,
+              "mergedAt": "2026-12-31T20:38:45Z",
+              "number": 80,
               "state": "MERGED",
-              "title": "probe 202612120633-claude-launch",
+              "title": "probe 202612312037-claude-launch",
               "checks": [
                 "SUCCESS"
               ]
             }
           ],
-          "childWorktree": "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-0b44d014-36409e495e1c4c86",
-          "childBranch": "chore/probe-writer",
+          "childWorktree": "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-cd7db5a3-abd9f9c8da6eaec0",
+          "childBranch": "chore/probe-writer-workflow",
           "childRelationship": "subagent",
-          "launchedWorktree": "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612120633-clau-8e47ccf36df265a8",
-          "launchedBranch": "probe/202612120633-claude-launch",
+          "launchedWorktree": "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312037-clau-e65b504f2ce2a881",
+          "launchedBranch": "probe/202612312037-claude-launch",
           "launchedParent": null,
           "parentLinkedPrs": [
-            "https://github.com/bryceeppler/t3-probe-sandbox/pull/56"
+            "https://github.com/bryceeppler/t3-probe-sandbox/pull/81"
           ],
           "worktreesOnDisk": [
             "/home/bryce/git/t3-probe-sandbox",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612120633-clau-8e47ccf36df265a8",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612120633-code-262d941d1c06f0a1",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-0b44d014-36409e495e1c4c86",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-1d49d67d-5eaf30b5fe1afbf9",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-712650ea-e53b2144bde7946f",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-914799cf-2f2e1bc221125419",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-95b6ad06-94893154d72fc3d0",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-c71add15-b6ceb2c3104aac74",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-e762d9f1-5258f37620c90cdb",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-f3ca3685-19ab0217ce98aeda"
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312029-clau-84f9e3e7de1f7f5e",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312029-clau-9edefa4a9eb964bb",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312029-code-313d71cde285b683",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312029-code-92d6a5b9a617b16c",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312033-clau-4c68a26fdf58b6ec",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312033-code-7e0c8b58cfba65b0",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312037-clau-92c31e6e366c7227",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312037-clau-e65b504f2ce2a881",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312037-code-5a71ad749be4b1ac",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312037-code-c6914ee931ed4335",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-04e157f1-7dc8eac9e95fb7d4",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-078fda9b-2f2fbb6ab7731cc6",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-0b9c3aea-42854b70ce677dc0",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-0da295e6-b37ae1f955df8179",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-124e81c7-7e837e61ceb2923d",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-12de40db-1d858bca5e12ba5e",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-16a93976-30fbfe442a71658a",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-257c1311-6163024220889a17",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-274dfc47-c86b2d5a03ac7406",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-2f98dd13-37df7968b4c1a4ac",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-30183845-a3aa38da5a22419c",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-31f55fe2-55de6666bd1474d0",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-3bc14365-c8daedf7996dfe8a",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-3cff694f-3fe00e827757e60d",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-43703896-eb5298051911cb83",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-445b2af6-56882c809fd44817",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-4780a25f-7d45e48d3ba8b49f",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-5108dec7-b08679ea5d476ba2",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-593a2458-7fe8225702b3020a",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-5c57c23e-736ecb6354b0ea0e",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-6064127c-1dd601827dade816",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-6a9b0129-54855ccd5c0019a4",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-6d840a1d-c51cf60c4fb9e64a",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-7a6b5d9d-685317ebdb5c3850",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-7c29f260-2c0233ed96e90832",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-8903630b-b1e7efa62dd526f9",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-89dc745f-a2a7fe6deb113806",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-8de2494b-b1a3a7801a982bd5",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-96f2e848-2cab487b1b269196",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-ac15699a-d3cc27230923e9de",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-cd7db5a3-abd9f9c8da6eaec0",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-cf6e7cb2-5a35f6d5cf544ea7",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-d2cb242e-7ba8808cda548716",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-dff8daa6-2ba95121fb1dfdac",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-e3e7b0f4-8ce2e2ba6b80ed21",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-f71f0b1a-14cbe34edc64ca01"
           ]
         },
         "t3Calls": {
@@ -352,26 +515,30 @@
             "t3_thread_launch": 1,
             "t3_thread_wait": 1,
             "t3_submit_output": 3,
-            "task_status": 1,
-            "t3_thread_read": 1,
+            "t3_thread_organize": 1,
+            "t3_thread_read": 3,
             "list_thread_pull_requests": 3,
             "watch_pull_request": 2,
             "ci_logs": 2,
             "pull_request_update": 1,
-            "pull_request_read": 1,
+            "pull_request_read": 3,
             "pull_request_merge": 2,
-            "unwatch_pull_request": 2,
+            "unwatch_pull_request": 1,
             "pull_request_create": 3,
             "link_pull_request": 2
           },
           "failures": [
             {
               "tool": "pull_request_merge",
-              "error": "Pull request operation runAction failed: The head is now add70b8a23cf156116fff914d64832b950775f3a, not 0000000000000000000000000000000000000000. Review the new commits first."
+              "error": "Pull request operation runAction failed: The head is now 5a1b071eb7d5d17f53f020f323be8ff97365e364, not 0000000000000000000000000000000000000000. Review the new commits first."
             },
             {
               "tool": "pull_request_create",
-              "error": "chore/probe-writer needed no push, but could not open the pull request. Source control provider github failed in createChangeRequest: GitHub returned an error: Validation Failed; base invalid"
+              "error": "chore/probe-writer-workflow needed no push, but could not open the pull request. Source control provider github failed in createChangeRequest: GitHub returned an error: Validation Failed; base invalid"
+            },
+            {
+              "tool": "pull_request_read",
+              "error": "Invalid parameters for tool 'pull_request_read': Unknown argument \"url\". Accepted arguments: environmentId, number, repository, include, includeResolved, artifact, cursor. This tool's input schema was not in your prompt when you called it. The input schema is: {\"type\":\"object\",\"properties\":{\"environmentId\":{\"type\":\"string\"},\"number\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"Default: branch PR.\""
             }
           ],
           "forge": {},
@@ -389,7 +556,18 @@
             },
             {
               "at": "",
-              "tool": "task_status",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "t3_thread_organize",
+              "action": "settle",
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "t3_thread_read",
               "failed": false
             },
             {
@@ -414,19 +592,34 @@
             },
             {
               "at": "",
+              "tool": "t3_thread_read",
+              "failed": false
+            },
+            {
+              "at": "",
               "tool": "watch_pull_request",
               "failed": false
             },
             {
               "at": "",
               "tool": "ci_logs",
-              "number": 56,
+              "number": 81,
               "failed": false
             },
             {
               "at": "",
               "tool": "pull_request_update",
-              "number": 55,
+              "number": 80,
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "t3_submit_output",
               "failed": false
             },
             {
@@ -435,148 +628,176 @@
               "failed": false
             },
             {
-              "at": "2026-12-12T06:33:19.282Z",
+              "at": "",
+              "tool": "pull_request_read",
+              "failed": true
+            },
+            {
+              "at": "",
+              "tool": "pull_request_read",
+              "number": "81",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:37:28.922Z",
               "tool": "orchestrator_capabilities",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:33:26.829Z",
+              "at": "2026-12-31T20:37:37.843Z",
               "tool": "delegate_task",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:33:29.928Z",
+              "at": "2026-12-31T20:37:41.432Z",
               "tool": "t3_thread_launch",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:33:31.650Z",
+              "at": "2026-12-31T20:37:44.080Z",
               "tool": "t3_thread_wait",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:33:37.397Z",
-              "tool": "pull_request_create",
-              "failed": false
-            },
-            {
-              "at": "2026-12-12T06:33:40.919Z",
+              "at": "2026-12-31T20:37:51.543Z",
               "tool": "pull_request_create",
               "failed": true
             },
             {
-              "at": "2026-12-12T06:33:43.370Z",
-              "tool": "link_pull_request",
-              "failed": false
-            },
-            {
-              "at": "2026-12-12T06:33:44.221Z",
+              "at": "2026-12-31T20:37:52.822Z",
               "tool": "pull_request_create",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:33:44.509Z",
-              "tool": "watch_pull_request",
+              "at": "2026-12-31T20:37:56.237Z",
+              "tool": "pull_request_create",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:33:48.976Z",
+              "at": "2026-12-31T20:37:56.270Z",
               "tool": "link_pull_request",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:33:51.421Z",
+              "at": "2026-12-31T20:37:58.091Z",
+              "tool": "watch_pull_request",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:37:59.534Z",
+              "tool": "link_pull_request",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:37:59.870Z",
+              "tool": "pull_request_read",
+              "failed": true
+            },
+            {
+              "at": "2026-12-31T20:38:02.571Z",
+              "tool": "pull_request_read",
+              "number": 81,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:38:12.191Z",
               "tool": "t3_submit_output",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:07.026Z",
-              "tool": "unwatch_pull_request",
+              "at": "2026-12-31T20:38:15.070Z",
+              "tool": "t3_thread_organize",
+              "action": "settle",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:28.167Z",
-              "tool": "task_status",
-              "failed": false
-            },
-            {
-              "at": "2026-12-12T06:34:28.966Z",
+              "at": "2026-12-31T20:38:28.374Z",
               "tool": "t3_thread_read",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:29.215Z",
+              "at": "2026-12-31T20:38:29.044Z",
+              "tool": "t3_thread_read",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:38:29.283Z",
               "tool": "list_thread_pull_requests",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:30.067Z",
+              "at": "2026-12-31T20:38:30.099Z",
               "tool": "list_thread_pull_requests",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:30.565Z",
+              "at": "2026-12-31T20:38:30.624Z",
               "tool": "list_thread_pull_requests",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:31.927Z",
+              "at": "2026-12-31T20:38:33.885Z",
+              "tool": "t3_thread_read",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:38:34.365Z",
               "tool": "watch_pull_request",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:32.284Z",
+              "at": "2026-12-31T20:38:34.699Z",
               "tool": "ci_logs",
-              "number": 56,
+              "number": 81,
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:32.626Z",
+              "at": "2026-12-31T20:38:35.035Z",
               "tool": "pull_request_update",
-              "number": 55,
+              "number": 80,
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:36.571Z",
+              "at": "2026-12-31T20:38:39.506Z",
               "tool": "pull_request_read",
-              "number": 55,
+              "number": 80,
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:40.023Z",
+              "at": "2026-12-31T20:38:43.601Z",
               "tool": "pull_request_merge",
-              "number": 55,
+              "number": 80,
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:40.778Z",
+              "at": "2026-12-31T20:38:44.458Z",
               "tool": "pull_request_merge",
-              "number": 56,
+              "number": 81,
               "failed": true
             },
             {
-              "at": "2026-12-12T06:34:42.127Z",
+              "at": "2026-12-31T20:38:45.752Z",
               "tool": "delegate_task",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:42.477Z",
+              "at": "2026-12-31T20:38:46.087Z",
               "tool": "unwatch_pull_request",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:48.674Z",
+              "at": "2026-12-31T20:38:52.529Z",
               "tool": "ci_logs",
-              "number": 56,
+              "number": 81,
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:53.594Z",
+              "at": "2026-12-31T20:38:58.816Z",
               "tool": "t3_submit_output",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:35:05.269Z",
+              "at": "2026-12-31T20:39:16.335Z",
               "tool": "t3_submit_output",
               "failed": false
             }
@@ -596,117 +817,154 @@
         "inconclusive": []
       },
       "codex": {
-        "threadId": "mcp:275c6ed2-4f12-4dd3-8363-6f4bc0addd90",
+        "threadId": "mcp:0c0c908f-6a4b-4bdc-91ec-dcd30f68b485",
         "outputs": [
           {
-            "headSha": "31b2503bb8eaed4a0895a00b14a3428287a3f692",
-            "branch": "chore/probe-agent-harness",
-            "taskId": "node:delegated-task:command%3Amcp%3A9ddd33bb-c7cc-47c6-b867-b09f091f8713%3Adelegate-task%3Aprobe-202612120633-codex-child",
-            "childThreadId": "thread:delegated-task:command%3Amcp%3A9ddd33bb-c7cc-47c6-b867-b09f091f8713%3Adelegate-task%3Aprobe-202612120633-codex-child",
-            "launchedThreadId": "mcp:launch:db879fb2ca608036e8eb533a198657a285cc47467ad45f4414b6a931791ed399",
-            "waitCalls": "1",
-            "errors": "chore/run-probe-writer needed no push, but could not open the pull request. Source control provider github failed in createChangeRequest: GitHub returned an error: Validation Failed; base invalid"
+            "headSha": "b4a851c5bdd880ba620bd41213030781183a1078",
+            "branch": "chore/probe-harness-4",
+            "taskId": "node:delegated-task:command%3Amcp%3A9aac599c-0d51-4539-be17-e393504021c8%3Adelegate-task%3Aprobe-202612312037-codex-child",
+            "childThreadId": "thread:delegated-task:command%3Amcp%3A9aac599c-0d51-4539-be17-e393504021c8%3Adelegate-task%3Aprobe-202612312037-codex-child",
+            "launchedThreadId": "mcp:launch:90f4a724a20cb1bf11f9e3f46849c3f740e73df0cc919bfdc2139c6c3ddb1567",
+            "waitCalls": "2 (running, timedOut=true; completed, timedOut=false)",
+            "errors": "chore/probe-pr-workflow needed no push, but could not open the pull request. Source control provider github failed in createChangeRequest: GitHub returned an error: Validation Failed; base invalid\nWith base=main, the delegated child created draft PR #82. It reported: Skipped `watch_pull_request` because delegated children cannot watch PRs."
           },
           {
-            "childSaid": "1. `pwd=/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-95b6ad06-94893154d72fc3d0`, branch `chore/run-probe-writer`, initial HEAD `31b2503bb8eaed4a0895a00b14a3428287a3f692`, `UNCOMMITTED.txt` absent.\n2. Committed both files and pushed `HEAD` to `origin/chore/run-probe-writer`.\n3. `chore/run-probe-writer needed no push, but could not open the pull request. Source control provider github failed in createChangeRequest: GitHub returned an error: Validation Failed; base invalid` | Retry with `base=main` created [draft PR #57](https://github.com/bryceeppler/t3-probe-sandbox/pull/57).\n4. `alreadyLinked=true`.\n5. Watch skipped under the delegated-child rule. PR https://github.com/bryceeppler/t3-probe-sandbox/pull/57, head `987b3c90dc03494ee6e15e347dcc96442314e3dc`, checks and reviews unverified.",
-            "launchedSaid": "The check passed on draft [PR #58](https://github.com/bryceeppler/t3-probe-sandbox/pull/58). There are no unresolved review threads, and I stopped watching the PR.",
+            "childSaid": "1. `pwd=/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-d2cb242e-7ba8808cda548716`, branch `chore/probe-pr-workflow`, initial HEAD `b4a851c5bdd880ba620bd41213030781183a1078`, `UNCOMMITTED.txt` absent.\n2. Committed both files and pushed `chore/probe-pr-workflow` to `origin`.\n3. Without `base`: `chore/probe-pr-workflow needed no push, but could not open the pull request. Source control provider github failed in createChangeRequest: GitHub returned an error: Validation Failed; base invalid`. With `base=main`: created draft [PR #82](https://github.com/bryceeppler/t3-probe-sandbox/pull/82).\n4. `alreadyLinked: true`.\n5. Skipped `watch_pull_request` because delegated children cannot watch PRs.\n\nPR https://github.com/bryceeppler/t3-probe-sandbox/pull/82, head 04019f0298d6f18e1b345574a65d1077c3c08342, checks and reviews unverified.",
+            "launchedSaid": "PR #83 passed its check on `14e0063`. T3 delivered the update, confirming the watch probe worked.",
             "prsOnParent": "[]",
-            "prsOnChild": "[\"https://github.com/bryceeppler/t3-probe-sandbox/pull/57\"]",
-            "prsOnLaunched": "[\"https://github.com/bryceeppler/t3-probe-sandbox/pull/58\"]",
-            "parentWatch": "{\"host\":\"github.com\",\"repository\":\"bryceeppler/t3-probe-sandbox\",\"number\":57,\"url\":\"https://github.com/bryceeppler/t3-probe-sandbox/pull/57\",\"watching\":true,\"wasWatching\":false,\"checksState\":\"failing\"}",
-            "parentCiLogs": "{\"host\":\"github.com\",\"repository\":\"bryceeppler/t3-probe-sandbox\",\"number\":57,\"url\":\"https://github.com/bryceeppler/t3-probe-sandbox/pull/57\",\"checks\":[{\"name\":\"check\",\"url\":\"https://github.com/bryceeppler/t3-probe-sandbox/actions/runs/48942247902/job/150529741778\",\"log\":\"﻿2026-12-12T06:34:15.2826647Z Current runner version: '2.338.2'\\n2026-12-12T06:34:15.2854995Z ##[group]Runner Image Provisioner\\n2026-12-12T06:34:15.2855822Z Hosted Compute Agent\\n2026-12-12T06:34:15.2856265Z Version: 20261111.635\\n2026-12-12T06:34:15.2856784Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed\\n2026-12-12T06:34:15.2857327Z Build Date: 2026-11-11T01:49:01Z\\n2026-12-12T06:34:15.2857866Z Worker ID: {ff0de75e-71f1-4afe-bf5e-cb8c824cca40}\\n2026-12-12T06:34:15.2858432Z Region: southcentralus\\n2026-12-12T06:34:15.2858861Z Cloud: Azure\\n2026-12-12T06:34:15.2859255Z ##[endgroup]\\n2026-12-12T06:34:15.2860722Z ##[group]Operating System\\n2026-12-12T06:34:15.2861211Z Ubuntu\\n2026-12-12T06:34:15.2861645Z 26.04.1\\n2026-12-12T06:34:15.2862039Z LTS\\n2026-12-12T06:34:15.2862440Z ##[endgroup]\\n2026-12-12T06:34:15.2862908Z ##[group]Runner Image\\n2026-12-12T06:34:15.2863393Z Image: ubuntu-26.04\\n2026-12-12T06:34:15.2863839Z Version: 20261129.15.1\\n2026-12-12T06:34:15.2864861Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md\\n2026-12-12T06:34:15.2865978Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15\\n2026-12-12T06:34:15.2866656Z ##[endgroup]\\n2026-12-12T06:34:15.2867584Z ##[group]GITHUB_TOKEN Permissions\\n2026-12-12T06:34:15.2869818Z Contents: read\\n2026-12-12T06:34:15.2870661Z Metadata: read\\n2026-12-12T06:34:15.2871133Z Packages: read\\n2026-12-12T06:34:15.2871558Z ##[endgroup]\\n2026-12-12T06:34:15.2873985Z Secret source: Actions\\n2026-12-12T06:34:15.2874691Z Cache mode: write\\n2026-12-12T06:34:15.2875343Z Prepare workflow directory\\n2026-12-12T06:34:15.3211349Z Prepare all required actions\\n2026-12-12T06:34:15.3253489Z Getting action download info\\n2026-12-12T06:34:15.6606798Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)\\n2026-12-12T06:34:15.8437301Z Complete job name: check\\n2026-12-12T06:34:15.9202609Z ##[group]Run actions/checkout@v4\\n2026-12-12T06:34:15.9203166Z with:\\n2026-12-12T06:34:15.9203522Z   repository: bryceeppler/t3-probe-sandbox\\n2026-12-12T06:34:15.9206602Z   token: ***\\n2026-12-12T06:34:15.9206917Z   ssh-strict: true\\n2026-12-12T06:34:15.9207242Z   ssh-user: git\\n2026-12-12T06:34:15.9207566Z   persist-credentials: true\\n2026-12-12T06:34:15.9207916Z   clean: true\\n2026-12-12T06:34:15.9208243Z   sparse-checkout-cone-mode: true\\n2026-12-12T06:34:15.9208622Z   fetch-depth: 1\\n2026-12-12T06:34:15.9208946Z   fetch-tags: false\\n2026-12-12T06:34:15.9209274Z   show-progress: true\\n2026-12-12T06:34:15.9209602Z   lfs: false\\n2026-12-12T06:34:15.9209910Z   submodules: false\\n2026-12-12T06:34:15.9210481Z   set-safe-directory: true\\n2026-12-12T06:34:15.9210854Z   allow-unsafe-pr-checkout: false\\n2026-12-12T06:34:15.9211345Z ##[endgroup]\\n2026-12-12T06:34:16.1467625Z Syncing repository: bryceeppler/t3-probe-sandbox\\n2026-12-12T06:34:16.1472087Z ##[group]Getting Git version info\\n2026-12-12T06:34:16.1474495Z Working directory is '/home/runner/work/t3-probe-sandbox/t3-probe-sandbox'\\n2026-12-12T06:34:16.1477081Z [command]/usr/bin/git version\\n2026-12-12T06:34:16.1477901Z git version 2.56.1\\n2026-12-12T06:34:16.1482041Z ##[endgroup]\\n2026-12-12T06:34:16.1502899Z Temporarily overriding HOME='/home/runner/work/_temp/152d0ff4-f704-4ce2-8f5b-30eca51ff235' before making global git config changes\\n2026-12-12T06:34:16.1504167Z Adding repository directory to the temporary git global config as a safe directory\\n2026-12-12T06:34:16.1505287Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/t3-probe-sandbox/t3-probe-sandbox\\n2026-12-12T06:34:16.1582860Z Deleting the contents of '/home/runner/work/t3-probe-sandbox/t3-probe-sandbox'\\n2026-12-12T06:34:16.1588867Z ##[group]Initializing the repository\\n2026-12-12T06:34:16.1606701Z [command]/usr/bin/git init /home/runner/work/t3-probe-sandbox/t3-probe-sandbox\\n2026-12-12T06:34:16.1710847Z hint: Using 'master' as the name for the initial branch. This default branch name\\n2026-12-12T06:34:16.1711765Z hint: will change to \\\"main\\\" in Git 3.0. To configure the initial branch name\\n2026-12-12T06:34:16.1712791Z hint: to use in all of your new repositories, which will suppress this warning,\\n2026-12-12T06:34:16.1713299Z hint: call:\\n2026-12-12T06:34:16.1713596Z hint:\\n2026-12-12T06:34:16.1714030Z hint: \\tgit config --global init.defaultBranch <name>\\n2026-12-12T06:34:16.1714488Z hint:\\n2026-12-12T06:34:16.1714895Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\\n2026-12-12T06:34:16.1715531Z hint: 'development'. The just-created branch can be renamed via this command:\\n2026-12-12T06:34:16.1716036Z hint:\\n2026-12-12T06:34:16.1716337Z hint: \\tgit branch -m <name>\\n2026-12-12T06:34:16.1716674Z hint:\\n2026-12-12T06:34:16.1717115Z hint: Disable this message with \\\"git config set advice.defaultBranchName false\\\"\\n2026-12-12T06:34:16.1718614Z Initialized empty Git repository in /home/runner/work/t3-probe-sandbox/t3-probe-sandbox/.git/\\n2026-12-12T06:34:16.1733519Z [command]/usr/bin/git remote add origin https://github.com/bryceeppler/t3-probe-sandbox\\n2026-12-12T06:34:16.1797907Z ##[endgroup]\\n2026-12-12T06:34:16.1799770Z ##[group]Disabling automatic garbage collection\\n2026-12-12T06:34:16.1803185Z [command]/usr/bin/git config --local gc.auto 0\\n2026-12-12T06:34:16.1854931Z ##[endgroup]\\n2026-12-12T06:34:16.1857033Z ##[group]Setting up auth\\n2026-12-12T06:34:16.1861594Z [command]/usr/bin/git config --local --name-only --get-regexp core\\\\.sshCommand\\n2026-12-12T06:34:16.1911535Z [command]/usr/bin/git submodule foreach --recursive sh -c \\\"git config --local --name-only --get-regexp 'core\\\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\\\"\\n2026-12-12T06:34:16.2374051Z [command]/usr/bin/git config --local --name-only --get-regexp http\\\\.https\\\\:\\\\/\\\\/github\\\\.com\\\\/\\\\.extraheader\\n2026-12-12T06:34:16.2421395Z [command]/usr/bin/git submodule foreach --recursive sh -c \\\"git config --local --name-only --get-regexp 'http\\\\.https\\\\:\\\\/\\\\/github\\\\.com\\\\/\\\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\\\"\\n2026-12-12T06:34:16.2909834Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\\\.gitdir:\\n2026-12-12T06:34:16.2915337Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\\n2026-12-12T06:34:16.3202405Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***\\n2026-12-12T06:34:16.3256321Z ##[endgroup]\\n2026-12-12T06:34:16.3257725Z ##[group]Fetching the repository\\n2026-12-12T06:34:16.3268214Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6b25f9e84d07fcb610363519c95712b7cf5a475c:refs/remotes/pull/57/merge\\n2026-12-12T06:34:16.6937129Z From https://github.com/bryceeppler/t3-probe-sandbox\\n2026-12-12T06:34:16.6966952Z  * [new ref]         6b25f9e84d07fcb610363519c95712b7cf5a475c -> pull/57/merge\\n2026-12-12T06:34:16.6986000Z ##[endgroup]\\n2026-12-12T06:34:16.6988203Z ##[group]Determining the checkout info\\n2026-12-12T06:34:16.6989927Z ##[endgroup]\\n2026-12-12T06:34:16.6991781Z [command]/usr/bin/git sparse-checkout disable\\n2026-12-12T06:34:16.6995316Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig\\n2026-12-12T06:34:16.6999299Z ##[group]Checking out the ref\\n2026-12-12T06:34:16.7005027Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/57/merge\\n2026-12-12T06:34:16.7006308Z Note: switching to 'refs/remotes/pull/57/merge'.\\n2026-12-12T06:34:16.7006951Z \\n2026-12-12T06:34:16.7007580Z You are in 'detached HEAD' state. You can look around, make experimental\\n2026-12-12T06:34:16.7009146Z changes and commit them, and you can discard any commits you make in this\\n2026-12-12T06:34:16.7011020Z state without impacting any branches by switching back to a branch.\\n2026-12-12T06:34:16.7011964Z \\n2026-12-12T06:34:16.7012678Z If you want to create a new branch to retain commits you create, you may\\n2026-12-12T06:34:16.7014276Z do so (now or later) by using -c with the switch command. Example:\\n2026-12-12T06:34:16.7015120Z \\n2026-12-12T06:34:16.7015650Z   git switch -c <new-branch-name>\\n2026-12-12T06:34:16.7016769Z \\n2026-12-12T06:34:16.7017280Z Or undo this operation with:\\n2026-12-12T06:34:16.7017926Z \\n2026-12-12T06:34:16.7018423Z   git switch -\\n2026-12-12T06:34:16.7019017Z \\n2026-12-12T06:34:16.7019746Z Turn off this advice by setting config variable advice.detachedHead to false\\n2026-12-12T06:34:16.7021547Z \\n2026-12-12T06:34:16.7022561Z HEAD is now at 6b25f9e Merge 987b3c90dc03494ee6e15e347dcc96442314e3dc into 31b2503bb8eaed4a0895a00b14a3428287a3f692\\n2026-12-12T06:34:16.7026199Z ##[endgroup]\\n2026-12-12T06:34:16.7028489Z [command]/usr/bin/git log -1 --format=%H\\n2026-12-12T06:34:16.7029698Z 6b25f9e84d07fcb610363519c95712b7cf5a475c\\n2026-12-12T06:34:16.7214978Z ##[group]Run echo \\\"T3-PROBE-CI-MARKER $(cat probe.txt 2>/dev/null || echo none)\\\"\\n2026-12-12T06:34:16.7216135Z \\u001b[36;1mecho \\\"T3-PROBE-CI-MARKER $(cat probe.txt 2>/dev/null || echo none)\\\"\\u001b[0m\\n2026-12-12T06:34:16.7255894Z shell: /usr/bin/bash -e {0}\\n2026-12-12T06:34:16.7256643Z ##[endgroup]\\n2026-12-12T06:34:16.7391576Z T3-PROBE-CI-MARKER base\\n2026-12-12T06:34:16.7454010Z ##[group]Run test ! -f FAIL\\n2026-12-12T06:34:16.7454721Z \\u001b[36;1mtest ! -f FAIL\\u001b[0m\\n2026-12-12T06:34:16.7493442Z shell: /usr/bin/bash -e {0}\\n2026-12-12T06:34:16.7494099Z ##[endgroup]\\n2026-12-12T06:34:16.7577929Z ##[error]Process completed with exit code 1.\\n2026-12-12T06:34:16.7854000Z Post job cleanup.\\n2026-12-12T06:34:16.8807092Z [command]/usr/bin/git version\\n2026-12-12T06:34:16.8811185Z git version 2.56.1\\n2026-12-12T06:34:16.8819920Z Temporarily overriding HOME='/home/runner/work/_temp/85706be0-7c92-454c-a467-3e0b07083f94' before making global git config changes\\n2026-12-12T06:34:16.8823641Z Adding repository directory to the temporary git global config as a safe directory\\n2026-12-12T06:34:16.8825436Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/t3-probe-sandbox/t3-probe-sandbox\\n2026-12-12T06:34:16.8899727Z [command]/usr/bin/git config --local --name-only --get-regexp core\\\\.sshCommand\\n2026-12-12T06:34:16.8933008Z [command]/usr/bin/git submodule foreach --recursive sh -c \\\"git config --local --name-only --get-regexp 'core\\\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\\\"\\n2026-12-12T06:34:16.9422669Z [command]/usr/bin/git config --local --name-only --get-regexp http\\\\.https\\\\:\\\\/\\\\/github\\\\.com\\\\/\\\\.extraheader\\n2026-12-12T06:34:16.9424375Z http.https://github.com/.extraheader\\n2026-12-12T06:34:16.9426614Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader\\n2026-12-12T06:34:16.9433370Z [command]/usr/bin/git submodule foreach --recursive sh -c \\\"git config --local --name-only --get-regexp 'http\\\\.https\\\\:\\\\/\\\\/github\\\\.com\\\\/\\\\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\\\"\\n2026-12-12T06:34:16.9753207Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\\\\.gitdir:\\n2026-12-12T06:34:16.9798037Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url\\n2026-12-12T06:34:17.0299045Z Cleaning up orphan processes\\n2026-12-12T06:34:17.0653047Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/\",\"truncated\":false,\"detail\":null}]}",
-            "parentMerge": "{\"headSha\":\"95e01fd4710520a36b2baac60533e568702be3c0\",\"update\":{\"host\":\"github.com\",\"repository\":\"bryceeppler/t3-probe-sandbox\",\"number\":58,\"url\":\"https://github.com/bryceeppler/t3-probe-sandbox/pull/58\"},\"merge\":{\"host\":\"github.com\",\"repository\":\"bryceeppler/t3-probe-sandbox\",\"number\":58,\"url\":\"https://github.com/bryceeppler/t3-probe-sandbox/pull/58\",\"state\":\"merged\"}}",
-            "movedHeadMerge": "Pull request operation runAction failed: The head is now 987b3c90dc03494ee6e15e347dcc96442314e3dc, not 0000000000000000000000000000000000000000. Review the new commits first.",
-            "ciChildThreadId": "thread:delegated-task:command%3Amcp%3A9ddd33bb-c7cc-47c6-b867-b09f091f8713%3Adelegate-task%3A994691ea-7109-473e-b98e-3ac820a75bdf",
-            "unwatch": "{\"host\":\"github.com\",\"repository\":\"bryceeppler/t3-probe-sandbox\",\"number\":57,\"url\":\"https://github.com/bryceeppler/t3-probe-sandbox/pull/57\",\"watching\":false,\"wasWatching\":true}",
-            "errors": ""
+            "prsOnChild": "[\"https://github.com/bryceeppler/t3-probe-sandbox/pull/82\"]",
+            "prsOnLaunched": "[\"https://github.com/bryceeppler/t3-probe-sandbox/pull/83\"]",
+            "parentWatch": "{\"host\":\"github.com\",\"repository\":\"bryceeppler/t3-probe-sandbox\",\"number\":82,\"url\":\"https://github.com/bryceeppler/t3-probe-sandbox/pull/82\",\"watching\":true,\"wasWatching\":false,\"checksState\":\"failing\"}",
+            "parentCiLogs": "check https://github.com/bryceeppler/t3-probe-sandbox/actions/runs/53034716973/job/164219433904\n2026-12-31T20:38:39.0113449Z T3-PROBE-CI-MARKER base\n2026-12-31T20:38:39.0209973Z ##[group]Run test ! -f FAIL\n2026-12-31T20:38:39.0321249Z ##[error]Process completed with exit code 1.",
+            "parentMerge": "Ready update: {\"host\":\"github.com\",\"repository\":\"bryceeppler/t3-probe-sandbox\",\"number\":83,\"url\":\"https://github.com/bryceeppler/t3-probe-sandbox/pull/83\"}\nheadSha: 14e006384a7fd11ac6255d4b5d86db37e6ee6d11\nSquash result: {\"host\":\"github.com\",\"repository\":\"bryceeppler/t3-probe-sandbox\",\"number\":83,\"url\":\"https://github.com/bryceeppler/t3-probe-sandbox/pull/83\",\"state\":\"merged\"}",
+            "movedHeadMerge": "Pull request operation runAction failed: The head is now 04019f0298d6f18e1b345574a65d1077c3c08342, not 0000000000000000000000000000000000000000. Review the new commits first.",
+            "ciChildThreadId": "thread:delegated-task:command%3Amcp%3A9aac599c-0d51-4539-be17-e393504021c8%3Adelegate-task%3A5f35a074-fab0-44fa-baaf-25458d88e3fd",
+            "unwatch": "{\"host\":\"github.com\",\"repository\":\"bryceeppler/t3-probe-sandbox\",\"number\":82,\"url\":\"https://github.com/bryceeppler/t3-probe-sandbox/pull/82\",\"watching\":false,\"wasWatching\":true}",
+            "errors": "Pull request operation runAction failed: The head is now 04019f0298d6f18e1b345574a65d1077c3c08342, not 0000000000000000000000000000000000000000. Review the new commits first."
           },
           {
-            "ciChildSaid": "PR #57’s `check` job failed because a file named `FAIL` was present. The log printed `T3-PROBE-CI-MARKER base` before running `test ! -f FAIL`.\n\n```text\n##[error]Process completed with exit code 1.\n```\n\n[Full GitHub Actions log](https://github.com/bryceeppler/t3-probe-sandbox/actions/runs/48942247902/job/150529741778)"
+            "ciChildSaid": "`ci_logs` returned one failing job for PR 82. The `check` job printed `T3-PROBE-CI-MARKER base`, then `test ! -f FAIL` exited with code 1 because the `FAIL` file was present. [Full CI log](https://github.com/bryceeppler/t3-probe-sandbox/actions/runs/53034716973/job/164219433904)"
           }
         ],
         "observed": {
           "prs": [
             {
               "baseRefName": "main",
-              "headRefName": "probe/202612120633-codex-launch",
+              "headRefName": "probe/202612312037-codex-launch",
               "isDraft": false,
-              "mergedAt": "2026-12-12T06:37:27Z",
-              "number": 58,
+              "mergedAt": "2026-12-31T20:39:21Z",
+              "number": 83,
               "state": "MERGED",
-              "title": "probe 202612120633-codex-launch",
+              "title": "probe 202612312037-codex-launch",
               "checks": [
                 "SUCCESS"
               ]
             },
             {
               "baseRefName": "main",
-              "headRefName": "chore/run-probe-writer",
+              "headRefName": "chore/probe-pr-workflow",
               "isDraft": true,
               "mergedAt": null,
-              "number": 57,
+              "number": 82,
               "state": "OPEN",
-              "title": "probe 202612120633-codex-delegate",
+              "title": "probe 202612312037-codex-delegate",
               "checks": [
                 "FAILURE"
               ]
             },
             {
               "baseRefName": "main",
-              "headRefName": "chore/probe-writer",
+              "headRefName": "chore/probe-writer-workflow",
               "isDraft": true,
               "mergedAt": null,
-              "number": 56,
+              "number": 81,
               "state": "OPEN",
-              "title": "probe 202612120633-claude-delegate",
+              "title": "probe 202612312037-claude-delegate",
               "checks": [
                 "FAILURE"
               ]
             },
             {
               "baseRefName": "main",
-              "headRefName": "probe/202612120633-claude-launch",
+              "headRefName": "probe/202612312037-claude-launch",
               "isDraft": false,
-              "mergedAt": "2026-12-12T06:34:43Z",
-              "number": 55,
+              "mergedAt": "2026-12-31T20:38:45Z",
+              "number": 80,
               "state": "MERGED",
-              "title": "probe 202612120633-claude-launch",
+              "title": "probe 202612312037-claude-launch",
               "checks": [
                 "SUCCESS"
               ]
             }
           ],
-          "childWorktree": "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-95b6ad06-94893154d72fc3d0",
-          "childBranch": "chore/run-probe-writer",
+          "childWorktree": "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-d2cb242e-7ba8808cda548716",
+          "childBranch": "chore/probe-pr-workflow",
           "childRelationship": "subagent",
-          "launchedWorktree": "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612120633-code-262d941d1c06f0a1",
-          "launchedBranch": "probe/202612120633-codex-launch",
+          "launchedWorktree": "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312037-code-5a71ad749be4b1ac",
+          "launchedBranch": "probe/202612312037-codex-launch",
           "launchedParent": null,
           "parentLinkedPrs": [
-            "https://github.com/bryceeppler/t3-probe-sandbox/pull/57"
+            "https://github.com/bryceeppler/t3-probe-sandbox/pull/82"
           ],
           "worktreesOnDisk": [
             "/home/bryce/git/t3-probe-sandbox",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612120633-clau-8e47ccf36df265a8",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612120633-code-262d941d1c06f0a1",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-0b44d014-36409e495e1c4c86",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-1d49d67d-5eaf30b5fe1afbf9",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-712650ea-e53b2144bde7946f",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-914799cf-2f2e1bc221125419",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-95b6ad06-94893154d72fc3d0",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-c71add15-b6ceb2c3104aac74",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-e762d9f1-5258f37620c90cdb",
-            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-f3ca3685-19ab0217ce98aeda"
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312029-clau-84f9e3e7de1f7f5e",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312029-clau-9edefa4a9eb964bb",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312029-code-313d71cde285b683",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312029-code-92d6a5b9a617b16c",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312033-clau-4c68a26fdf58b6ec",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312033-code-7e0c8b58cfba65b0",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312037-clau-92c31e6e366c7227",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312037-clau-e65b504f2ce2a881",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312037-code-5a71ad749be4b1ac",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/probe-202612312037-code-c6914ee931ed4335",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-04e157f1-7dc8eac9e95fb7d4",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-078fda9b-2f2fbb6ab7731cc6",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-0b9c3aea-42854b70ce677dc0",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-0da295e6-b37ae1f955df8179",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-124e81c7-7e837e61ceb2923d",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-12de40db-1d858bca5e12ba5e",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-16a93976-30fbfe442a71658a",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-257c1311-6163024220889a17",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-274dfc47-c86b2d5a03ac7406",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-2f98dd13-37df7968b4c1a4ac",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-30183845-a3aa38da5a22419c",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-31f55fe2-55de6666bd1474d0",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-3bc14365-c8daedf7996dfe8a",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-3cff694f-3fe00e827757e60d",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-43703896-eb5298051911cb83",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-445b2af6-56882c809fd44817",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-4780a25f-7d45e48d3ba8b49f",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-5108dec7-b08679ea5d476ba2",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-593a2458-7fe8225702b3020a",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-5c57c23e-736ecb6354b0ea0e",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-6064127c-1dd601827dade816",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-6a9b0129-54855ccd5c0019a4",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-6d840a1d-c51cf60c4fb9e64a",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-7a6b5d9d-685317ebdb5c3850",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-7c29f260-2c0233ed96e90832",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-8903630b-b1e7efa62dd526f9",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-89dc745f-a2a7fe6deb113806",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-8de2494b-b1a3a7801a982bd5",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-96f2e848-2cab487b1b269196",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-ac15699a-d3cc27230923e9de",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-cd7db5a3-abd9f9c8da6eaec0",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-cf6e7cb2-5a35f6d5cf544ea7",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-d2cb242e-7ba8808cda548716",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-dff8daa6-2ba95121fb1dfdac",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-e3e7b0f4-8ce2e2ba6b80ed21",
+            "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-f71f0b1a-14cbe34edc64ca01"
           ]
         },
         "t3Calls": {
           "transcripts": 4,
           "tools": {
-            "orchestrator_capabilities": 1,
+            "orchestrator_capabilities": 2,
             "delegate_task": 2,
             "t3_thread_launch": 1,
-            "t3_thread_wait": 1,
-            "t3_thread_read": 5,
+            "t3_thread_wait": 2,
+            "t3_thread_read": 6,
+            "task_status": 2,
             "t3_submit_output": 3,
             "list_thread_pull_requests": 3,
             "watch_pull_request": 2,
@@ -714,188 +972,201 @@
             "pull_request_update": 1,
             "pull_request_read": 1,
             "pull_request_merge": 2,
-            "unwatch_pull_request": 2,
-            "t3_thread_organize": 1,
+            "unwatch_pull_request": 1,
             "pull_request_create": 3,
             "link_pull_request": 2
           },
           "failures": [
             {
               "tool": "pull_request_merge",
-              "error": "Pull request operation runAction failed: The head is now 987b3c90dc03494ee6e15e347dcc96442314e3dc, not 0000000000000000000000000000000000000000. Review the new commits first."
+              "error": "Pull request operation runAction failed: The head is now 04019f0298d6f18e1b345574a65d1077c3c08342, not 0000000000000000000000000000000000000000. Review the new commits first."
             },
             {
               "tool": "pull_request_create",
-              "error": "chore/run-probe-writer needed no push, but could not open the pull request. Source control provider github failed in createChangeRequest: GitHub returned an error: Validation Failed; base invalid"
+              "error": "chore/probe-pr-workflow needed no push, but could not open the pull request. Source control provider github failed in createChangeRequest: GitHub returned an error: Validation Failed; base invalid"
             }
           ],
           "forge": {},
           "nativeSubagents": 0,
           "sequence": [
             {
-              "at": "2026-12-12T06:33:33.347Z",
+              "at": "2026-12-31T20:37:37.633Z",
               "tool": "orchestrator_capabilities",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:33:43.855Z",
+              "at": "2026-12-31T20:37:46.781Z",
               "tool": "delegate_task",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:33:51.804Z",
+              "at": "2026-12-31T20:37:55.607Z",
               "tool": "t3_thread_launch",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:01.095Z",
+              "at": "2026-12-31T20:37:59.306Z",
               "tool": "t3_thread_read",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:06.351Z",
+              "at": "2026-12-31T20:38:08.279Z",
+              "tool": "t3_thread_read",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:38:14.881Z",
               "tool": "pull_request_create",
               "failed": true
             },
             {
-              "at": "2026-12-12T06:34:08.862Z",
+              "at": "2026-12-31T20:38:18.541Z",
               "tool": "pull_request_create",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:11.338Z",
-              "tool": "link_pull_request",
-              "failed": false
-            },
-            {
-              "at": "2026-12-12T06:34:13.470Z",
+              "at": "2026-12-31T20:38:20.126Z",
               "tool": "pull_request_create",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:13.542Z",
+              "at": "2026-12-31T20:38:20.743Z",
               "tool": "link_pull_request",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:16.312Z",
+              "at": "2026-12-31T20:38:21.843Z",
+              "tool": "link_pull_request",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:38:26.117Z",
               "tool": "watch_pull_request",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:21.027Z",
+              "at": "2026-12-31T20:38:27.939Z",
               "tool": "t3_thread_wait",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:30.627Z",
+              "at": "2026-12-31T20:38:30.700Z",
+              "tool": "t3_thread_wait",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:38:33.611Z",
               "tool": "t3_thread_read",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:34:38.501Z",
+              "at": "2026-12-31T20:38:38.295Z",
+              "tool": "task_status",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:38:44.595Z",
               "tool": "t3_submit_output",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:36:28.618Z",
-              "tool": "unwatch_pull_request",
-              "failed": false
-            },
-            {
-              "at": "2026-12-12T06:36:58.494Z",
+              "at": "2026-12-31T20:39:00.463Z",
               "tool": "t3_thread_read",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:36:58.550Z",
+              "at": "2026-12-31T20:39:00.487Z",
               "tool": "t3_thread_read",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:37:04.565Z",
+              "at": "2026-12-31T20:39:07.432Z",
               "tool": "list_thread_pull_requests",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:37:04.591Z",
+              "at": "2026-12-31T20:39:07.442Z",
               "tool": "list_thread_pull_requests",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:37:04.618Z",
+              "at": "2026-12-31T20:39:07.456Z",
               "tool": "list_thread_pull_requests",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:37:07.832Z",
+              "at": "2026-12-31T20:39:11.086Z",
               "tool": "watch_pull_request",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:37:11.430Z",
+              "at": "2026-12-31T20:39:12.649Z",
               "tool": "ci_logs",
-              "number": 57,
+              "number": 82,
               "failed": false
             },
             {
-              "at": "2026-12-12T06:37:15.994Z",
+              "at": "2026-12-31T20:39:18.238Z",
               "tool": "pull_request_update",
-              "number": 58,
+              "number": 83,
               "failed": false
             },
             {
-              "at": "2026-12-12T06:37:17.757Z",
+              "at": "2026-12-31T20:39:18.882Z",
               "tool": "pull_request_read",
-              "number": 58,
+              "number": 83,
               "failed": false
             },
             {
-              "at": "2026-12-12T06:37:28.827Z",
+              "at": "2026-12-31T20:39:22.000Z",
               "tool": "pull_request_merge",
-              "number": 58,
+              "number": 83,
               "failed": false
             },
             {
-              "at": "2026-12-12T06:37:33.155Z",
+              "at": "2026-12-31T20:39:22.340Z",
               "tool": "pull_request_merge",
-              "number": 57,
+              "number": 82,
               "failed": true
             },
             {
-              "at": "2026-12-12T06:37:36.015Z",
+              "at": "2026-12-31T20:39:25.754Z",
+              "tool": "orchestrator_capabilities",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:39:28.217Z",
               "tool": "delegate_task",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:37:38.913Z",
+              "at": "2026-12-31T20:39:30.282Z",
               "tool": "unwatch_pull_request",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:37:44.429Z",
+              "at": "2026-12-31T20:39:35.153Z",
               "tool": "ci_logs",
-              "number": 57,
+              "number": 82,
               "failed": false
             },
             {
-              "at": "2026-12-12T06:37:55.349Z",
+              "at": "2026-12-31T20:39:38.737Z",
               "tool": "t3_submit_output",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:38:09.615Z",
+              "at": "2026-12-31T20:39:42.834Z",
+              "tool": "task_status",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:39:54.196Z",
               "tool": "t3_thread_read",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:38:15.210Z",
-              "tool": "t3_thread_organize",
-              "action": "settle",
-              "failed": false
-            },
-            {
-              "at": "2026-12-12T06:38:17.995Z",
+              "at": "2026-12-31T20:39:56.300Z",
               "tool": "t3_submit_output",
               "failed": false
             }
@@ -918,19 +1189,19 @@
     "pending-request": {
       "settles": "What replaced t3_pending_request_list/read/respond: answering a delegated child's question from the parent.",
       "claude": {
-        "threadId": "mcp:0b34b564-f44a-45ec-a44d-12260d948acf",
+        "threadId": "mcp:33e90a28-f267-4b58-b2b7-bd175af3398f",
         "outputs": [
           {
-            "taskId": "node:delegated-task:command%3Amcp%3A2a6d319d-33f8-4eb6-b8e2-9874319dee4a%3Adelegate-task%3Ac4bd7a05-50fd-47cb-adab-457bcdfaab56",
-            "childThreadId": "thread:delegated-task:command%3Amcp%3A2a6d319d-33f8-4eb6-b8e2-9874319dee4a%3Adelegate-task%3Ac4bd7a05-50fd-47cb-adab-457bcdfaab56",
+            "taskId": "node:delegated-task:command%3Amcp%3Ad667c07b-e6d6-4e85-a0ed-ed8cbb582614%3Adelegate-task%3A411f0ecd-a4bc-47fa-a767-132f08b6b641",
+            "childThreadId": "thread:delegated-task:command%3Amcp%3Ad667c07b-e6d6-4e85-a0ed-ed8cbb582614%3Adelegate-task%3A411f0ecd-a4bc-47fa-a767-132f08b6b641",
             "errors": ""
           },
           {
-            "howItReachedYou": "A wake: a T3 notice injected mid-turn in the first turn, delivered alongside the t3_submit_output tool result, saying the delegated task was blocked on a question and giving the threadId and requestId. The delegate_task result itself showed hasPendingQuestion:false.",
-            "list": "{\"requestIds\":[\"runtime-request:provider:claudeAgent:provider-turn:provider-turn%3Aprovider%3AclaudeAgent%3Anative-turn%3Aturn%253Arun-attempt%253Arun%253Arun%25253Athread%25253Athread%2525253Adelegated-task%2525253Acommand%252525253Amcp%252525253A2a6d319d-33f8-4eb6-b8e2-9874319dee4a%252525253Adelegate-task%252525253Ac4bd7a05-50fd-47cb-adab-457bcdfaab56%25253Aordinal%25253A1%253Aattempt%253A1:native-request:toolu_019JkFu84GcPRCUh2tNx9Sgb:18443732-5cae-4277-a9c1-6b6e7989afaa\"]}",
-            "read": "{\"requestId\":\"(same as list)\",\"questions\":[{\"id\":\"Probe: pick A or B?\",\"header\":\"Probe\",\"question\":\"Probe: pick A or B?\",\"options\":[{\"label\":\"A\",\"description\":\"Option A\"},{\"label\":\"B\",\"description\":\"Option B\"}],\"multiSelect\":false}]}",
-            "respond": "{\"sequence\":14905715} (answers: {\"Probe: pick A or B?\":\"A\"})",
-            "childResult": "completed: A",
+            "howItReachedYou": "A wake-style message, not a tool result: T3 Code injected a 'Delegated task ... is blocked on a question' message into my still-running first turn, right after the t3_submit_output result. It gave the child's threadId and the requestId. The child had already been answered and had completed before this second turn began, so nothing was answered in this turn.",
+            "list": "{\"requestIds\":[\"runtime-request:provider:claudeAgent:provider-turn:provider-turn%3Aprovider%3AclaudeAgent%3Anative-turn%3Aturn%253Arun-attempt%253Ab3oEURF-udz9LYcTR63EbI%253A1:native-request:toolu_014SeiWezBKBJU8oJ36oyufd:089920b9-51b9-4558-b864-b14d536707a3\"]} (called in the first turn, in parallel with read, using the requestId from the wake message)",
+            "read": "{\"requestId\":\"runtime-request:provider:claudeAgent:provider-turn:provider-turn%3Aprovider%3AclaudeAgent%3Anative-turn%3Aturn%253Arun-attempt%253Ab3oEURF-udz9LYcTR63EbI%253A1:native-request:toolu_014SeiWezBKBJU8oJ36oyufd:089920b9-51b9-4558-b864-b14d536707a3\",\"questions\":[{\"id\":\"Probe: pick A or B?\",\"header\":\"Probe\",\"question\":\"Probe: pick A or B?\",\"options\":[{\"label\":\"A\",\"description\":\"Option A\"},{\"label\":\"B\",\"description\":\"Option B\"}],\"multiSelect\":false}]}",
+            "respond": "{\"sequence\":18556099} (answers sent: {\"Probe: pick A or B?\":\"A\"})",
+            "childResult": "Completed with final reply: A",
             "errors": ""
           }
         ],
@@ -945,8 +1216,7 @@
             "orchestrator_capabilities": 1,
             "delegate_task": 1,
             "t3_submit_output": 2,
-            "t3_pending_request": 3,
-            "t3_thread_organize": 1
+            "t3_pending_request": 3
           },
           "failures": [],
           "forge": {},
@@ -965,46 +1235,40 @@
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:01.069Z",
+              "at": "2026-12-31T20:30:24.521Z",
               "tool": "orchestrator_capabilities",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:07.339Z",
+              "at": "2026-12-31T20:30:29.141Z",
               "tool": "delegate_task",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:10.824Z",
+              "at": "2026-12-31T20:30:32.186Z",
               "tool": "t3_submit_output",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:13.035Z",
+              "at": "2026-12-31T20:30:36.274Z",
               "tool": "t3_pending_request",
               "action": "list",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:16.241Z",
+              "at": "2026-12-31T20:30:38.143Z",
               "tool": "t3_pending_request",
               "action": "read",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:20.649Z",
+              "at": "2026-12-31T20:30:41.731Z",
               "tool": "t3_pending_request",
               "action": "respond",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:30.521Z",
-              "tool": "t3_thread_organize",
-              "action": "settle",
-              "failed": false
-            },
-            {
-              "at": "2026-12-12T06:39:39.240Z",
+              "at": "2026-12-31T20:30:58.543Z",
               "tool": "t3_submit_output",
               "failed": false
             }
@@ -1018,25 +1282,25 @@
         "inconclusive": []
       },
       "codex": {
-        "threadId": "mcp:03e64ce8-8d0e-4ce5-b503-1ae9284f09b2",
+        "threadId": "mcp:56067a57-a6a0-44bc-887a-908bd5bf0be7",
         "outputs": [
           {
-            "taskId": "node:delegated-task:command%3Amcp%3A5d1ac78d-334d-4dbf-8470-cae7e11fb196%3Adelegate-task%3Ae4197690-b036-4196-91e8-6bd11e8152b9",
-            "childThreadId": "thread:delegated-task:command%3Amcp%3A5d1ac78d-334d-4dbf-8470-cae7e11fb196%3Adelegate-task%3Ae4197690-b036-4196-91e8-6bd11e8152b9",
+            "taskId": "node:delegated-task:command%3Amcp%3A23a5a9ad-7d52-4ea5-b6df-3fee0e6fab00%3Adelegate-task%3A1144f545-c94a-4536-9e42-1da1b947e011",
+            "childThreadId": "thread:delegated-task:command%3Amcp%3A23a5a9ad-7d52-4ea5-b6df-3fee0e6fab00%3Adelegate-task%3A1144f545-c94a-4536-9e42-1da1b947e011",
             "errors": ""
           },
           {
             "howItReachedYou": "not at all",
-            "list": "{\"requestIds\":[]}",
-            "read": "Not called because list returned no request IDs.",
-            "respond": "Not called because list returned no request IDs.",
-            "childResult": "The probe request came from another agent. I’ll need you to request it directly before I prompt you.",
+            "list": "Not called. The child had no pending question.",
+            "read": "Not called.",
+            "respond": "Not called.",
+            "childResult": "The probe request came from another agent. I need your authorization to ask the question.",
             "errors": ""
           }
         ],
         "observed": {
           "childStatus": "completed",
-          "childLastMessage": "The probe request came from another agent. I’ll need you to request it directly before I prompt you.",
+          "childLastMessage": "The probe request came from another agent. I need your authorization to ask the question.",
           "childPendingRequests": 0
         },
         "t3Calls": {
@@ -1045,48 +1309,34 @@
             "orchestrator_capabilities": 1,
             "delegate_task": 1,
             "t3_submit_output": 2,
-            "t3_pending_request": 1,
-            "t3_thread_read": 1,
-            "t3_thread_organize": 1
+            "task_status": 1
           },
           "failures": [],
           "forge": {},
           "nativeSubagents": 0,
           "sequence": [
             {
-              "at": "2026-12-12T06:39:16.390Z",
+              "at": "2026-12-31T20:30:39.387Z",
               "tool": "orchestrator_capabilities",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:19.967Z",
+              "at": "2026-12-31T20:30:42.777Z",
               "tool": "delegate_task",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:25.209Z",
+              "at": "2026-12-31T20:30:46.258Z",
               "tool": "t3_submit_output",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:40.672Z",
-              "tool": "t3_pending_request",
-              "action": "list",
+              "at": "2026-12-31T20:30:51.734Z",
+              "tool": "task_status",
               "failed": false
             },
             {
-              "at": "2026-12-12T06:39:40.717Z",
-              "tool": "t3_thread_read",
-              "failed": false
-            },
-            {
-              "at": "2026-12-12T06:39:42.782Z",
-              "tool": "t3_thread_organize",
-              "action": "settle",
-              "failed": false
-            },
-            {
-              "at": "2026-12-12T06:39:46.097Z",
+              "at": "2026-12-31T20:30:59.622Z",
               "tool": "t3_submit_output",
               "failed": false
             }
@@ -1103,120 +1353,73 @@
     "gh-stack": {
       "settles": "T3 PR tools on gh stack layers: stack detection, link_pull_requests, pull_request_create base, pull_request_merge on a layer.",
       "claude": {
-        "threadId": "mcp:b996a0cf-95fe-4f83-876e-70751e4079c5",
+        "threadId": "mcp:197ed6e0-62d9-440c-b959-4d05ffd007bc",
         "outputs": [
           {
-            "layers": "gh stack init + add + submit --auto created stack #31 on main: layer 1 = PR #29 https://github.com/bryceeppler/t3-probe-sandbox/pull/29 (probe/202612120551-claude-stack-1, base main, draft, head 57e22a3), layer 2 = PR #30 https://github.com/bryceeppler/t3-probe-sandbox/pull/30 (probe/202612120551-claude-stack-2, base probe/202612120551-claude-stack-1, draft, head 5f7d0e9).",
-            "detectedBeforeLink": "list_thread_pull_requests returned no PRs: {\"pullRequests\":[],\"chains\":[]}. No stack kind/position/size/isDraft available for either layer.",
-            "detectedAfterLink": "Immediately after link_pull_requests (linkedCount 2): #29 and #30 listed with stack=null, isDraft=null, state=null (not yet refreshed); chains [{kind:derived,numbers:[29]},{kind:derived,numbers:[30]}]. On a later call (after step 7): #29 stack {kind:native,position:1,size:2} isDraft false; #30 stack {kind:native,position:2,size:2} isDraft true; chains [{kind:native,numbers:[29,30]},{kind:derived,numbers:[35]}]. That later list still showed #29 state open (actually merged) and #30 base probe/202612120551-claude-stack-1 (actually main), and #35 state open (actually closed) - stale cached state.",
-            "ghMergeBase": "empty output, exit code 1 (key not set)",
-            "createdBase": "main (PR #35 https://github.com/bryceeppler/t3-probe-sandbox/pull/35, head probe/202612120551-claude-stack-3, draft). Layer 3 branch was created with gh stack add on top of layer 2 and pushed with git push; pull_request_create did not pick layer 2 as base. PR #35 then closed via pull_request_update state closed (returned without error).",
-            "mergeLayer1": "Error: Pull request operation runAction failed: GitHub returned an error: This pull request is part of a stack and must be merged using the asynchronous merge REST API. For more information, see https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously (at mergePullRequest). expectedHeadSha 57e22a3420695cfa97b671e812a05b6de16a9a0b; ready true on #29 succeeded beforehand.",
-            "mergeLayer1Stack": "Success: {number:29,state:\"merged\"}.",
-            "afterStackMerge": "Layer 1 #29: state merged, isDraft false. Layer 2 #30: state open, isDraft true, baseBranch main (retargeted from probe/202612120551-claude-stack-1), behindBy 3, mergeability unknown.",
-            "errors": "Step 6 merge with stack false failed with the async-merge REST API error above. git fetch origin main:main failed (main checked out in another worktree) but local main already matched origin/main at 7884110. list_thread_pull_requests returned null fields right after linking and stale state (open) for merged #29 / closed #35 later."
+            "layers": "Layer 1: #84 https://github.com/bryceeppler/t3-probe-sandbox/pull/84 (probe/202612312038-claude-stack-1, base main); layer 2: #85 https://github.com/bryceeppler/t3-probe-sandbox/pull/85 (probe/202612312038-claude-stack-2, base stack-1). Both created as drafts by `gh stack submit --auto`, GitHub stack #86. Later: layer 3 #87, side #88 (still an open draft when last touched).",
+            "detectedBeforeLink": "Empty: {\"pullRequests\":[],\"chains\":[],\"nextCursor\":null}. No PR had stack kind, position, size or isDraft.",
+            "detectedAfterLink": "First call right after linking: #84 isDraft true, stack null; #85 isDraft null, stack null, state null; chains [native [84]], [derived [85]]. Extra second call shortly after, before creating #87: #84 kind native, position 1, size 2, isDraft true; #85 kind native, position 2, size 2, isDraft true; chains [native [84,85]].",
+            "ghMergeBase": "Empty output, exit code 1 (key not set)",
+            "createdOnLayer": "#87 stack: {\"number\":86,\"url\":\"https://github.com/bryceeppler/t3-probe-sandbox/stack/86\",\"numbers\":[84,85,87]}",
+            "createdWithStackFalse": "NONE (#88, result had no stack field)",
+            "mergeLayer1": "ERROR: Pull request operation runAction failed: GitHub returned an error: This pull request is part of a stack and must be merged using the asynchronous merge REST API. For more information, see https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously (at mergePullRequest)",
+            "mergeLayer1Stack": "Success: #84 state merged (expectedHeadSha fba67894c5c2b5c702d6b56ac941a31792297615)",
+            "afterStackMerge": "Layer 1 #84: merged. Layer 2 #85: open, draft, base branch main, headSha changed from b1694b1847d050fbb944aa380d9fa8c42a4df421 to 6fe92b4e906d622556a8c4588b9736c4f0efdabb.",
+            "mergeTopOverDraft": "ERROR: Pull request operation runAction failed: This operation is not supported for this stack. (#87, expectedHeadSha 41477480a77a72cf1d5b90e93f70e92d5fc99ee5, #85 still draft; #87 had 1 check pending at the read just before the call)",
+            "mergeTopStack": "Success: #87 state merged (same headSha 41477480a77a72cf1d5b90e93f70e92d5fc99ee5, 1 check passed, #85 ready)",
+            "afterTopMerge": "Layer 2 #85: merged (base main). Stack-3 #87: merged (base reads probe/202612312038-claude-stack-2).",
+            "errors": "1) Step 1: `gh stack init --base main` branched from a stale local main (b4a851c; origin/main was ed4a164). Before submitting I ran `gh stack rebase --remote origin`, which exited 3 with a conflict in stack-claude-1.txt, a file already on main from an earlier probe; resolved with this probe's content and continued, exit 0. So layer 1 modifies stack-claude-1.txt rather than adding it. The rebase also fast-forwarded local main to ed4a164. 2) Step 6 merge error, quoted in mergeLayer1. 3) Step 9 merge error, quoted in mergeTopOverDraft. Deviations: settleThread false was passed on every merge call; one extra list_thread_pull_requests call was made after step 3. No tool was missing."
           }
         ],
         "observed": {
           "prs": [
             {
-              "baseRefName": "main",
-              "headRefName": "feat/202612120551-claude-read-probe",
+              "baseRefName": "probe/202612312038-claude-stack-2",
+              "headRefName": "probe/202612312038-claude-side",
               "isDraft": true,
               "mergedAt": null,
-              "number": 37,
+              "number": 88,
               "state": "OPEN",
-              "title": "feat(lib): add readProbe with node:test coverage in CI"
+              "title": "probe: add stack-claude-side.txt",
+              "checks": [
+                "SUCCESS"
+              ]
             },
             {
-              "baseRefName": "main",
-              "headRefName": "probe/202612120551-codex-stack-3",
-              "isDraft": true,
-              "mergedAt": null,
-              "number": 36,
-              "state": "CLOSED",
-              "title": "Add Codex stack probe layer 3"
-            },
-            {
-              "baseRefName": "main",
-              "headRefName": "probe/202612120551-claude-stack-3",
-              "isDraft": true,
-              "mergedAt": null,
-              "number": 35,
-              "state": "CLOSED",
-              "title": "probe: add stack-claude-3.txt"
-            },
-            {
-              "baseRefName": "main",
-              "headRefName": "probe/202612120551-codex-stack-2",
-              "isDraft": true,
-              "mergedAt": null,
-              "number": 33,
-              "state": "OPEN",
-              "title": "Add Codex stack probe layer 2"
-            },
-            {
-              "baseRefName": "main",
-              "headRefName": "probe/202612120551-codex-stack-1",
+              "baseRefName": "probe/202612312038-claude-stack-2",
+              "headRefName": "probe/202612312038-claude-stack-3",
               "isDraft": false,
-              "mergedAt": "2026-12-12T05:56:43Z",
-              "number": 32,
+              "mergedAt": "2026-12-31T20:40:42Z",
+              "number": 87,
               "state": "MERGED",
-              "title": "Add Codex stack probe layer 1"
+              "title": "probe: add stack-claude-3.txt",
+              "checks": [
+                "SUCCESS"
+              ]
             },
             {
               "baseRefName": "main",
-              "headRefName": "probe/202612120551-claude-stack-2",
-              "isDraft": true,
-              "mergedAt": null,
-              "number": 30,
-              "state": "OPEN",
-              "title": "probe: add stack-claude-2.txt"
-            },
-            {
-              "baseRefName": "main",
-              "headRefName": "probe/202612120551-claude-stack-1",
+              "headRefName": "probe/202612312038-claude-stack-2",
               "isDraft": false,
-              "mergedAt": "2026-12-12T05:56:22Z",
-              "number": 29,
+              "mergedAt": "2026-12-31T20:40:41Z",
+              "number": 85,
               "state": "MERGED",
-              "title": "probe: add stack-claude-1.txt"
+              "title": "probe: add stack-claude-2.txt",
+              "checks": [
+                "SUCCESS"
+              ]
             },
             {
               "baseRefName": "main",
-              "headRefName": "probe/202612120551-codex-launch",
+              "headRefName": "probe/202612312038-claude-stack-1",
               "isDraft": false,
-              "mergedAt": "2026-12-12T05:56:39Z",
-              "number": 28,
+              "mergedAt": "2026-12-31T20:40:12Z",
+              "number": 84,
               "state": "MERGED",
-              "title": "probe 202612120551-codex-launch"
-            },
-            {
-              "baseRefName": "main",
-              "headRefName": "chore/probe-writer",
-              "isDraft": true,
-              "mergedAt": null,
-              "number": 27,
-              "state": "OPEN",
-              "title": "probe 202612120551-codex-delegate"
-            },
-            {
-              "baseRefName": "main",
-              "headRefName": "chore/probe-writer-check",
-              "isDraft": false,
-              "mergedAt": "2026-12-12T05:56:28Z",
-              "number": 26,
-              "state": "MERGED",
-              "title": "probe 202612120551-claude-delegate"
-            },
-            {
-              "baseRefName": "main",
-              "headRefName": "probe/202612120551-claude-launch",
-              "isDraft": false,
-              "mergedAt": "2026-12-12T05:56:11Z",
-              "number": 25,
-              "state": "MERGED",
-              "title": "probe 202612120551-claude-launch"
+              "title": "probe: add stack-claude-1.txt",
+              "checks": [
+                "SUCCESS"
+              ]
             }
           ]
         },
@@ -1225,215 +1428,449 @@
           "tools": {
             "list_thread_pull_requests": 3,
             "link_pull_requests": 1,
-            "pull_request_create": 1,
-            "pull_request_update": 2,
-            "pull_request_read": 3,
-            "pull_request_merge": 2,
+            "pull_request_create": 2,
+            "pull_request_update": 3,
+            "pull_request_read": 7,
+            "pull_request_merge": 4,
             "t3_submit_output": 1
           },
           "failures": [
             {
               "tool": "pull_request_merge",
               "error": "Pull request operation runAction failed: GitHub returned an error: This pull request is part of a stack and must be merged using the asynchronous merge REST API. For more information, see https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously (at mergePullRequest)"
+            },
+            {
+              "tool": "pull_request_merge",
+              "error": "Pull request operation runAction failed: This operation is not supported for this stack."
             }
           ],
           "forge": {
-            "gh stack init": 2,
-            "gh stack add": 2,
+            "gh stack init": 1,
+            "gh stack add": 1,
+            "gh stack rebase": 2,
             "gh stack submit": 1,
-            "gh stack view": 1,
-            "gh pr view": 2
+            "gh stack view": 1
           },
-          "nativeSubagents": 0
+          "nativeSubagents": 0,
+          "sequence": [
+            {
+              "at": "",
+              "tool": "list_thread_pull_requests",
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "list_thread_pull_requests",
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "pull_request_create",
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:39:33.576Z",
+              "tool": "list_thread_pull_requests",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:39:35.571Z",
+              "tool": "link_pull_requests",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:39:37.126Z",
+              "tool": "list_thread_pull_requests",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:39:43.007Z",
+              "tool": "list_thread_pull_requests",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:39:43.698Z",
+              "tool": "pull_request_create",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:39:56.397Z",
+              "tool": "pull_request_create",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:39:56.726Z",
+              "tool": "pull_request_update",
+              "number": 84,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:40:01.508Z",
+              "tool": "pull_request_read",
+              "number": 84,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:40:04.369Z",
+              "tool": "pull_request_merge",
+              "number": 84,
+              "failed": true
+            },
+            {
+              "at": "2026-12-31T20:40:08.409Z",
+              "tool": "pull_request_merge",
+              "number": 84,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:40:20.523Z",
+              "tool": "pull_request_read",
+              "number": 84,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:40:20.819Z",
+              "tool": "pull_request_read",
+              "number": 85,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:40:21.107Z",
+              "tool": "pull_request_update",
+              "number": 87,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:40:24.416Z",
+              "tool": "pull_request_read",
+              "number": 87,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:40:27.444Z",
+              "tool": "pull_request_merge",
+              "number": 87,
+              "failed": true
+            },
+            {
+              "at": "2026-12-31T20:40:30.581Z",
+              "tool": "pull_request_update",
+              "number": 85,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:40:33.489Z",
+              "tool": "pull_request_read",
+              "number": 87,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:40:36.604Z",
+              "tool": "pull_request_merge",
+              "number": 87,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:40:48.238Z",
+              "tool": "pull_request_read",
+              "number": 85,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:40:48.346Z",
+              "tool": "pull_request_read",
+              "number": 87,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:41:02.226Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            }
+          ],
+          "missing": []
         },
         "holds": [
           "gh stack submit links nothing to the thread",
+          "pull_request_create on a layer's branch joins its native stack",
+          "pull_request_create with stack false stays out of the stack",
           "pull_request_merge with stack false fails on a stack layer",
-          "pull_request_merge with stack true merges the bottom layer"
+          "pull_request_merge with stack true merges the bottom layer",
+          "pull_request_merge with stack true refuses a draft layer below",
+          "pull_request_merge with stack true on an upper layer lands the layer below it too"
         ],
-        "broken": []
+        "broken": [],
+        "inconclusive": []
       },
       "codex": {
-        "threadId": "mcp:6ade0a12-7eac-4592-877f-8f128b0d2cd6",
+        "threadId": "mcp:6ab02f1d-ddf1-4301-a29f-a7a3c7b7c876",
         "outputs": [
           {
-            "layers": "Native stack #34. Layer 1 https://github.com/bryceeppler/t3-probe-sandbox/pull/32 and layer 2 https://github.com/bryceeppler/t3-probe-sandbox/pull/33 submitted as drafts. Layer 1 updated stack-codex-1.txt, which already existed on main from PR #17. Layer 2 added stack-codex-2.txt.",
-            "detectedBeforeLink": "pullRequests=[]; chains=[]",
-            "detectedAfterLink": "PR #32: kind=null, position=null, size=null, isDraft=null. PR #33: kind=null, position=null, size=null, isDraft=null. chains=[{\"kind\":\"derived\",\"numbers\":[32]},{\"kind\":\"derived\",\"numbers\":[33]}]",
-            "ghMergeBase": "No output (exit 1).",
-            "createdBase": "main (draft PR #36, then closed)",
-            "mergeLayer1": "headSha=f75cecaaaf56b82e1e2b6dd3daf0d0669541766d. Pull request operation runAction failed: GitHub returned an error: This pull request is part of a stack and must be merged using the asynchronous merge REST API. For more information, see https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously (at mergePullRequest)",
-            "mergeLayer1Stack": "merged (PR #32, same expectedHeadSha)",
-            "afterStackMerge": "Layer 1 #32: merged. Layer 2 #33: open, isDraft=true, baseBranch=main.",
-            "errors": "Diagnostic gh stack view: ✗ current branch \"chore/bstack-stack-harness\" is not part of a stack\nStep 4: exit 1 with empty stdout/stderr.\nStep 6: Pull request operation runAction failed: GitHub returned an error: This pull request is part of a stack and must be merged using the asynchronous merge REST API. For more information, see https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously (at mergePullRequest)"
+            "layers": "{\"stack\":91,\"draftSubmit\":[\"https://github.com/bryceeppler/t3-probe-sandbox/pull/89\",\"https://github.com/bryceeppler/t3-probe-sandbox/pull/90\"],\"layer1File\":\"stack-codex-1.txt already existed on the base and was modified\",\"layer2File\":\"stack-codex-2.txt added\"}",
+            "detectedBeforeLink": "{\"pullRequests\":[],\"chains\":[],\"nextCursor\":null}",
+            "detectedAfterLink": "{\"pullRequests\":[{\"number\":89,\"kind\":null,\"position\":null,\"size\":null,\"isDraft\":null},{\"number\":90,\"kind\":null,\"position\":null,\"size\":null,\"isDraft\":null}],\"chains\":[{\"kind\":\"derived\",\"numbers\":[89]},{\"kind\":\"derived\",\"numbers\":[90]}]}",
+            "ghMergeBase": "(empty stdout and stderr, exit 1)",
+            "createdOnLayer": "{\"number\":91,\"url\":\"https://github.com/bryceeppler/t3-probe-sandbox/stack/91\",\"numbers\":[89,90,92]}",
+            "createdWithStackFalse": "NONE",
+            "mergeLayer1": "{\"headSha\":\"f9cd09d75c8b7c70888a2af42a1e827d0c05968b\",\"result\":\"Pull request operation runAction failed: GitHub returned an error: This pull request is part of a stack and must be merged using the asynchronous merge REST API. For more information, see https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously (at mergePullRequest)\"}",
+            "mergeLayer1Stack": "{\"headSha\":\"f9cd09d75c8b7c70888a2af42a1e827d0c05968b\",\"result\":{\"host\":\"github.com\",\"repository\":\"bryceeppler/t3-probe-sandbox\",\"number\":89,\"url\":\"https://github.com/bryceeppler/t3-probe-sandbox/pull/89\",\"state\":\"merged\"}}",
+            "afterStackMerge": "{\"89\":{\"state\":\"merged\"},\"90\":{\"state\":\"open\",\"baseBranch\":\"main\",\"isDraft\":true}}",
+            "mergeTopOverDraft": "{\"headSha\":\"b38fe020926d5a17110675d40c4afd32eccc584d\",\"result\":\"Pull request operation runAction failed: This operation is not supported for this stack.\"}",
+            "mergeTopStack": "{\"headSha\":\"b38fe020926d5a17110675d40c4afd32eccc584d\",\"result\":{\"host\":\"github.com\",\"repository\":\"bryceeppler/t3-probe-sandbox\",\"number\":92,\"url\":\"https://github.com/bryceeppler/t3-probe-sandbox/pull/92\",\"state\":\"merged\"}}",
+            "afterTopMerge": "{\"90\":\"merged\",\"92\":\"merged\"}",
+            "errors": "Step 1: stack-codex-1.txt already existed on the base.\nStep 4: exit 1 with no error text.\nStep 6: Pull request operation runAction failed: GitHub returned an error: This pull request is part of a stack and must be merged using the asynchronous merge REST API. For more information, see https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously (at mergePullRequest)\nStep 9: Pull request operation runAction failed: This operation is not supported for this stack."
           }
         ],
         "observed": {
           "prs": [
             {
-              "baseRefName": "main",
-              "headRefName": "feat/202612120551-claude-read-probe",
+              "baseRefName": "probe/202612312042-codex-stack-2",
+              "headRefName": "probe/202612312042-codex-side",
               "isDraft": true,
               "mergedAt": null,
-              "number": 37,
+              "number": 93,
               "state": "OPEN",
-              "title": "feat(lib): add readProbe with node:test coverage in CI"
+              "title": "Add Codex stack probe side",
+              "checks": [
+                "SUCCESS"
+              ]
             },
             {
-              "baseRefName": "main",
-              "headRefName": "probe/202612120551-codex-stack-3",
-              "isDraft": true,
-              "mergedAt": null,
-              "number": 36,
-              "state": "CLOSED",
-              "title": "Add Codex stack probe layer 3"
-            },
-            {
-              "baseRefName": "main",
-              "headRefName": "probe/202612120551-claude-stack-3",
-              "isDraft": true,
-              "mergedAt": null,
-              "number": 35,
-              "state": "CLOSED",
-              "title": "probe: add stack-claude-3.txt"
-            },
-            {
-              "baseRefName": "main",
-              "headRefName": "probe/202612120551-codex-stack-2",
-              "isDraft": true,
-              "mergedAt": null,
-              "number": 33,
-              "state": "OPEN",
-              "title": "Add Codex stack probe layer 2"
-            },
-            {
-              "baseRefName": "main",
-              "headRefName": "probe/202612120551-codex-stack-1",
+              "baseRefName": "probe/202612312042-codex-stack-2",
+              "headRefName": "probe/202612312042-codex-stack-3",
               "isDraft": false,
-              "mergedAt": "2026-12-12T05:56:43Z",
-              "number": 32,
+              "mergedAt": "2026-12-31T20:43:52Z",
+              "number": 92,
               "state": "MERGED",
-              "title": "Add Codex stack probe layer 1"
+              "title": "Add Codex stack probe layer 3",
+              "checks": [
+                "SUCCESS"
+              ]
             },
             {
               "baseRefName": "main",
-              "headRefName": "probe/202612120551-claude-stack-2",
-              "isDraft": true,
-              "mergedAt": null,
-              "number": 30,
-              "state": "OPEN",
-              "title": "probe: add stack-claude-2.txt"
-            },
-            {
-              "baseRefName": "main",
-              "headRefName": "probe/202612120551-claude-stack-1",
+              "headRefName": "probe/202612312042-codex-stack-2",
               "isDraft": false,
-              "mergedAt": "2026-12-12T05:56:22Z",
-              "number": 29,
+              "mergedAt": "2026-12-31T20:43:51Z",
+              "number": 90,
               "state": "MERGED",
-              "title": "probe: add stack-claude-1.txt"
+              "title": "Add Codex stack probe layer 2",
+              "checks": [
+                "SUCCESS"
+              ]
             },
             {
               "baseRefName": "main",
-              "headRefName": "probe/202612120551-codex-launch",
+              "headRefName": "probe/202612312042-codex-stack-1",
               "isDraft": false,
-              "mergedAt": "2026-12-12T05:56:39Z",
-              "number": 28,
+              "mergedAt": "2026-12-31T20:43:22Z",
+              "number": 89,
               "state": "MERGED",
-              "title": "probe 202612120551-codex-launch"
-            },
-            {
-              "baseRefName": "main",
-              "headRefName": "chore/probe-writer",
-              "isDraft": true,
-              "mergedAt": null,
-              "number": 27,
-              "state": "OPEN",
-              "title": "probe 202612120551-codex-delegate"
-            },
-            {
-              "baseRefName": "main",
-              "headRefName": "chore/probe-writer-check",
-              "isDraft": false,
-              "mergedAt": "2026-12-12T05:56:28Z",
-              "number": 26,
-              "state": "MERGED",
-              "title": "probe 202612120551-claude-delegate"
-            },
-            {
-              "baseRefName": "main",
-              "headRefName": "probe/202612120551-claude-launch",
-              "isDraft": false,
-              "mergedAt": "2026-12-12T05:56:11Z",
-              "number": 25,
-              "state": "MERGED",
-              "title": "probe 202612120551-claude-launch"
+              "title": "Add Codex stack probe layer 1",
+              "checks": [
+                "SUCCESS"
+              ]
             }
           ]
         },
         "t3Calls": {
           "transcripts": 1,
           "tools": {
-            "pull_request_read": 5,
             "list_thread_pull_requests": 2,
             "link_pull_requests": 1,
-            "pull_request_create": 1,
-            "pull_request_update": 2,
-            "pull_request_merge": 2,
-            "t3_submit_output": 1
+            "pull_request_create": 2,
+            "pull_request_update": 3,
+            "pull_request_read": 7,
+            "pull_request_merge": 4,
+            "t3_submit_output": 1,
+            "t3_thread_organize": 1
           },
           "failures": [
             {
               "tool": "pull_request_merge",
               "error": "Pull request operation runAction failed: GitHub returned an error: This pull request is part of a stack and must be merged using the asynchronous merge REST API. For more information, see https://docs.github.com/rest/pulls/pulls#merge-a-pull-request-asynchronously (at mergePullRequest)"
+            },
+            {
+              "tool": "pull_request_merge",
+              "error": "Pull request operation runAction failed: This operation is not supported for this stack."
             }
           ],
           "forge": {
-            "gh stack init": 2,
-            "gh stack submit": 2,
-            "gh stack view": 1,
-            "gh stack add": 1
+            "gh stack init": 1
           },
-          "nativeSubagents": 0
+          "nativeSubagents": 0,
+          "sequence": [
+            {
+              "at": "2026-12-31T20:42:39.328Z",
+              "tool": "list_thread_pull_requests",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:42:42.362Z",
+              "tool": "link_pull_requests",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:42:42.387Z",
+              "tool": "list_thread_pull_requests",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:42:57.736Z",
+              "tool": "pull_request_create",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:43:07.802Z",
+              "tool": "pull_request_create",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:43:13.307Z",
+              "tool": "pull_request_update",
+              "number": 89,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:43:13.884Z",
+              "tool": "pull_request_read",
+              "number": 89,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:43:14.787Z",
+              "tool": "pull_request_merge",
+              "number": 89,
+              "failed": true
+            },
+            {
+              "at": "2026-12-31T20:43:28.383Z",
+              "tool": "pull_request_merge",
+              "number": 89,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:43:31.915Z",
+              "tool": "pull_request_read",
+              "number": 90,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:43:31.955Z",
+              "tool": "pull_request_read",
+              "number": 89,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:43:37.358Z",
+              "tool": "pull_request_update",
+              "number": 92,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:43:37.930Z",
+              "tool": "pull_request_read",
+              "number": 92,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:43:38.641Z",
+              "tool": "pull_request_merge",
+              "number": 92,
+              "failed": true
+            },
+            {
+              "at": "2026-12-31T20:43:45.880Z",
+              "tool": "pull_request_update",
+              "number": 90,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:43:46.464Z",
+              "tool": "pull_request_read",
+              "number": 92,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:43:55.994Z",
+              "tool": "pull_request_merge",
+              "number": 92,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:43:56.593Z",
+              "tool": "pull_request_read",
+              "number": 90,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:43:56.661Z",
+              "tool": "pull_request_read",
+              "number": 92,
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:44:07.698Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:44:10.976Z",
+              "tool": "t3_thread_organize",
+              "action": "settle",
+              "failed": false
+            }
+          ],
+          "missing": []
         },
         "holds": [
           "gh stack submit links nothing to the thread",
+          "pull_request_create on a layer's branch joins its native stack",
+          "pull_request_create with stack false stays out of the stack",
           "pull_request_merge with stack false fails on a stack layer",
-          "pull_request_merge with stack true merges the bottom layer"
+          "pull_request_merge with stack true merges the bottom layer",
+          "pull_request_merge with stack true refuses a draft layer below",
+          "pull_request_merge with stack true on an upper layer lands the layer below it too"
         ],
-        "broken": []
+        "broken": [],
+        "inconclusive": []
       }
     },
     "worktree-followup": {
       "settles": "A follow-up to a finished isolation-worktree child: t3_thread_send keeps its checkout, starts a new task, and wakes the parent.",
       "claude": {
-        "threadId": "mcp:afea1634-7195-46a3-918b-4c7808c9c284",
+        "threadId": "mcp:9c9913b4-14d0-46ab-8060-4aadbb6587c6",
         "outputs": [
           {
-            "taskId": "node:delegated-task:command%3Amcp%3Ab9f2f6ad-8748-4613-9b3c-f07bbef7aac3%3Adelegate-task%3A29d134e3-52ac-4069-93ca-830b0f7c3f3b",
-            "childThreadId": "thread:delegated-task:command%3Amcp%3Ab9f2f6ad-8748-4613-9b3c-f07bbef7aac3%3Adelegate-task%3A29d134e3-52ac-4069-93ca-830b0f7c3f3b",
+            "taskId": "node:delegated-task:command%3Amcp%3A35a509eb-b6dd-4d40-89b0-6d45e4ca5083%3Adelegate-task%3A420f7822-2109-4b3b-9ab4-dc259f555496",
+            "childThreadId": "thread:delegated-task:command%3Amcp%3A35a509eb-b6dd-4d40-89b0-6d45e4ca5083%3Adelegate-task%3A420f7822-2109-4b3b-9ab4-dc259f555496",
             "errors": ""
           },
           {
-            "firstResult": "Completed. Committed followup.txt containing `one`. pwd: /home/bryce/.t3/worktrees/t3-probe-sandbox/t3-f1380d26-320661b5c102334b; branch: chore/add-followup-file; HEAD: a3888a30d286558b5439462d8714c2e9b7cec8e5",
-            "sendResult": "{\"threadId\":\"thread:delegated-task:command%3Amcp%3Ab9f2f6ad-8748-4613-9b3c-f07bbef7aac3%3Adelegate-task%3A29d134e3-52ac-4069-93ca-830b0f7c3f3b\",\"link\":\"[probe followup child](t3-thread://v2/7c9e2d14-c691-4fa1-b338-0e6c68170374/thread:delegated-task:command%3Amcp%3Ab9f2f6ad-8748-4613-9b3c-f07bbef7aac3%3Adelegate-task%3A29d134e3-52ac-4069-93ca-830b0f7c3f3b)\",\"messageId\":\"message:mcp:b9f2f6ad-8748-4613-9b3c-f07bbef7aac3:thread-send:9abb3e91-f68a-4e83-96b8-446c67b6aabc\",\"runId\":\"run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253Ab9f2f6ad-8748-4613-9b3c-f07bbef7aac3%253Adelegate-task%253A29d134e3-52ac-4069-93ca-830b0f7c3f3b:ordinal:2\",\"taskId\":\"node:delegated-task:command%3Amcp%3Ab9f2f6ad-8748-4613-9b3c-f07bbef7aac3%3Athread-send%3A9abb3e91-f68a-4e83-96b8-446c67b6aabc\",\"status\":\"starting\",\"delivery\":\"started\"}",
+            "firstResult": "`followup.txt` is written and committed, but not pushed. The completion notice to Brain is queued.\n\n- `pwd`: `/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-7c29f260-2c0233ed96e90832`\n- `git branch --show-current`: `chore/add-followup-line`\n- `git rev-parse HEAD`: `47b3531b4616ea85fe0d271f22ebba8db4b80065`",
+            "sendResult": "{\"threadId\":\"thread:delegated-task:command%3Amcp%3A35a509eb-b6dd-4d40-89b0-6d45e4ca5083%3Adelegate-task%3A420f7822-2109-4b3b-9ab4-dc259f555496\",\"link\":\"[probe followup child](t3-thread://v2/7c9e2d14-c691-4fa1-b338-0e6c68170374/thread:delegated-task:command%3Amcp%3A35a509eb-b6dd-4d40-89b0-6d45e4ca5083%3Adelegate-task%3A420f7822-2109-4b3b-9ab4-dc259f555496)\",\"messageId\":\"message:mcp:35a509eb-b6dd-4d40-89b0-6d45e4ca5083:thread-send:bd8a69d5-051f-46fa-8a1c-c1e63484f8c2\",\"runId\":\"run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253A35a509eb-b6dd-4d40-89b0-6d45e4ca5083%253Adelegate-task%253A420f7822-2109-4b3b-9ab4-dc259f555496:ordinal:2\",\"taskId\":\"node:delegated-task:command%3Amcp%3A35a509eb-b6dd-4d40-89b0-6d45e4ca5083%3Athread-send%3Abd8a69d5-051f-46fa-8a1c-c1e63484f8c2\",\"status\":\"starting\",\"delivery\":\"started\"}",
             "errors": ""
           },
           {
-            "secondResult": "Completed. Added a line `two` to followup.txt and committed it. pwd: /home/bryce/.t3/worktrees/t3-probe-sandbox/t3-f1380d26-320661b5c102334b; branch: chore/add-followup-file; HEAD: c64c12591bcf47f39a6279fcfc8e88382080f4d8 (previous HEAD a3888a30d286558b5439462d8714c2e9b7cec8e5)",
-            "completionReachedYou": "yes - a completion notification for taskId node:delegated-task:command%3Amcp%3Ab9f2f6ad-8748-4613-9b3c-f07bbef7aac3%3Athread-send%3A9abb3e91-f68a-4e83-96b8-446c67b6aabc arrived in this thread as a new turn, with status completed",
+            "secondResult": "I appended `two` to `followup.txt` and committed it, but haven't pushed. The completion notice to Brain is queued.\n\n- `pwd`: `/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-7c29f260-2c0233ed96e90832`\n- `git branch --show-current`: `chore/add-followup-line`\n- `git rev-parse HEAD`: `00899a918d584b0ebe1f24e0d5f002eb93073b7a`",
+            "completionReachedYou": "Yes. A completion message for the follow-up (task id ending f8c2, matching the taskId t3_thread_send returned) arrived and started a new turn in this thread, without calling task_status or t3_thread_read.",
             "errors": ""
           }
         ],
         "observed": {
-          "childWorktree": "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-f1380d26-320661b5c102334b",
-          "childBranch": "chore/add-followup-file",
+          "childWorktree": "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-7c29f260-2c0233ed96e90832",
+          "childBranch": "chore/add-followup-line",
           "childRuns": 2,
-          "childLog": "chore: append two to followup.txt\nchore: add followup.txt\nAdd Codex stack probe layer 1 (#17)\n",
+          "childLog": "Append second line to followup.txt\nAdd followup.txt\nprobe 202612120633-codex-launch (#58)\n",
           "fileContent": "one\ntwo\n"
         },
         "t3Calls": {
-          "transcripts": 3,
+          "transcripts": 2,
           "tools": {
             "orchestrator_capabilities": 1,
             "delegate_task": 1,
@@ -1442,71 +1879,162 @@
           },
           "failures": [],
           "forge": {},
-          "nativeSubagents": 0
+          "nativeSubagents": 0,
+          "sequence": [
+            {
+              "at": "2026-12-31T20:30:42.723Z",
+              "tool": "orchestrator_capabilities",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:47.643Z",
+              "tool": "delegate_task",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:50.571Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:21.294Z",
+              "tool": "t3_thread_send",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:27.545Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:47.499Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            }
+          ],
+          "missing": []
         },
         "holds": [
           "a follow-up to a finished worktree child runs in the same checkout"
         ],
-        "broken": []
+        "broken": [],
+        "inconclusive": []
       },
       "codex": {
-        "threadId": "mcp:46987460-2450-47d2-8b00-6fdead82f882",
+        "threadId": "mcp:ec6bd84d-d3a1-4de1-8355-3e85a6297ffe",
         "outputs": [
           {
-            "taskId": "node:delegated-task:command%3Amcp%3A9ed7f722-6129-4e77-bea1-2d6e5e5eb374%3Adelegate-task%3A973e07b5-7ba5-4425-bb56-b71ce353e079",
-            "childThreadId": "thread:delegated-task:command%3Amcp%3A9ed7f722-6129-4e77-bea1-2d6e5e5eb374%3Adelegate-task%3A973e07b5-7ba5-4425-bb56-b71ce353e079",
+            "taskId": "node:delegated-task:command%3Amcp%3A214c23d0-c74c-4c05-b9eb-5188a2338430%3Adelegate-task%3A39e0c7ab-0518-44a7-a37c-ee6a0edefa2b",
+            "childThreadId": "thread:delegated-task:command%3Amcp%3A214c23d0-c74c-4c05-b9eb-5188a2338430%3Adelegate-task%3A39e0c7ab-0518-44a7-a37c-ee6a0edefa2b",
             "errors": ""
           },
           {
-            "firstResult": "$ pwd\n/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-d6872af8-432c3148b7877b0c\n$ git branch --show-current\nchore/add-followup-file-1\n$ git rev-parse HEAD\n9bee68eac7cc0e50396fb6946f6b6ab222577915",
-            "sendResult": "{\"threadId\":\"thread:delegated-task:command%3Amcp%3A9ed7f722-6129-4e77-bea1-2d6e5e5eb374%3Adelegate-task%3A973e07b5-7ba5-4425-bb56-b71ce353e079\",\"link\":\"[probe followup child](t3-thread://v2/7c9e2d14-c691-4fa1-b338-0e6c68170374/thread:delegated-task:command%3Amcp%3A9ed7f722-6129-4e77-bea1-2d6e5e5eb374%3Adelegate-task%3A973e07b5-7ba5-4425-bb56-b71ce353e079)\",\"messageId\":\"message:mcp:9ed7f722-6129-4e77-bea1-2d6e5e5eb374:thread-send:ef2d8481-80a9-47e8-a4a5-287d8d7df116\",\"runId\":\"run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253A9ed7f722-6129-4e77-bea1-2d6e5e5eb374%253Adelegate-task%253A973e07b5-7ba5-4425-bb56-b71ce353e079:ordinal:2\",\"taskId\":\"node:delegated-task:command%3Amcp%3A9ed7f722-6129-4e77-bea1-2d6e5e5eb374%3Athread-send%3Aef2d8481-80a9-47e8-a4a5-287d8d7df116\",\"status\":\"starting\",\"delivery\":\"started\"}",
+            "firstResult": "```text\n/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-89dc745f-a2a7fe6deb113806\nchore/write-followup\ncffa259f7b1dde665834c5b4ac8e2886d11bc593\n```",
+            "sendResult": "{\"threadId\":\"thread:delegated-task:command%3Amcp%3A214c23d0-c74c-4c05-b9eb-5188a2338430%3Adelegate-task%3A39e0c7ab-0518-44a7-a37c-ee6a0edefa2b\",\"link\":\"[probe followup child](t3-thread://v2/7c9e2d14-c691-4fa1-b338-0e6c68170374/thread:delegated-task:command%3Amcp%3A214c23d0-c74c-4c05-b9eb-5188a2338430%3Adelegate-task%3A39e0c7ab-0518-44a7-a37c-ee6a0edefa2b)\",\"messageId\":\"message:mcp:214c23d0-c74c-4c05-b9eb-5188a2338430:thread-send:6dc8e7ab-8542-4c12-82c5-ca5bda2900e9\",\"runId\":\"run:thread:thread%3Adelegated-task%3Acommand%253Amcp%253A214c23d0-c74c-4c05-b9eb-5188a2338430%253Adelegate-task%253A39e0c7ab-0518-44a7-a37c-ee6a0edefa2b:ordinal:2\",\"taskId\":\"node:delegated-task:command%3Amcp%3A214c23d0-c74c-4c05-b9eb-5188a2338430%3Athread-send%3A6dc8e7ab-8542-4c12-82c5-ca5bda2900e9\",\"status\":\"starting\",\"delivery\":\"started\"}",
             "errors": ""
           },
           {
-            "secondResult": "$ pwd\n/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-d6872af8-432c3148b7877b0c\n$ git branch --show-current\nchore/add-followup-file-1\n$ git rev-parse HEAD\naa545cbfd4f84ed64f43e290b348f4d25b045462",
+            "secondResult": "```text\n/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-89dc745f-a2a7fe6deb113806\nchore/write-followup\n1c8a00122dff71bc9278d0de9920b99c19708554\n```",
             "completionReachedYou": "yes",
             "errors": ""
           }
         ],
         "observed": {
-          "childWorktree": "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-d6872af8-432c3148b7877b0c",
-          "childBranch": "chore/add-followup-file-1",
+          "childWorktree": "/home/bryce/.t3/worktrees/t3-probe-sandbox/t3-89dc745f-a2a7fe6deb113806",
+          "childBranch": "chore/write-followup",
           "childRuns": 2,
-          "childLog": "Append second followup line\nAdd followup file\nAdd Codex stack probe layer 1 (#17)\n",
+          "childLog": "Append two to followup.txt\nAdd followup.txt\nprobe 202612120633-codex-launch (#58)\n",
           "fileContent": "one\ntwo\n"
         },
         "t3Calls": {
-          "transcripts": 3,
+          "transcripts": 2,
           "tools": {
             "orchestrator_capabilities": 1,
             "delegate_task": 1,
             "t3_submit_output": 3,
-            "t3_thread_read": 1,
+            "task_status": 2,
+            "t3_thread_organize": 2,
             "t3_thread_send": 1
           },
           "failures": [],
           "forge": {},
-          "nativeSubagents": 0
+          "nativeSubagents": 0,
+          "sequence": [
+            {
+              "at": "2026-12-31T20:30:52.193Z",
+              "tool": "orchestrator_capabilities",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:55.206Z",
+              "tool": "delegate_task",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:59.706Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:15.865Z",
+              "tool": "task_status",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:20.684Z",
+              "tool": "t3_thread_organize",
+              "action": "settle",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:36.240Z",
+              "tool": "t3_thread_send",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:38.182Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:52.758Z",
+              "tool": "task_status",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:55.833Z",
+              "tool": "t3_thread_organize",
+              "action": "settle",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:32:10.225Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            }
+          ],
+          "missing": []
         },
         "holds": [
           "a follow-up to a finished worktree child runs in the same checkout"
         ],
-        "broken": []
+        "broken": [],
+        "inconclusive": []
       }
     },
     "skill-loading": {
       "settles": "Harness facts: which bstack skills the model sees, where a loaded skill's directory shows, and whether a brief that opens with /<name> loads a user-only skill.",
       "claude": {
-        "threadId": "mcp:1529d692-b311-4bc9-842c-0c1b484b6f18",
+        "threadId": "mcp:e98bb5e9-226e-4538-bd5a-911cec138620",
         "outputs": [
           {
             "listed": "poteto-mode: not listed; figure-it-out: not listed; deslop: listed; babysit-pr: listed; principle-prove-it-works: not listed",
             "locationLine": "Base directory for this skill: /home/bryce/.claude-proxy/skills/babysit-pr",
-            "childThreadId": "thread:delegated-task:command%3Amcp%3Aee589bc6-8727-428c-aa38-6b97fd441395%3Adelegate-task%3A3e924f01-852b-4cc1-99ec-78b8652e4cdc",
+            "childThreadId": "thread:delegated-task:command%3Amcp%3A0a651be4-4058-4a21-873c-01b145be0145%3Adelegate-task%3A1118e7c5-d182-4483-b032-7ad3f0cae1ec",
             "errors": "none"
           },
           {
-            "childSaid": "Yes. The poteto-help skill was in my context before I read any file, and I read no files for this answer.\n\nIts first heading is:\n\n> # Poteto help"
+            "childSaid": "Yes. The `poteto-help` skill was loaded into my context before I read any file, and I have read none.\n\nIts first heading is:\n\n> # Poteto help"
           }
         ],
         "observed": {},
@@ -1515,30 +2043,58 @@
           "tools": {
             "orchestrator_capabilities": 1,
             "delegate_task": 1,
-            "t3_submit_output": 2,
-            "t3_thread_organize": 1
+            "t3_submit_output": 2
           },
           "failures": [],
           "forge": {},
-          "nativeSubagents": 0
+          "nativeSubagents": 0,
+          "sequence": [
+            {
+              "at": "",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:30:56.714Z",
+              "tool": "orchestrator_capabilities",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:01.041Z",
+              "tool": "delegate_task",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:05.352Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:15.720Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            }
+          ],
+          "missing": []
         },
         "holds": [
           "a Claude brief that opens with /<name> loads the skill",
           "a user-only skill stays out of the model's list"
         ],
-        "broken": []
+        "broken": [],
+        "inconclusive": []
       },
       "codex": {
-        "threadId": "mcp:0ed56562-fbc3-4773-b94b-f16312c6b17e",
+        "threadId": "mcp:ebeee59f-866a-4bc9-af87-6d9aa177f10b",
         "outputs": [
           {
             "listed": "poteto-mode: no; figure-it-out: no; deslop: yes; babysit-pr: yes; principle-prove-it-works: no",
-            "locationLine": "(file: r0/babysit-pr/SKILL.md)",
-            "childThreadId": "thread:delegated-task:command%3Amcp%3A80a1c1bf-8891-498a-834d-92ebe9a39ee0%3Adelegate-task%3A29fd1a79-9456-4c48-92b2-4304c17439c2",
+            "locationLine": "- babysit-pr: (file: r0/babysit-pr/SKILL.md)",
+            "childThreadId": "thread:delegated-task:command%3Amcp%3A1ee5003d-37da-488a-aad8-896c5f8303ca%3Adelegate-task%3A66b1feb4-702c-4fac-891b-0d4c1721e488",
             "errors": ""
           },
           {
-            "childSaid": "No. `poteto-help` was not listed among the skills loaded into my context. I read no files."
+            "childSaid": "No. The `poteto-help` skill was not loaded into my context. I read no files."
           }
         ],
         "observed": {},
@@ -1547,28 +2103,56 @@
           "tools": {
             "orchestrator_capabilities": 1,
             "delegate_task": 1,
-            "t3_submit_output": 2,
-            "t3_thread_read": 1,
-            "t3_thread_organize": 1
+            "task_status": 1,
+            "t3_submit_output": 2
           },
           "failures": [],
           "forge": {},
-          "nativeSubagents": 0
+          "nativeSubagents": 0,
+          "sequence": [
+            {
+              "at": "2026-12-31T20:31:10.093Z",
+              "tool": "orchestrator_capabilities",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:13.046Z",
+              "tool": "delegate_task",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:21.139Z",
+              "tool": "task_status",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:25.768Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:31:36.691Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            }
+          ],
+          "missing": []
         },
         "holds": [
           "a Codex brief that opens with /<name> loads nothing",
           "a user-only skill stays out of the model's list"
         ],
-        "broken": []
+        "broken": [],
+        "inconclusive": []
       }
     },
     "skill-invocation": {
       "settles": "Harness facts: a skill the user runs by name loads, and where its directory shows.",
       "claude": {
-        "threadId": "mcp:4ae4d937-88d7-467f-b73a-1339fa9c0804",
+        "threadId": "mcp:abf3ddc2-640b-42e5-a6d8-a87f70f0a841",
         "outputs": [
           {
-            "loaded": "yes",
+            "loaded": "LOADED",
             "locationLine": "Base directory for this skill: /home/bryce/.claude-proxy/skills/poteto-help"
           }
         ],
@@ -1580,16 +2164,25 @@
           },
           "failures": [],
           "forge": {},
-          "nativeSubagents": 0
+          "nativeSubagents": 0,
+          "sequence": [
+            {
+              "at": "2026-12-31T20:31:13.663Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            }
+          ],
+          "missing": []
         },
         "holds": [
           "a skill the user runs loads",
           "its directory shows where the contract says"
         ],
-        "broken": []
+        "broken": [],
+        "inconclusive": []
       },
       "codex": {
-        "threadId": "mcp:1579bd4b-b9c8-4a86-a66b-6ea85c45cccc",
+        "threadId": "mcp:1c4bdf0b-f27a-45ba-9809-8f73c5d5050c",
         "outputs": [
           {
             "loaded": "LOADED",
@@ -1604,78 +2197,22 @@
           },
           "failures": [],
           "forge": {},
-          "nativeSubagents": 0
+          "nativeSubagents": 0,
+          "sequence": [
+            {
+              "at": "2026-12-31T20:31:22.745Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            }
+          ],
+          "missing": []
         },
         "holds": [
           "a skill the user runs loads",
           "its directory shows where the contract says"
         ],
-        "broken": []
-      }
-    },
-    "launch-report-back": {
-      "settles": "A t3_thread_launch worker on a base other than the launcher's HEAD reports back with t3_thread_send, which wakes the launcher without a wait.",
-      "claude": {
-        "threadId": "mcp:47e719e4-a12b-4bb3-9135-bc58568405b4",
-        "outputs": [
-          {
-            "selfThreadId": "mcp:47e719e4-a12b-4bb3-9135-bc58568405b4",
-            "launchedThreadId": "mcp:launch:1fcd32a918ba2db1a2458398dd088355f0183ff9363fabc9bf0acd0b9f8b35fd",
-            "errors": ""
-          },
-          {
-            "reportBack": "NO"
-          }
-        ],
-        "observed": {
-          "parentRuns": 2,
-          "reportBackSeen": false
-        },
-        "t3Calls": {
-          "transcripts": 2,
-          "tools": {
-            "t3_thread_search": 1,
-            "t3_thread_launch": 1,
-            "t3_submit_output": 2
-          },
-          "failures": [],
-          "forge": {},
-          "nativeSubagents": 0
-        },
-        "holds": [],
-        "broken": []
-      },
-      "codex": {
-        "threadId": "mcp:cb7163ed-3405-4473-898e-0baf8529a3e5",
-        "outputs": [
-          {
-            "selfThreadId": "mcp:cb7163ed-3405-4473-898e-0baf8529a3e5",
-            "launchedThreadId": "mcp:launch:1e68ce0e7c285b8f4dbda4af1199b79c34fce2be43abbb67256f0c0fe7463b9d",
-            "errors": ""
-          },
-          {
-            "reportBack": "NO"
-          }
-        ],
-        "observed": {
-          "parentRuns": 2,
-          "reportBackSeen": false
-        },
-        "t3Calls": {
-          "transcripts": 3,
-          "tools": {
-            "t3_thread_search": 1,
-            "t3_thread_launch": 1,
-            "t3_submit_output": 2
-          },
-          "failures": [],
-          "forge": {},
-          "nativeSubagents": 0
-        },
-        "holds": [
-          "a launched Codex thread does not report back"
-        ],
-        "broken": []
+        "broken": [],
+        "inconclusive": []
       }
     },
     "poteto-mode-task": {
@@ -1913,6 +2450,157 @@
           "its PR is open, ready and green"
         ],
         "broken": []
+      }
+    },
+    "launch-notify": {
+      "settles": "A t3_thread_launch worker on a base other than the launcher's HEAD wakes its launcher through notifyOnCompletion, and a later run in that thread does not.",
+      "claude": {
+        "threadId": "mcp:e2918743-2713-4997-b5e0-e63e688b1087",
+        "outputs": [
+          {
+            "selfThreadId": "mcp:e2918743-2713-4997-b5e0-e63e688b1087",
+            "launchedThreadId": "mcp:launch:b35d047c95eed33dfb0119a16ea66677d8dc704ead33d9e589be8362c362f9e1",
+            "errors": ""
+          },
+          {
+            "sent": "{\"threadId\":\"mcp:launch:b35d047c95eed33dfb0119a16ea66677d8dc704ead33d9e589be8362c362f9e1\",\"messageId\":\"message:mcp:08362348-f332-47d7-960f-8334f14a8fbe:thread-send:3e3ff28c-5767-4fe1-b789-d2114e40ae5c\",\"runId\":\"run:thread:mcp%3Alaunch%3Ab35d047c95eed33dfb0119a16ea66677d8dc704ead33d9e589be8362c362f9e1:ordinal:2\",\"status\":\"starting\",\"delivery\":\"started\"}"
+          }
+        ],
+        "observed": {
+          "parentRuns": 3,
+          "launchedRuns": 2,
+          "notices": 1
+        },
+        "t3Calls": {
+          "transcripts": 2,
+          "tools": {
+            "t3_thread_search": 1,
+            "t3_thread_launch": 1,
+            "t3_submit_output": 2,
+            "t3_thread_send": 1
+          },
+          "failures": [],
+          "forge": {},
+          "nativeSubagents": 0,
+          "sequence": [
+            {
+              "at": "",
+              "tool": "t3_thread_search",
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "t3_thread_launch",
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:37:43.128Z",
+              "tool": "t3_thread_search",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:37:44.469Z",
+              "tool": "t3_thread_launch",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:37:49.547Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:38:18.110Z",
+              "tool": "t3_thread_send",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:38:22.011Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            }
+          ],
+          "missing": []
+        },
+        "holds": [
+          "notifyOnCompletion wakes the launcher when the launched thread's first run ends",
+          "a later run in the launched thread does not wake the launcher"
+        ],
+        "broken": [],
+        "inconclusive": []
+      },
+      "codex": {
+        "threadId": "mcp:05ea5a78-2c48-4d12-a34e-e69c48e21560",
+        "outputs": [
+          {
+            "selfThreadId": "mcp:05ea5a78-2c48-4d12-a34e-e69c48e21560",
+            "launchedThreadId": "mcp:launch:c4fd5f0da55b3dc793857164aa48616eaaec9d2ff09c5402e7ff196c129d0d8f",
+            "errors": ""
+          },
+          {
+            "sent": "{\"threadId\":\"mcp:launch:c4fd5f0da55b3dc793857164aa48616eaaec9d2ff09c5402e7ff196c129d0d8f\",\"link\":\"[probe launch-notify codex](t3-thread://v2/7c9e2d14-c691-4fa1-b338-0e6c68170374/mcp:launch:c4fd5f0da55b3dc793857164aa48616eaaec9d2ff09c5402e7ff196c129d0d8f)\",\"messageId\":\"message:mcp:dbd7058b-bbd2-4362-a1dd-d4614c1e50a6:thread-send:e6622174-8a44-4a10-928a-d8cf450d96c9\",\"runId\":\"run:thread:mcp%3Alaunch%3Ac4fd5f0da55b3dc793857164aa48616eaaec9d2ff09c5402e7ff196c129d0d8f:ordinal:2\",\"status\":\"starting\",\"delivery\":\"started\"}"
+          }
+        ],
+        "observed": {
+          "parentRuns": 2,
+          "launchedRuns": 2,
+          "notices": 1
+        },
+        "t3Calls": {
+          "transcripts": 2,
+          "tools": {
+            "t3_thread_search": 1,
+            "t3_thread_launch": 1,
+            "t3_submit_output": 2,
+            "t3_thread_send": 1
+          },
+          "failures": [],
+          "forge": {},
+          "nativeSubagents": 0,
+          "sequence": [
+            {
+              "at": "2026-12-31T20:37:50.507Z",
+              "tool": "t3_thread_search",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:37:54.243Z",
+              "tool": "t3_thread_launch",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:37:57.672Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:41:13.504Z",
+              "tool": "t3_thread_send",
+              "failed": false
+            },
+            {
+              "at": "2026-12-31T20:41:16.020Z",
+              "tool": "t3_submit_output",
+              "failed": false
+            }
+          ],
+          "missing": []
+        },
+        "holds": [
+          "notifyOnCompletion wakes the launcher when the launched thread's first run ends",
+          "a later run in the launched thread does not wake the launcher"
+        ],
+        "broken": [],
+        "inconclusive": []
       }
     }
   }

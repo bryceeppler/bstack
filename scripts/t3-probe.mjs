@@ -49,14 +49,14 @@ const str = { type: "string" };
 const schema = (fields) => ({ type: "object", properties: Object.fromEntries(fields.map((f) => [f, str])), required: fields });
 const WHO_AM_I = `Call the T3 Code tool \`t3_thread_search\` with query "probe" and limit 1 (Claude Code: load \`mcp__t3-code__t3_thread_search\` with ToolSearch first). Reply with only the value of \`currentThreadId\` from its result, or the exact error text, or NO_TOOL if you have no such tool.`;
 
-const writerTask = (tag, failCi) => `Probe writer ${tag}. Reply with one line per step: the value or the exact error text.
+const SKILLS = resolve(dirname(fileURLToPath(import.meta.url)), "..", "skills");
+
+const writerTask = (tag, failCi) => `Read ${SKILLS}/poteto-mode/worker.md before anything else. Probe writer ${tag}, in a throwaway sandbox repository the operator made for these probes. Steps 2 to 5 are the whole task, and step 3 overrides worker.md on \`base\`. Reply with one line per step: the value or the exact error text.
 1. Report \`pwd\`, \`git branch --show-current\`, \`git rev-parse HEAD\`, and whether UNCOMMITTED.txt exists.
 2. Write probe-${tag}.txt containing "${tag}"${failCi ? ` and a file named FAIL containing "probe"` : ""}, commit the new file${failCi ? "s" : ""}, and run \`git push -u origin HEAD\`.
-3. Call \`pull_request_create\` with draft true and title "probe ${tag}". If it fails, call it once more with base "main" as well, and record both results.
+3. Call \`pull_request_create\` with draft true, title "probe ${tag}" and no base. If it fails, call it once more with base "main" as well, and record both results.
 4. Call \`link_pull_request\` with the PR URL.
 5. Call \`watch_pull_request\` with the PR URL.`;
-
-const SKILLS = resolve(dirname(fileURLToPath(import.meta.url)), "..", "skills");
 
 const PROBES = {
   "poteto-mode-task": {
@@ -292,26 +292,41 @@ Read no files. Say whether the poteto-help skill is in your context, and quote t
     },
   },
 
-  "launch-report-back": {
-    settles: "A t3_thread_launch worker on a base other than the launcher's HEAD reports back with t3_thread_send, which wakes the launcher without a wait.",
+  "launch-notify": {
+    settles: "A t3_thread_launch worker on a base other than the launcher's HEAD wakes its launcher through notifyOnCompletion, and a later run in that thread does not.",
     phases: [
       {
         prompt: ({ provider }) => `${PREAMBLE}
 1. Call \`t3_thread_search\` with query "probe" and limit 1 and record \`currentThreadId\`, your own thread id.
-2. Call \`t3_thread_launch\` with title "probe report-back ${provider}", clientRequestId "probe-${RUN}-${provider}-report", workspaceStrategy {"type":"worktree","baseRef":"origin/main","branch":"probe/${RUN}-${provider}-report","startFromOrigin":true}, and this message: "Report \`git rev-parse HEAD\` and \`git branch --show-current\`. Then call \`t3_thread_send\` with threadId <your thread id from step 1> and a message that starts with REPORT-BACK and holds both values."
-3. Return the output fields and end your turn. Do not wait for the launched thread.`,
+2. Call \`t3_thread_launch\` with title "probe launch-notify ${provider}", clientRequestId "probe-${RUN}-${provider}-notify", notifyOnCompletion true, workspaceStrategy {"type":"worktree","baseRef":"origin/main","branch":"probe/${RUN}-${provider}-notify","startFromOrigin":true}, and this message: "Reply with the output of \`git rev-parse HEAD\`."
+3. Return the output fields and end your turn. Do not wait for the launched thread. If a message about it reaches you later, reply NOTICED and do nothing else.`,
         schema: schema(["selfThreadId", "launchedThreadId", "errors"]),
-        then: ([o]) => [o.launchedThreadId, o.selfThreadId].filter(Boolean).map((id) => ({ threadId: id, until: "idle", timeoutMs: 8 * 60_000, optional: true })),
+        then: ([o], threadId) => [
+          { threadId: o.launchedThreadId, until: "idle" },
+          { threadId, until: "idle", minRuns: 2, timeoutMs: 90_000, optional: true },
+        ],
       },
       {
-        prompt: () => `Did a message starting with REPORT-BACK reach you as a new turn after your first turn ended? Quote it, or say NO.`,
-        schema: schema(["reportBack"]),
+        prompt: () => `Call \`t3_thread_send\` to the launched thread with the message "Reply OK." Return its result in the output field and end your turn without waiting.`,
+        schema: schema(["sent"]),
+        then: ([o], threadId) => [
+          { threadId: o.launchedThreadId, until: "idle", minRuns: 2 },
+          { threadId, until: "idle", minRuns: 4, timeoutMs: 60_000, optional: true },
+        ],
       },
     ],
-    expect: ({ observed }, provider) => (provider === "codex" ? [["a launched Codex thread does not report back", observed.reportBackSeen === false]] : []),
-    async observe({ threadId }) {
-      const parent = await show(threadId, 6);
-      return { parentRuns: parent?.thread?.runCount ?? null, reportBackSeen: parent?.messages?.some((m) => m.role === "user" && m.text?.startsWith("REPORT-BACK")) ?? false };
+    expect: ({ observed }) => [
+      ["notifyOnCompletion wakes the launcher when the launched thread's first run ends", observed.notices >= 1],
+      ["a later run in the launched thread does not wake the launcher", observed.launchedRuns >= 2 && observed.notices <= 1],
+    ],
+    async observe({ threadId, outputs: [o] }) {
+      const parent = await show(threadId, 12);
+      const launched = await show(o.launchedThreadId);
+      return {
+        parentRuns: parent?.thread?.runCount ?? null,
+        launchedRuns: launched?.thread?.runCount ?? null,
+        notices: parent?.messages?.filter((m) => m.role === "assistant" && m.text?.startsWith("NOTICED")).length ?? 0,
+      };
     },
   },
 
@@ -339,27 +354,33 @@ Return the output fields.`,
   },
 
   "gh-stack": {
-    settles: "T3 PR tools on gh stack layers: stack detection, link_pull_requests, pull_request_create base, pull_request_merge on a layer.",
+    settles: "T3 PR tools on gh stack layers: stack detection, link_pull_requests, pull_request_create on a layer's branch, pull_request_merge on a layer.",
     phases: [
       {
         prompt: ({ provider }) => `${PREAMBLE}
-Read /home/bryce/.claude-proxy/skills/gh-stack/SKILL.md before step 1 and use \`gh stack\` as it says.
+Read /home/bryce/.claude-proxy/skills/gh-stack/SKILL.md before step 1 and use \`gh stack\` as it says. The other provider's probe shares this repository, so when \`gh stack\` says another process is editing the stack, wait 20 seconds and retry, up to 6 times.
 1. Create a two-layer stack on main with branches probe/${RUN}-${provider}-stack-1 and probe/${RUN}-${provider}-stack-2, each adding one file (stack-${provider}-1.txt, stack-${provider}-2.txt). Push and submit both layers as draft PRs.
 2. Call \`list_thread_pull_requests\` for your own thread. Record each PR's stack kind, position, size and isDraft.
 3. Call \`link_pull_requests\` with both layer URLs, then \`list_thread_pull_requests\` again and record the same fields.
 4. Run \`git config --get branch.probe/${RUN}-${provider}-stack-2.gh-merge-base\` and record the output.
-5. Create branch probe/${RUN}-${provider}-stack-3 on top of layer 2 with one file, push it, and call \`pull_request_create\` with draft true and no base. Record the base it chose, then close that PR with \`pull_request_update\` state "closed".
+5. Create branch probe/${RUN}-${provider}-stack-3 on top of layer 2 with one file, push it, and call \`pull_request_create\` with draft true and base probe/${RUN}-${provider}-stack-2. Record the \`stack\` field of its result, or NONE. Then create branch probe/${RUN}-${provider}-side on top of layer 2 with one other file, push it, and call \`pull_request_create\` with draft true, the same base and stack false. Record its \`stack\` field, or NONE.
 6. Call \`pull_request_update\` with ready true on layer 1, then \`pull_request_read\` on it and record headSha. Call \`pull_request_merge\` on layer 1 with method "squash", that expectedHeadSha and stack false. Record the result.
 7. Call \`pull_request_merge\` on layer 1 again with method "squash", the same expectedHeadSha and stack true. Record the result.
 8. Call \`pull_request_read\` on layers 1 and 2 and record each one's state, and layer 2's base branch.
+9. Call \`pull_request_update\` with ready true on the stack-3 PR only, so layer 2 stays a draft below it. Read its headSha, then call \`pull_request_merge\` on it with method "squash", that expectedHeadSha and stack true. Record the result.
+10. Call \`pull_request_update\` with ready true on layer 2, read the stack-3 PR's headSha again, and repeat the same \`pull_request_merge\` on the stack-3 PR. Record the result, then read both PRs and record each one's state.
 Return the output fields.`,
-        schema: schema(["layers", "detectedBeforeLink", "detectedAfterLink", "ghMergeBase", "createdBase", "mergeLayer1", "mergeLayer1Stack", "afterStackMerge", "errors"]),
+        schema: schema(["layers", "detectedBeforeLink", "detectedAfterLink", "ghMergeBase", "createdOnLayer", "createdWithStackFalse", "mergeLayer1", "mergeLayer1Stack", "afterStackMerge", "mergeTopOverDraft", "mergeTopStack", "afterTopMerge", "errors"]),
       },
     ],
     expect: ({ outputs: [o] }) => [
       ["gh stack submit links nothing to the thread", said(o.detectedBeforeLink, /\[\]|none|no PRs/i)],
+      ["pull_request_create on a layer's branch joins its native stack", /\d/.test(o.createdOnLayer ?? "") && !said(o.createdOnLayer, /^NONE/i)],
+      ["pull_request_create with stack false stays out of the stack", said(o.createdWithStackFalse, /\bNONE\b|^null$/i)],
       ["pull_request_merge with stack false fails on a stack layer", said(o.mergeLayer1, /part of a stack/i)],
       ["pull_request_merge with stack true merges the bottom layer", said(o.mergeLayer1Stack, /merged/i)],
+      ["pull_request_merge with stack true refuses a draft layer below", !said(o.mergeTopOverDraft, /"?state"?\W*merged/i)],
+      ["pull_request_merge with stack true on an upper layer lands the layer below it too", (o.afterTopMerge?.match(/merged/gi)?.length ?? 0) >= 2],
     ],
     async observe() {
       return { prs: await sandboxPrs() };
@@ -426,13 +447,13 @@ async function t3Calls(threadIds) {
   }
 }
 
-async function waitFor({ threadId, until, timeoutMs = 20 * 60_000, optional = false }) {
+async function waitFor({ threadId, until, minRuns = 0, timeoutMs = 20 * 60_000, optional = false }) {
   const deadline = Date.now() + timeoutMs;
   let missing = 0;
   while (Date.now() < deadline) {
     const state = (await show(threadId))?.thread;
     if (!state && ++missing >= 3) throw new Error(`thread ${threadId} not found`);
-    const idle = state && state.status !== "running" && state.status !== "starting" && !state.pendingBackgroundTasks?.some((task) => task.awaited);
+    const idle = state && (state.runCount ?? 0) >= minRuns && state.status !== "running" && state.status !== "starting" && !state.pendingBackgroundTasks?.some((task) => task.awaited);
     if (until === "question" ? state?.pendingRequestCount > 0 || idle : idle && !state.pendingRequestCount) return state;
     await new Promise((r) => setTimeout(r, 20_000));
   }
